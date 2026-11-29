@@ -14,18 +14,21 @@ Theme #45: Charity and donation drive (Community & Lifestyle)
 
 | Feature | Category | Page | Member |
 | :--- | :--- | :--- | :--- |
-| JS-driven Support Program Directory & Category Filter Tabs | Data & Display | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-| Live Program Keyword Search & Empty-State Handling | Data & Display | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-| Interactive "Check My Eligibility" Form with Input Validation | Forms & Input | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-| Per-Capita Income & Aid Tier / Cap Calculator | Logic & Calculation | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-| Saved Eligibility Assessment & Checklist Progress (`localStorage`) | State & Memory | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-| Accessible Eligibility FAQ Accordion & Checklist Activity | Interaction | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-| Responsive Mobile Hamburger Drawer, Skip Link & Focus States | Responsive & Accessible | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
-
-*(Additional features for `pages/request-help.html` and `pages/track-request.html` will be added on Day 2 and Day 3.)*
+| Support program data and checklist items rendered from JavaScript data (`js/support-data.js`) | Data & Display | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Tracked request details (name, category, amount, progress) rendered from request data | Data & Display | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| "Check My Eligibility" form with inline validation for income, household size and category | Forms & Input | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Request Help form with live CNIC formatting (XXXXX-XXXXXXX-X) and field validation | Forms & Input | `pages/request-help.html` | Aiman Zahid (26i-3221) |
+| Tracking ID and CNIC lookup with format and not-found error messages | Forms & Input | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| Saved eligibility result and checklist progress (`localStorage`) | State & Memory | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Submitted requests saved with a generated Tracking ID (`localStorage`) | State & Memory | `pages/request-help.html` | Aiman Zahid (26i-3221) |
+| Uploaded proof document updates and saves the request status (`localStorage`) | State & Memory | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| Category tabs and collapsible checklist | Interaction | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Four-step progress stepper, progress bar and Upload Document button | Interaction | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| Per-capita income calculator that returns an aid tier and recommended cap | Logic & Calculation | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Responsive navigation: mobile hamburger menu, dropdowns, skip link and visible focus states | Responsive & Accessible | all three pages | Aiman Zahid (26i-3221) |
 
 ## Contribution Table
 
 | Name | Roll No | Pages Built | Features Built |
 | :--- | :--- | :--- | :--- |
-| Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html` *(Day 1 complete)*; `pages/request-help.html`, `pages/track-request.html` *(Scheduled Day 2–3)* | Program directory & search, eligibility tier calculator, `localStorage` readiness checklist, FAQ accordion, responsive navigation |
+| Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html` | Eligibility calculator and checklist, Request Help form with CNIC validation and Tracking ID, request tracking with progress stepper and document upload, responsive navigation |
