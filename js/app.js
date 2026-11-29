@@ -130,6 +130,27 @@
         nav.classList.remove("is-open");
         document.body.classList.remove("menu-open");
       }));
+
+document.addEventListener("click", (event) => {
+  if (nav.classList.contains("is-open") &&
+      !nav.contains(event.target) &&
+      !menuButton.contains(event.target)) {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    nav.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760 && nav.classList.contains("is-open")) {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    nav.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
+  }
+});
+
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && nav.classList.contains("is-open")) {
           menuButton.click();
