@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Request support from Charitree.">
   <title>Request Help | Charitree</title>
-  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/support.css">
   <script defer src="../js/data.js"></script>
@@ -15,12 +15,12 @@
 </head>
 <body data-page="support-request">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — support requests and tracking use sample data; nothing is sent to a real service.</div>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — all content is sample data; donations and support requests are simulated; no real payments are collected or requests sent to a real service.</div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html" aria-label="Charitree home">
-        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <img src="../images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
         <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
@@ -29,7 +29,8 @@
         <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
         <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn is-active" aria-expanded="false" aria-haspopup="true">Get Help <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="request-help.html" aria-current="page">Request Help</a><a href="eligibility-guide.html">Eligibility Guide</a><a href="track-request.html">Track Support Request</a></div></div>
         <a class="nav-link" href="my-donations.html">My Account</a>
-        <a class="button button--small button--coral nav-cta" href="campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="about.html">About Us</a><a href="transparency.html">Transparency</a><a href="contact.html">Contact</a></div></div>
+        <a class="button button--small button--coral nav-cta" href="campaign-details.html?id=education#donate">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -99,12 +100,12 @@
       <a class="brand brand--footer" href="../index.html"><img src="../images/charitree-logo.jpg" alt="" class="brand__logo"><span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span></a>
       <p class="footer-motto">Helping good intentions find their next step.</p>
       <div class="footer-links">
-        <a href="../index.html">Home</a><a href="explore-campaigns.html">Explore campaigns</a><a href="my-donations.html">My donations</a><a href="donation-receipts.html">Donation receipts</a><a href="impact-stories.html">Impact stories</a>
+        <a href="../index.html">Home</a><a href="explore-campaigns.html">Explore campaigns</a><a href="request-help.html">Request help</a><a href="eligibility-guide.html">Eligibility guide</a><a href="track-request.html">Track support request</a><a href="my-donations.html">My donations</a><a href="donation-receipts.html">Donation receipts</a><a href="impact-stories.html">Impact stories</a><a href="about.html">About us</a><a href="transparency.html">Transparency</a><a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span data-year></span> Charitree. Student project prototype.</span>
-      <span>Demo only · No real donations are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
+      <span>Demo only · No real donations or payments are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
     </div>
   </footer>
 
@@ -138,6 +139,16 @@
         return !msg;
       };
 
+      // Amount must be positive and within the program's maximum aid cap
+      const amountError = (amount) => {
+        if (!(amount > 0)) return "Enter an amount greater than 0.";
+        const program = CHARITREE_DATA.programs.find((p) => p.category === f.category.value);
+        if (program && amount > program.maxCapPkr) {
+          return `The maximum for ${program.category} support is ${formatPkr(program.maxCapPkr)}.`;
+        }
+        return "";
+      };
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const amount = Number(f.amount.value);
@@ -145,7 +156,7 @@
           setError(f.name, "full-name-error", f.name.value.trim().length < 3 ? "Enter your full name." : ""),
           setError(f.cnic, "cnic-error", /^\d{5}-\d{7}-\d$/.test(f.cnic.value) ? "" : "Use the format XXXXX-XXXXXXX-X."),
           setError(f.category, "category-error", f.category.value ? "" : "Please choose a category."),
-          setError(f.amount, "amount-error", amount > 0 ? "" : "Enter an amount greater than 0.")
+          setError(f.amount, "amount-error", amountError(amount))
         ];
         if (checks.includes(false)) return;
 

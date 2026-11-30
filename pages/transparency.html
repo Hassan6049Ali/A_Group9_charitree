@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
+  <meta name="description" content="Explore Charitree's live financial transparency breakdown, program allocation percentages, and audited disbursement ledger.">
+  <title>Financial Transparency | Charitree Charity Platform</title>
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/about-pages.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/nav-dropdown.js"></script>
+</head>
+<body data-page="about-transparency">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — all content is sample data; donations and support requests are simulated; no real payment is collected.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn" aria-expanded="false" aria-haspopup="true">Get Help <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="request-help.html">Request Help</a><a href="eligibility-guide.html">Eligibility Guide</a><a href="track-request.html">Track Support Request</a></div></div>
+        <a class="nav-link" href="my-donations.html">My Account</a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn is-active" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="about.html">About Us</a><a href="transparency.html" aria-current="page">Transparency</a><a href="contact.html">Contact</a></div></div>
+        <a class="button button--small button--coral nav-cta" href="campaign-details.html?id=education#donate">Donate Now <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> FY 2026 Open Ledger</span>
+          <h1>Every Dollar Tracked From Pledge to Field<span class="accent-dot">.</span></h1>
+          <p>We publish how every contribution is divided across direct community programs and lean stewardship. Filter below by cause to inspect progress and verified disbursements.</p>
+          <div class="hero-actions" style="margin-top:22px"><a class="button button--small button--coral" href="#allocations">Filter Allocations</a><a class="button button--small button--outline" href="#ledger">View Audit Ledger</a></div>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="about.html">About</a><span aria-hidden="true">/</span>
+            <span>Transparency Reports</span>
+          </div>
+        </div>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="about-pages">
+    <section class="section" aria-labelledby="summary-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__eyebrow">Annual Financial Snapshot</span>
+          <h2 id="summary-heading">2026 Fiscal Overview</h2>
+          <p>Figures reflect verified contributions and signed field disbursements through Q4 2026.</p>
+        </div>
+
+        <div class="grid grid-4">
+          <article class="card card--teal">
+            <p class="stat-value">$480,000</p>
+            <p class="stat-label">Total donor contributions received</p>
+          </article>
+          <article class="card card--sage">
+            <p class="stat-value">$438,720</p>
+            <p class="stat-label">Direct program delivery (91.4%)</p>
+          </article>
+          <article class="card card--teal">
+            <p class="stat-value">$41,280</p>
+            <p class="stat-label">Audit, payment &amp; core operations (8.6%)</p>
+          </article>
+          <article class="card card--coral">
+            <p class="stat-value">4.2 Days</p>
+            <p class="stat-label">Median time from campaign close to payout</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="allocations" class="section section--alt" aria-labelledby="allocations-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__eyebrow">Interactive Fund Breakdown</span>
+          <h2 id="allocations-heading">Category Allocations &amp; Progress</h2>
+          <p>Select a category tab to filter both the allocation cards and the audited disbursement table below.</p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter transparency records by category">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+              All Funds
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="education">
+              Education
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="water">
+              Clean Water
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="healthcare">
+              Healthcare
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="reforestation">
+              Reforestation
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="operations">
+              Operations
+            </button>
+          </div>
+          <p id="filter-status" class="filter-status" aria-live="polite"></p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card card--sage allocation-card" data-category="education" data-amount="144000">
+            <div class="card__meta">
+              <span class="badge badge-soft">Education</span>
+              <span class="badge badge-teal">30.0%</span>
+            </div>
+            <h3>Solar Classrooms &amp; Scholarships</h3>
+            <p>Funds solar micro-grids, textbooks, and secondary tuition stipends across 14 rural schools.</p>
+            <div class="progress-row">
+              <div class="progress-labels">
+                <span>$132,500 disbursed</span>
+                <span>$144,000 goal</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Education fund disbursement 92%">
+                <div class="progress-fill" style="width: 92%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--coral allocation-card" data-category="water" data-amount="124800">
+            <div class="card__meta">
+              <span class="badge badge-coral">Urgent · Clean Water</span>
+              <span class="badge badge-teal">26.0%</span>
+            </div>
+            <h3>Monsoon Filtration &amp; Borewells</h3>
+            <p>Installs biosand filtration kiosks and solar-pumped community wells in flood-affected villages.</p>
+            <div class="progress-row">
+              <div class="progress-labels">
+                <span>$102,300 disbursed</span>
+                <span>$124,800 goal</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Clean Water fund disbursement 82%">
+                <div class="progress-fill progress-fill--urgent" style="width: 82%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--sage allocation-card" data-category="healthcare" data-amount="96000">
+            <div class="card__meta">
+              <span class="badge badge-soft">Healthcare</span>
+              <span class="badge badge-teal">20.0%</span>
+            </div>
+            <h3>Mobile Maternal &amp; Primary Clinics</h3>
+            <p>Equips three mobile medical vans with cold-chain vaccines, diagnostics, and prenatal kits.</p>
+            <div class="progress-row">
+              <div class="progress-labels">
+                <span>$84,480 disbursed</span>
+                <span>$96,000 goal</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Healthcare fund disbursement 88%">
+                <div class="progress-fill" style="width: 88%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--sage allocation-card" data-category="reforestation" data-amount="73920">
+            <div class="card__meta">
+              <span class="badge badge-soft">Reforestation</span>
+              <span class="badge badge-teal">15.4%</span>
+            </div>
+            <h3>Native Canopy &amp; Watershed Buffers</h3>
+            <p>Supports community nurseries planting drought-resilient native trees with 12-month survival audits.</p>
+            <div class="progress-row">
+              <div class="progress-labels">
+                <span>$69,485 disbursed</span>
+                <span>$73,920 goal</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="Reforestation fund disbursement 94%">
+                <div class="progress-fill" style="width: 94%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--teal allocation-card" data-category="operations" data-amount="41280">
+            <div class="card__meta">
+              <span class="badge badge-soft">Operations</span>
+              <span class="badge badge-teal">8.6%</span>
+            </div>
+            <h3>Audits, Compliance &amp; Platform Care</h3>
+            <p>Covers independent CPA reviews, banking/payment processing fees, and field verification travel.</p>
+            <div class="progress-row">
+              <div class="progress-labels">
+                <span>$38,100 spent</span>
+                <span>$41,280 cap</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Operations budget usage 92%">
+                <div class="progress-fill" style="width: 92%"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger" class="section" aria-labelledby="ledger-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__eyebrow">Audited Ledger</span>
+          <h2 id="ledger-heading">Recent Verified Disbursements</h2>
+          <p>Every outgoing transfer is matched to a partner milestone invoice and independent receipt check.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Program / Partner</th>
+                <th scope="col">Category</th>
+                <th scope="col">Region</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ledger-row" data-category="water">
+                <td>2026-11-18</td>
+                <td>Indus Basin Biosand Filter Deployment (Batch 4)</td>
+                <td><span class="badge badge-coral">Clean Water</span></td>
+                <td>Thatta District</td>
+                <td class="amount-cell">$28,400</td>
+                <td><span class="badge badge-sage">Receipt Verified</span></td>
+              </tr>
+              <tr class="ledger-row" data-category="education">
+                <td>2026-11-11</td>
+                <td>Beacon Rural Schools Solar &amp; Lab Kits</td>
+                <td><span class="badge badge-soft">Education</span></td>
+                <td>Swat Valley</td>
+                <td class="amount-cell">$36,200</td>
+                <td><span class="badge badge-sage">Receipt Verified</span></td>
+              </tr>
+              <tr class="ledger-row" data-category="healthcare">
+                <td>2026-11-04</td>
+                <td>CareVan Mobile Maternal Clinic Supply</td>
+                <td><span class="badge badge-soft">Healthcare</span></td>
+                <td>Multan Rural</td>
+                <td class="amount-cell">$24,900</td>
+                <td><span class="badge badge-sage">Receipt Verified</span></td>
+              </tr>
+              <tr class="ledger-row" data-category="reforestation">
+                <td>2026-10-26</td>
+                <td>Margalla Foothills Native Sapling Nursery</td>
+                <td><span class="badge badge-soft">Reforestation</span></td>
+                <td>Islamabad Belt</td>
+                <td class="amount-cell">$18,750</td>
+                <td><span class="badge badge-sage">Field Audited</span></td>
+              </tr>
+              <tr class="ledger-row" data-category="education">
+                <td>2026-10-14</td>
+                <td>Girls STEM Scholarship Cohort (Term 2)</td>
+                <td><span class="badge badge-soft">Education</span></td>
+                <td>Gilgit-Baltistan</td>
+                <td class="amount-cell">$22,800</td>
+                <td><span class="badge badge-sage">Receipt Verified</span></td>
+              </tr>
+              <tr class="ledger-row" data-category="operations">
+                <td>2026-10-03</td>
+                <td>Q3 External Financial Audit &amp; Gateway Fees</td>
+                <td><span class="badge badge-soft">Operations</span></td>
+                <td>National HQ</td>
+                <td class="amount-cell">$12,450</td>
+                <td><span class="badge badge-teal">CPA Signed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="ledger-empty" class="filter-status" hidden style="margin-top: 1rem;">
+          No disbursement entries match the selected category.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Questions About an Allocation or Receipt?</h2>
+            <p>Reach our financial transparency desk with any donation reference ID for line-item documentation.</p>
+          </div>
+          <a class="btn btn-cta" href="contact.html#contact-form-section">Ask Our Audit Desk</a>
+        </div>
+      </div>
+    </section>
+  
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="../index.html"><img src="../images/charitree-logo.jpg" alt="" class="brand__logo"><span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span></a>
+      <p class="footer-motto">Helping good intentions find their next step.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a><a href="explore-campaigns.html">Explore campaigns</a><a href="request-help.html">Request help</a><a href="eligibility-guide.html">Eligibility guide</a><a href="track-request.html">Track support request</a><a href="my-donations.html">My donations</a><a href="donation-receipts.html">Donation receipts</a><a href="impact-stories.html">Impact stories</a><a href="about.html">About us</a><a href="transparency.html">Transparency</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Charitree. Student project prototype.</span>
+      <span>Demo only · No real donations or payments are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/about-pages.js"></script>
+</body>
+</html>

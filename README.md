@@ -25,6 +25,9 @@ Theme #45: Charity and donation drive (Community & Lifestyle)
 | Eligibility Guide | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
 | Request Help | `pages/request-help.html` | Aiman Zahid (26i-3221) |
 | Track Support Request | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| About Us | `pages/about.html` | Hassan Ali (26I-6049) |
+| Transparency Reports | `pages/transparency.html` | Hassan Ali (26I-6049) |
+| Contact | `pages/contact.html` | Hassan Ali (26I-6049) |
 
 Every page is reachable from the Home page through the navigation bar. For the Track Support Request demo, try Tracking ID `CHR-2026-884` with CNIC `61101-4829103-5` (75% progress) or `CHR-2026-512` with CNIC `37405-9182736-2` (funds disbursed).
 
@@ -63,6 +66,11 @@ Every page is reachable from the Home page through the navigation bar. For the T
 | Four-step progress stepper, progress bar and Upload Document button | Interaction | `pages/track-request.html` | Aiman Zahid (26i-3221) |
 | Per-capita income calculator that returns an aid tier and recommended cap | Logic & Calculation | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
 | Responsive navigation: mobile hamburger menu, dropdowns, skip link and visible focus states | Responsive & Accessible | all three pages | Aiman Zahid (26i-3221) |
+| Fund category filter tabs that filter the allocation cards and the disbursement ledger rows | Interaction | `pages/transparency.html` | Hassan Ali (26I-6049) |
+| Allocation progress bars and fiscal overview figures for each cause | Data & Display | `pages/transparency.html` | Hassan Ali (26I-6049) |
+| Contact form with real-time and submit-time validation, topic selection, required consent and live message character counter | Forms & Input | `pages/contact.html` | Hassan Ali (26I-6049) |
+| Mission, impact figures, timeline and team sections with links to Transparency and Contact | Data & Display | `pages/about.html` | Hassan Ali (26I-6049) |
+| Responsive layouts, accessible labels and error messages on About, Transparency and Contact | Responsive & Accessible | `pages/about.html`, `pages/transparency.html`, `pages/contact.html` | Hassan Ali (26I-6049) |
 
 ## Contribution table
 
@@ -71,15 +79,16 @@ Every page is reachable from the Home page through the navigation bar. For the T
 | Muhammad Jawad Ahmad | 26I-3028 | Home; Explore Campaigns; Campaign Details & Donation | Data-driven campaign display; search/filter/sort; saved and recently viewed campaigns; validated donation simulator; impact calculation; responsive and accessible navigation |
 | Owais Ahmed | i263263 | `pages/my-donations.html`, `pages/donation-receipts.html`, `pages/impact-stories.html` | Donation dashboard with search, sort, filters and pausable monthly pledges; receipt history, preview and download; impact stories with search and category filters; impact calculation; responsive donor pages |
 | Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html` | Eligibility calculator and checklist, Request Help form with CNIC validation and Tracking ID, request tracking with progress stepper and document upload, responsive navigation |
+| Hassan Ali | 26I-6049 | `pages/about.html`, `pages/transparency.html`, `pages/contact.html` | Mission and impact page; transparency fund filters with allocation progress and ledger; contact form with live validation; responsive pages |
 
 ## Folder structure
 
 ```text
 index.html                 Home page
 pages/                     all other pages
-css/                       styles.css (shared site styles), support.css (Aiman), donor-portal.css, donation-receipts.css, impact-stories.css
+css/                       styles.css (shared site styles), support.css (Aiman), about-pages.css (Hassan), donor-portal.css, donation-receipts.css, impact-stories.css
 js/                        app.js, data.js (campaigns); donor-portal.js, donation-receipts.js, impact-stories.js;
-                           main.js, support-data.js, eligibility.js (Aiman)
+                           main.js, support-data.js, eligibility.js (Aiman); about-pages.js (Hassan)
 images/                    logo
 docs/                      implementation plan, prototype and feedback photos, ai-logs/<roll-number>/
 README.md

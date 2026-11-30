@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
+  <meta name="description" content="Contact Charitree for donor support, volunteer opportunities, community partnerships, or financial audit questions.">
+  <title>Contact Us | Charitree Charity Platform</title>
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/about-pages.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/nav-dropdown.js"></script>
+</head>
+<body data-page="about-contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — all content is sample data; donations and support requests are simulated; no real payment is collected.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn" aria-expanded="false" aria-haspopup="true">Get Help <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="request-help.html">Request Help</a><a href="eligibility-guide.html">Eligibility Guide</a><a href="track-request.html">Track Support Request</a></div></div>
+        <a class="nav-link" href="my-donations.html">My Account</a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn is-active" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="about.html">About Us</a><a href="transparency.html">Transparency</a><a href="contact.html" aria-current="page">Contact</a></div></div>
+        <a class="button button--small button--coral nav-cta" href="campaign-details.html?id=education#donate">Donate Now <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> Connect With Charitree</span>
+          <h1>Let's Grow Lasting Impact Together<span class="accent-dot">.</span></h1>
+          <p>Whether you are checking a donation receipt, volunteering on a planting weekend, or proposing a school partnership, our coordinators respond within one business day.</p>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="about.html">About</a><span aria-hidden="true">/</span>
+            <span>Contact Us</span>
+          </div>
+        </div>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="about-pages">
+    <section id="contact-form-section" class="section" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="card card--teal">
+          <div class="section-header" style="margin-bottom: 1.25rem;">
+            <span class="section-header__eyebrow">Direct Message</span>
+            <h2 id="contact-heading">Send Us an Inquiry</h2>
+            <p>Fields marked with an asterisk (*) are required so we can route your request accurately.</p>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="full-name">
+                  Full Name <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="form-control"
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="e.g., Zainab Tariq"
+                  aria-describedby="full-name-error"
+                  required
+                >
+                <span class="field-error" id="full-name-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">
+                  Email Address <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  aria-describedby="email-error"
+                  required
+                >
+                <span class="field-error" id="email-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="topic">
+                  Inquiry Topic <span aria-hidden="true">*</span>
+                </label>
+                <select
+                  class="form-control"
+                  id="topic"
+                  name="topic"
+                  aria-describedby="topic-error"
+                  required
+                >
+                  <option value="">Select a topic...</option>
+                  <option value="donor-support">Donor &amp; Receipt Support</option>
+                  <option value="volunteer">Volunteer &amp; Field Programs</option>
+                  <option value="partnership">Community / NGO Partnership</option>
+                  <option value="transparency">Audit &amp; Transparency Inquiry</option>
+                  <option value="general">General Question</option>
+                </select>
+                <span class="field-error" id="topic-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reference">
+                  Donation Reference ID (Optional)
+                </label>
+                <input
+                  class="form-control"
+                  id="reference"
+                  name="reference"
+                  type="text"
+                  placeholder="e.g., CHR-2026-4821"
+                  aria-describedby="reference-hint reference-error"
+                >
+                <span class="field-hint" id="reference-hint">Format: CHR-YYYY-XXXX</span>
+                <span class="field-error" id="reference-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">
+                Message <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Share how we can help, which campaign you are writing about, or how you would like to volunteer..."
+                aria-describedby="message-count message-error"
+                required
+              ></textarea>
+              <span class="field-hint" id="message-count">0 / 15 min characters</span>
+              <span class="field-error" id="message-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-group" for="consent">
+                <input
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  aria-describedby="consent-error"
+                  required
+                >
+                <span>I agree to let Charitree use this information solely to respond to my inquiry.</span>
+              </label>
+              <span class="field-error" id="consent-error" aria-live="polite"></span>
+            </div>
+
+            <div>
+              <button class="btn btn-cta" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="grid" aria-label="Charitree contact channels and volunteer info">
+          <article class="card card--sage">
+            <h3>Direct Support Desks</h3>
+            <ul class="contact-detail-list">
+              <li>
+                <strong>Donor &amp; Receipt Desk</strong>
+                <span><a href="mailto:donors@charitree.org">donors@charitree.org</a> &middot; Replies within 24 hours</span>
+              </li>
+              <li>
+                <strong>Volunteer Coordination</strong>
+                <span><a href="mailto:volunteer@charitree.org">volunteer@charitree.org</a> &middot; Weekend field drives</span>
+              </li>
+              <li>
+                <strong>Community Hub Address</strong>
+                <span>House 14, Street 28, Sector F-8/3, Islamabad</span>
+              </li>
+              <li>
+                <strong>Office Hours</strong>
+                <span>Monday – Friday, 9:00 AM – 6:00 PM PKT</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card card--coral">
+            <div class="card__meta">
+              <span class="badge badge-coral">Volunteers Needed</span>
+            </div>
+            <h3>Weekend Canopy &amp; Water Drives</h3>
+            <p>
+              We welcome civil engineers, medical students, teachers, and weekend volunteers to join our verified regional deployments.
+            </p>
+            <a class="btn btn-outline" href="about.html">Read Our Field Standards</a>
+          </article>
+
+          <article class="card card--teal">
+            <h3>Verify Before You Give</h3>
+            <p>
+              Want to inspect how funds from previous drives were spent before contributing? Browse our open-book ledger anytime.
+            </p>
+            <a class="btn btn-primary" href="transparency.html">View Transparency Ledger</a>
+          </article>
+        </aside>
+      </div>
+    </section>
+  
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="../index.html"><img src="../images/charitree-logo.jpg" alt="" class="brand__logo"><span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span></a>
+      <p class="footer-motto">Helping good intentions find their next step.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a><a href="explore-campaigns.html">Explore campaigns</a><a href="request-help.html">Request help</a><a href="eligibility-guide.html">Eligibility guide</a><a href="track-request.html">Track support request</a><a href="my-donations.html">My donations</a><a href="donation-receipts.html">Donation receipts</a><a href="impact-stories.html">Impact stories</a><a href="about.html">About us</a><a href="transparency.html">Transparency</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Charitree. Student project prototype.</span>
+      <span>Demo only · No real donations or payments are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/about-pages.js"></script>
+</body>
+</html>
