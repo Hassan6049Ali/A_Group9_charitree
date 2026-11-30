@@ -1,24 +1,32 @@
-# Charitree — Jawad's Three Website Pages
+# Charitree — Growing Hope Together
 
-**Tagline:** Growing hope together  
-**Theme:** Charity & Donation Drive  
-**Member:** Muhammad Jawad Ahmad  
-**Roll No.:** 26I-3028  
-**Pages:** Home, Explore Campaigns, Campaign Details & Donation
+## Theme
+Theme #45: Charity and donation drive (Community & Lifestyle)
 
-Charitree is a student-project prototype that helps visitors explore sample community causes and experience a guided donation journey. It uses the supplied Charitree logo and the project palette: Teal `#1A535C`, Soft Sage `#4ECDC4`, Warm Coral `#FF6B6B`, and an Off-White background `#F7F8F3`.
+**Description:** Charitree is a student-built charity and donation website. Visitors explore community causes and make simulated donations, donors review their giving and its impact, and people in need check eligibility, request help and track their support request.
 
-> **Prototype disclaimer:** Campaign names, campaign totals, goals, supporters and progress values are illustrative sample data. The donation form is simulated. It does not collect payment-card or bank information, connect to a payment provider, or transfer money. Do not present the sample campaigns as live fundraising campaigns.
+> **Prototype disclaimer:** Campaigns, totals, receipts and tracked requests use sample data. Donations are simulated; no payment-card or bank information is collected and no money is transferred.
+
+## Links
+- **GitHub Repository:** https://github.com/Hassan6049Ali/A_Group9_charitree
+- **Live Website:** *Pending deployment from the `main` branch*
+- **Google Form (User Feedback):** *To be added by the group*
 
 ## Pages
 
-| Page | File | Purpose |
+| Page | File | Member |
 |---|---|---|
-| Home | `index.html` | Charitree introduction, featured causes and how-it-works overview |
-| Explore Campaigns | `pages/explore-campaigns.html` | Search, category filters, sorting, saving campaigns and recently viewed campaigns |
-| Campaign Details & Donation | `pages/campaign-details.html?id=education` | Dynamic campaign detail, progress, FAQ and validated demo donation journey |
+| Home | `index.html` | Muhammad Jawad Ahmad (26I-3028) |
+| Explore Campaigns | `pages/explore-campaigns.html` | Muhammad Jawad Ahmad (26I-3028) |
+| Campaign Details & Donation | `pages/campaign-details.html?id=education` (also `clean-water`, `food-support`) | Muhammad Jawad Ahmad (26I-3028) |
+| My Donations | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Donation Receipts | `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Impact Stories | `pages/impact-stories.html` | Owais Ahmed (i263263) |
+| Eligibility Guide | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Request Help | `pages/request-help.html` | Aiman Zahid (26i-3221) |
+| Track Support Request | `pages/track-request.html` | Aiman Zahid (26i-3221) |
 
-The campaign details page reads the `id` query parameter. Supported sample IDs are `education`, `clean-water`, and `food-support`.
+Every page is reachable from the Home page through the navigation bar. For the Track Support Request demo, try Tracking ID `CHR-2026-884` with CNIC `61101-4829103-5` (75% progress) or `CHR-2026-512` with CNIC `37405-9182736-2` (funds disbursed).
 
 ## Feature table
 
@@ -59,53 +67,25 @@ The campaign details page reads the `id` query parameter. Supported sample IDs a
 ## Folder structure
 
 ```text
-Charitree_Jawad_Website/
-├── index.html
-├── pages/
-│   ├── explore-campaigns.html
-│   └── campaign-details.html
-├── css/
-│   └── styles.css
-├── js/
-│   ├── data.js
-│   └── app.js
-├── images/
-│   └── charitree-logo.jpg
-└── README.md
+index.html                 Home page
+pages/                     all other pages
+css/                       styles.css (shared by Jawad and Owais), style.css (Aiman), donor-portal.css, donation-receipts.css, impact-stories.css
+js/                        app.js, data.js (campaigns); donor-portal.js, donation-receipts.js, impact-stories.js;
+                           main.js, support-data.js, eligibility.js (Aiman)
+images/                    logo
+docs/                      implementation plan, prototype and feedback photos, ai-logs/<roll-number>/
+README.md
 ```
 
 ## Run the website
 
-The project uses HTML5, CSS3 and vanilla JavaScript. It does not require a build step or package installation.
-
-**Option A — VS Code Live Server**
-
-1. Extract the ZIP file.
-2. Open the extracted `Charitree_Jawad_Website` folder in VS Code.
-3. Install/enable the Live Server extension if your VS Code does not already have it.
-4. Right-click `index.html` and choose **Open with Live Server**.
-5. Test the navigation and donation simulation.
-
-**Option B — Python local server**
-
-Open a terminal in the extracted folder and run:
+The project uses HTML5, CSS3 and vanilla JavaScript with no build step. Serve the repository root with a local server, for example:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
-
-Do not open nested pages directly using `file://` if your browser restricts local storage or URL behaviour. Use Live Server or the local server instead.
-
-## Before merging into the group repository
-
-1. Keep the group's existing shared file/folder structure where possible. Copy `index.html`, `pages/`, `css/`, `js/`, and `images/` into the group's repository root, merging folders carefully rather than deleting other members' work.
-2. Check that the shared navigation and footer labels match the rest of the group's website.
-3. Replace the sample campaign content and illustrative progress figures only after the group has agreed on final project content.
-4. Compare the implementation with the hand-drawn horizontal and vertical prototypes and incorporate the actual user feedback/change table. This ZIP was built from the assigned page names and project brief; no personal prototype chart or completed feedback data was supplied with this request.
-5. Test on desktop and mobile, including empty search results, all category filters, saved campaigns, custom donation amounts below/above the allowed range, invalid name/email, and a successful simulated donation.
-6. Make your own meaningful commits and pull request in your own branch. Do not fabricate commits, user testing responses or AI session logs.
+Then open `http://localhost:8000`. Use a local server instead of opening files with `file://`, so `localStorage` and links behave correctly.
 
 ## Image disclosure
 
@@ -117,13 +97,6 @@ The Charitree logo in `images/charitree-logo.jpg` was supplied by the project ow
 - CSS3 Flexbox and Grid, responsive breakpoints and reduced-motion styling
 - Vanilla JavaScript for data rendering, filtering, localStorage state, validation and donation simulation
 - No React, Vue, Angular, jQuery or other JavaScript framework
-
-## Links to fill in after deployment
-
-- GitHub repository: https://github.com/Hassan6049Ali/A_Group9_charitree
-- Live website: `ADD_GITHUB_PAGES_URL`
-- Google Form: `ADD_CHARITREE_FEEDBACK_FORM_URL`
-
 
 ## Feedback-driven improvements
 Based on two prototype feedback responses, the campaign donation panel was moved from the right sidebar to a centered position below the campaign information. The donation limits (minimum Rs. 100 and maximum Rs. 1,000,000) were given stronger visual emphasis beside the amount field. The donation panel and preset amount layout were adjusted for responsive screens. Re-test these changes locally before reporting final QA results.
