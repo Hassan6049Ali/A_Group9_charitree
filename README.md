@@ -9,7 +9,7 @@ Theme #45: Charity and donation drive (Community & Lifestyle)
 
 ## Links
 - **GitHub Repository:** https://github.com/Hassan6049Ali/A_Group9_charitree
-- **Live Website:** *Pending deployment from the `main` branch*
+- **Live Website:** https://hassan6049ali.github.io/A_Group9_charitree/
 - **Google Form (User Feedback):** *To be added by the group*
 
 ## Pages
