@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundraising Events — Charitree</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="events.html">Charitree</a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <div class="nav-item">
+            <a class="nav-link" href="../index.html">Home</a>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true">
+              Campaigns <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="events.html" role="menuitem">Explore Campaigns</a>
+              <a class="nav-dropdown-link" href="fundraiser-details.html" role="menuitem">Campaign Details</a>
+              <a class="nav-dropdown-link is-active" href="events.html" role="menuitem">Fundraising Events</a>
+              <a class="nav-dropdown-link" href="start-fundraiser.html" role="menuitem">Start a Fundraiser</a>
+              <a class="nav-dropdown-link" href="fundraiser-details.html" role="menuitem">Fundraiser Details</a>
+            </div>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              Get Help <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="#" data-toast-message="Organizer Guide: Create a fundraiser in 3 simple steps." role="menuitem">Organizer Guide</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="FAQs &amp; Support Center coming soon." role="menuitem">FAQs &amp; Support</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="Safety &amp; Verification Policy coming soon." role="menuitem">Trust &amp; Safety</a>
+            </div>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              My Account <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="start-fundraiser.html" role="menuitem">Saved Draft</a>
+              <a class="nav-dropdown-link" href="events.html" role="menuitem">My Events</a>
+              <a class="nav-dropdown-link" href="fundraiser-details.html" role="menuitem">Saved Campaigns</a>
+            </div>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              About <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="#" data-toast-message="Charitree connects local communities with transparent fundraising." role="menuitem">About Us</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="2026 Transparency Report coming soon." role="menuitem">Transparency Reports</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="Reach us at support@charitree.org" role="menuitem">Contact &amp; FAQs</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a class="nav-link" href="#" data-toast-message="Login page will be connected by the auth module.">Login</a>
+          </div>
+        </nav>
+
+        <a class="header-cta" href="fundraiser-details.html">Donate Now</a>
+
+        <button
+          id="mobile-menu-toggle"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open menu"
+        >☰</button>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="../index.html">Home</a></li>
+          <li class="mobile-accordion is-open">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="true">
+              Campaigns <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="events.html">Explore Campaigns</a></li>
+              <li><a href="fundraiser-details.html">Campaign Details</a></li>
+              <li><a class="is-active" href="events.html">Fundraising Events</a></li>
+              <li><a href="start-fundraiser.html">Start a Fundraiser</a></li>
+              <li><a href="fundraiser-details.html">Fundraiser Details</a></li>
+            </ul>
+          </li>
+          <li class="mobile-accordion">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="false">
+              Get Help <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="#" data-toast-message="Organizer Guide: Create a fundraiser in 3 simple steps.">Organizer Guide</a></li>
+              <li><a href="#" data-toast-message="FAQs &amp; Support Center coming soon.">FAQs &amp; Support</a></li>
+            </ul>
+          </li>
+          <li class="mobile-accordion">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="false">
+              My Account <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="start-fundraiser.html">Saved Draft</a></li>
+              <li><a href="fundraiser-details.html">Saved Campaigns</a></li>
+            </ul>
+          </li>
+          <li class="mobile-accordion">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="false">
+              About <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="#" data-toast-message="Charitree connects local communities with transparent fundraising.">About Us</a></li>
+              <li><a href="#" data-toast-message="2026 Transparency Report coming soon.">Transparency Reports</a></li>
+            </ul>
+          </li>
+          <li><a class="mobile-nav-link" href="#" data-toast-message="Login page will be connected by the auth module.">Login</a></li>
+        </ul>
+        <a class="mobile-drawer-cta" href="fundraiser-details.html">Donate Now</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">Fundraising Events</h1>
+        <p class="page-subtitle">Join an event. Change a life.</p>
+      </div>
+
+      <section class="events-toolbar" aria-label="Search, sort, and next event countdown">
+        <div>
+          <label for="event-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search events</label>
+          <input
+            id="event-search"
+            class="search-input"
+            type="search"
+            placeholder="Search events..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div>
+          <label for="event-sort" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Sort events</label>
+          <select id="event-sort" class="sort-select" aria-label="Sort events">
+            <option value="soonest">Sort: Soonest</option>
+            <option value="most-funded">Sort: Most Funded</option>
+            <option value="highest-goal">Sort: Highest Goal</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+        </div>
+
+        <div class="countdown-box" aria-live="polite">
+          <span class="countdown-label">Next event in</span>
+          <strong id="next-event-countdown" class="countdown-value">12d 04h 30m</strong>
+          <span id="next-event-name" style="display:block;font-size:0.78rem;color:var(--text-muted);margin-top:2px;">Margalla Charity Walk</span>
+        </div>
+      </section>
+
+      <div id="category-pills" class="filter-pills" role="tablist" aria-label="Filter events by category">
+        <button class="filter-pill is-active" type="button" data-category="All" role="tab" aria-selected="true">All</button>
+        <button class="filter-pill" type="button" data-category="Charity Walk" role="tab" aria-selected="false">Charity Walk</button>
+        <button class="filter-pill" type="button" data-category="Gala Dinner" role="tab" aria-selected="false">Gala Dinner</button>
+        <button class="filter-pill" type="button" data-category="Bake Sale" role="tab" aria-selected="false">Bake Sale</button>
+        <button class="filter-pill" type="button" data-category="Online" role="tab" aria-selected="false">Online</button>
+      </div>
+
+      <section id="events-grid" class="events-grid" aria-label="Fundraising event cards"></section>
+
+      <section id="empty-state" class="empty-state-box" hidden aria-live="polite">
+        <p>No events found matching your search or category filter.</p>
+        <button id="reset-filters-btn" class="btn btn-secondary btn-sm" type="button">Reset filters</button>
+      </section>
+
+      <div class="events-footer-bar">
+        <span id="events-count-note" class="events-count-note"></span>
+        <nav id="pagination-nav" class="pagination" aria-label="Events pagination"></nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links footer-desktop">
+        <a href="#" data-toast-message="Charitree is a student-led community fundraising platform.">About Us</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="100% of verified campaign disbursements are logged in our annual report.">Transparency Reports</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="Contact &amp; FAQs: support@charitree.org">Contact &amp; FAQs</a>
+      </div>
+      <div class="footer-links footer-mobile">
+        <a href="#" data-toast-message="Charitree is a student-led community fundraising platform.">About</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="100% of verified campaign disbursements are logged in our annual report.">Reports</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="Contact &amp; FAQs: support@charitree.org">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/events.js"></script>
+</body>
+</html>
