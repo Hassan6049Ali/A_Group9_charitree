@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start a Fundraiser — Charitree</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="events.html">Charitree</a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <div class="nav-item">
+            <a class="nav-link" href="../index.html">Home</a>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true">
+              Campaigns <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="events.html" role="menuitem">Explore Campaigns</a>
+              <a class="nav-dropdown-link" href="fundraiser-details.html" role="menuitem">Campaign Details</a>
+              <a class="nav-dropdown-link" href="events.html" role="menuitem">Fundraising Events</a>
+              <a class="nav-dropdown-link is-active" href="start-fundraiser.html" role="menuitem">Start a Fundraiser</a>
+              <a class="nav-dropdown-link" href="fundraiser-details.html" role="menuitem">Fundraiser Details</a>
+            </div>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              Get Help <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="#" data-toast-message="Organizer Guide: Create a fundraiser in 3 simple steps." role="menuitem">Organizer Guide</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="FAQs &amp; Support Center coming soon." role="menuitem">FAQs &amp; Support</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="Safety &amp; Verification Policy coming soon." role="menuitem">Trust &amp; Safety</a>
+            </div>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              My Account <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link is-active" href="start-fundraiser.html" role="menuitem">Saved Draft</a>
+              <a class="nav-dropdown-link" href="events.html" role="menuitem">My Events</a>
+              <a class="nav-dropdown-link" href="fundraiser-details.html" role="menuitem">Saved Campaigns</a>
+            </div>
+          </div>
+          <div class="nav-item" data-dropdown>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+              About <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-link" href="#" data-toast-message="Charitree connects local communities with transparent fundraising." role="menuitem">About Us</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="2026 Transparency Report coming soon." role="menuitem">Transparency Reports</a>
+              <a class="nav-dropdown-link" href="#" data-toast-message="Reach us at support@charitree.org" role="menuitem">Contact &amp; FAQs</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a class="nav-link" href="#" data-toast-message="Login page will be connected by the auth module.">Login</a>
+          </div>
+        </nav>
+
+        <a class="header-cta" href="fundraiser-details.html">Donate Now</a>
+
+        <button
+          id="mobile-menu-toggle"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open menu"
+        >☰</button>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="../index.html">Home</a></li>
+          <li class="mobile-accordion is-open">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="true">
+              Campaigns <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="events.html">Explore Campaigns</a></li>
+              <li><a href="fundraiser-details.html">Campaign Details</a></li>
+              <li><a href="events.html">Fundraising Events</a></li>
+              <li><a class="is-active" href="start-fundraiser.html">Start a Fundraiser</a></li>
+              <li><a href="fundraiser-details.html">Fundraiser Details</a></li>
+            </ul>
+          </li>
+          <li class="mobile-accordion">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="false">
+              Get Help <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="#" data-toast-message="Organizer Guide: Create a fundraiser in 3 simple steps.">Organizer Guide</a></li>
+              <li><a href="#" data-toast-message="FAQs &amp; Support Center coming soon.">FAQs &amp; Support</a></li>
+            </ul>
+          </li>
+          <li class="mobile-accordion">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="false">
+              My Account <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="start-fundraiser.html">Saved Draft</a></li>
+              <li><a href="fundraiser-details.html">Saved Campaigns</a></li>
+            </ul>
+          </li>
+          <li class="mobile-accordion">
+            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="false">
+              About <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="mobile-subnav">
+              <li><a href="#" data-toast-message="Charitree connects local communities with transparent fundraising.">About Us</a></li>
+              <li><a href="#" data-toast-message="2026 Transparency Report coming soon.">Transparency Reports</a></li>
+            </ul>
+          </li>
+          <li><a class="mobile-nav-link" href="#" data-toast-message="Login page will be connected by the auth module.">Login</a></li>
+        </ul>
+        <a class="mobile-drawer-cta" href="fundraiser-details.html">Donate Now</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">Start a Fundraiser</h1>
+        <p class="page-subtitle">Tell your story. Raise funds for a cause you care about.</p>
+      </div>
+
+      <nav id="wizard-stepper" class="wizard-stepper" aria-label="Fundraiser creation steps">
+        <button class="step-item is-active" type="button" data-step-target="1">
+          <span class="step-circle">1</span>
+          <span class="step-label">Basics</span>
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button class="step-item" type="button" data-step-target="2">
+          <span class="step-circle">2</span>
+          <span class="step-label">Goal</span>
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button class="step-item" type="button" data-step-target="3">
+          <span class="step-circle">3</span>
+          <span class="step-label">Review</span>
+        </button>
+      </nav>
+
+      <div class="wizard-layout">
+        <section aria-label="Fundraiser form wizard">
+          <form id="fundraiser-form" novalidate>
+            <!-- STEP 1: BASICS -->
+            <div id="step-pane-1" class="wizard-step-pane is-active">
+              <p class="step-heading-tag">Step 1 of 3: Basics</p>
+
+              <div class="form-group">
+                <label class="form-label" for="fundraiser-title">Fundraiser Title</label>
+                <input
+                  id="fundraiser-title"
+                  class="form-control"
+                  type="text"
+                  maxlength="90"
+                  placeholder="e.g., Run for Education"
+                  required
+                >
+                <div id="title-error" class="field-error-bar" role="alert">Please enter a title (at least 3 characters)</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fundraiser-category">Category</label>
+                <select id="fundraiser-category" class="form-control" required>
+                  <option value="">Select a category</option>
+                  <option value="Education">Education</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Environment">Environment</option>
+                  <option value="Community">Community</option>
+                  <option value="Emergency Relief">Emergency Relief</option>
+                  <option value="Charity Walk">Charity Walk</option>
+                  <option value="Gala Dinner">Gala Dinner</option>
+                  <option value="Bake Sale">Bake Sale</option>
+                  <option value="Online">Online</option>
+                </select>
+                <div id="category-error" class="field-error-bar" role="alert">Please select a category</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fundraiser-story">Your Story</label>
+                <div class="textarea-wrap">
+                  <textarea
+                    id="fundraiser-story"
+                    class="form-control"
+                    maxlength="500"
+                    placeholder="Share why this cause matters and how the funds will help..."
+                    required
+                  ></textarea>
+                  <span id="story-counter" class="char-counter">0 / 500</span>
+                </div>
+                <div id="story-error" class="field-error-bar" role="alert">Please write a short story (up to 500 characters)</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fundraiser-cover">Cover Image</label>
+                <label class="upload-box" for="fundraiser-cover">
+                  <span id="upload-label-text">Upload image (JPG or PNG)</span>
+                  <span class="btn btn-secondary btn-sm" aria-hidden="true">Browse</span>
+                  <input
+                    id="fundraiser-cover"
+                    class="upload-input"
+                    type="file"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                  >
+                </label>
+                <div id="cover-error" class="field-error-bar" role="alert">Please choose a JPG or PNG image file</div>
+                <div id="upload-preview-wrap" class="upload-preview-wrap">
+                  <img id="upload-preview-img" class="upload-preview-img" src="../assets/images/default-cover.svg" alt="Cover preview">
+                  <div id="upload-preview-name" class="upload-preview-meta">Default cover image selected</div>
+                  <button id="remove-cover-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <div class="wizard-actions-left">
+                  <button type="button" class="btn btn-ghost save-draft-trigger">Save Draft</button>
+                </div>
+                <button id="step1-next-btn" type="button" class="btn btn-primary" disabled>Next →</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: GOAL -->
+            <div id="step-pane-2" class="wizard-step-pane">
+              <p class="step-heading-tag">Step 2 of 3: Goal</p>
+
+              <div class="form-group">
+                <label class="form-label" for="fundraiser-goal">Goal Amount (Rs)</label>
+                <input
+                  id="fundraiser-goal"
+                  class="form-control"
+                  type="number"
+                  min="1"
+                  step="100"
+                  placeholder="e.g., 200000"
+                  required
+                >
+                <div id="goal-error" class="field-error-bar" role="alert">Minimum goal is Rs 5,000</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fundraiser-end-date">End Date</label>
+                <input
+                  id="fundraiser-end-date"
+                  class="form-control"
+                  type="date"
+                  required
+                >
+                <div id="date-error" class="field-error-bar" role="alert">Choose a future date</div>
+              </div>
+
+              <div class="wizard-actions">
+                <div class="wizard-actions-left">
+                  <button id="step2-back-btn" type="button" class="btn btn-secondary">← Back</button>
+                  <button type="button" class="btn btn-ghost save-draft-trigger">Save Draft</button>
+                </div>
+                <button id="step2-next-btn" type="button" class="btn btn-primary" disabled>Review →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: REVIEW -->
+            <div id="step-pane-3" class="wizard-step-pane">
+              <p class="step-heading-tag">Step 3 of 3: Review</p>
+
+              <div class="review-summary-card">
+                <div class="review-cover-row">
+                  <img id="review-cover-img" class="review-cover-img" src="../assets/images/default-cover.svg" alt="Fundraiser cover preview">
+                  <div>
+                    <h2 id="review-title" class="review-title">Run for Education</h2>
+                    <span id="review-category" class="event-badge">Education</span>
+                  </div>
+                </div>
+                <p id="review-story" class="review-story"></p>
+                <div class="review-metrics">
+                  <div>Goal: <strong id="review-goal">Rs 200,000</strong></div>
+                  <div>End Date: <strong id="review-end-date">—</strong></div>
+                  <div>
+                    Daily Target:
+                    <span id="review-daily-target" class="review-metric-highlight">30 days: Rs 6,667 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <div class="wizard-actions-left">
+                  <button id="step3-back-btn" type="button" class="btn btn-secondary">← Back</button>
+                  <button type="button" class="btn btn-ghost save-draft-trigger">Save Draft</button>
+                </div>
+                <button id="publish-btn" type="submit" class="btn btn-primary">Publish</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- SUCCESS STATE -->
+          <div id="publish-success-pane" class="success-card" hidden aria-live="polite">
+            <div class="success-badge" aria-hidden="true">✓</div>
+            <h2 class="success-title">Fundraiser is live!</h2>
+            <p id="published-id-text" class="success-id">ID: FR-2026-014</p>
+            <div class="success-actions">
+              <a id="view-fundraiser-link" class="btn btn-primary" href="fundraiser-details.html">View Fundraiser</a>
+              <a class="btn btn-ghost" href="events.html">Back to Events</a>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar-stack" aria-label="Tips and draft status">
+          <div class="tips-card">
+            <h2>Tips for success</h2>
+            <ul class="tips-list">
+              <li>Use a clear, short title</li>
+              <li>Share why it matters</li>
+              <li>Add a real photo</li>
+              <li>Set a realistic goal</li>
+            </ul>
+          </div>
+
+          <div id="draft-status-box" class="draft-status-box" aria-live="polite">
+            <strong>Draft status:</strong> <span id="draft-status-text">No draft saved yet.</span>
+            <div id="draft-status-sub" style="margin-top:4px;font-size:0.84rem;">
+              Your progress is saved locally and kept after page reload.
+            </div>
+            <button id="clear-draft-btn" class="draft-clear-btn" type="button" hidden>Clear saved draft</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links footer-desktop">
+        <a href="#" data-toast-message="Charitree is a student-led community fundraising platform.">About Us</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="100% of verified campaign disbursements are logged in our annual report.">Transparency Reports</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="Contact &amp; FAQs: support@charitree.org">Contact &amp; FAQs</a>
+      </div>
+      <div class="footer-links footer-mobile">
+        <a href="#" data-toast-message="Charitree is a student-led community fundraising platform.">About</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="100% of verified campaign disbursements are logged in our annual report.">Reports</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-toast-message="Contact &amp; FAQs: support@charitree.org">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/start-fundraiser.js"></script>
+</body>
+</html>
