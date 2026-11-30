@@ -1,0 +1,52 @@
+Created At: 2026-11-28T17:52:58+05:00
+Completed At: 2026-11-28T17:53:04+05:00
+Command exited with code 0.
+
+Command output:
+
+
+    Directory: C:\Users\Owais Ahmed\Documents\GitHub\A_Group9_charitree\.git
+
+
+Mode                 LastWriteTime         Length Name                                                         
+----                 -------------         ------ ----                                                         
+d-----        11/28/2026   3:24 PM                hooks                                                        
+d-----        11/28/2026   3:24 PM                info                                                         
+d-----        11/28/2026   3:25 PM                logs                                                         
+d-----        11/28/2026   5:50 PM                objects                                                      
+d-----        11/28/2026   3:25 PM                refs                                                         
+-a----        11/28/2026   3:44 PM            437 config                                                       
+-a----        11/28/2026   3:24 PM             73 description                                                  
+-a----        11/28/2026   5:50 PM            632 FETCH_HEAD                                                   
+-a----        11/28/2026   3:48 PM             24 HEAD                                                         
+-a----        11/28/2026   3:48 PM           2524 index                                                        
+-a----        11/28/2026   3:25 PM            388 packed-refs                                                  
+ref: refs/heads/i263263
+
+
+    Directory: C:\Users\Owais Ahmed\Documents\GitHub\A_Group9_charitree\.git\refs\heads
+
+
+Mode                 LastWriteTime         Length Name                                                         
+----                 -------------         ------ ----                                                         
+-a----        11/28/2026   3:44 PM             41 i263028                                                      
+-a----        11/28/2026   3:48 PM             41 i263263                                                      
+-a----        11/28/2026   3:25 PM             41 main                                                         
+
+
+    Directory: C:\Users\Owais Ahmed\Documents\GitHub\A_Group9_charitree\.git\refs\remotes
+
+
+Mode                 LastWriteTime         Length Name                                                         
+----                 -------------         ------ ----                                                         
+d-----        11/28/2026   5:50 PM                origin                                                       
+
+
+    Directory: C:\Users\Owais Ahmed\Documents\GitHub\A_Group9_charitree\.git\refs\remotes\origin
+
+
+Mode                 LastWriteTime         Length Name                                                         
+----                 -------------         ------ ----                                                         
+-a----        11/28/2026   5:50 PM             30 HEAD                                                         
+
+

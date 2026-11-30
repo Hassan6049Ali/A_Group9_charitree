@@ -1,0 +1,35 @@
+Created At: 2026-11-28T17:52:24+05:00
+Completed At: 2026-11-28T17:52:27+05:00
+Command exited with code 0.
+
+Command output:
+Charitree_Jawad_Website
+css
+images
+js
+pages
+index.html
+PROJECT_NOTES.md
+README.md
+TEST_CHECKLIST.md
+Charitree_Jawad_Website\Charitree_Jawad_Website
+Charitree_Jawad_Website\Charitree_Jawad_Website\css
+Charitree_Jawad_Website\Charitree_Jawad_Website\images
+Charitree_Jawad_Website\Charitree_Jawad_Website\js
+Charitree_Jawad_Website\Charitree_Jawad_Website\pages
+Charitree_Jawad_Website\Charitree_Jawad_Website\index.html
+Charitree_Jawad_Website\Charitree_Jawad_Website\PROJECT_NOTES.md
+Charitree_Jawad_Website\Charitree_Jawad_Website\README.md
+Charitree_Jawad_Website\Charitree_Jawad_Website\TEST_CHECKLIST.md
+Charitree_Jawad_Website\Charitree_Jawad_Website\css\styles.css
+Charitree_Jawad_Website\Charitree_Jawad_Website\images\charitree-logo.jpg
+Charitree_Jawad_Website\Charitree_Jawad_Website\js\app.js
+Charitree_Jawad_Website\Charitree_Jawad_Website\js\data.js
+Charitree_Jawad_Website\Charitree_Jawad_Website\pages\campaign-details.html
+Charitree_Jawad_Website\Charitree_Jawad_Website\pages\explore-campaigns.html
+css\styles.css
+images\charitree-logo.jpg
+js\app.js
+js\data.js
+pages\campaign-details.html
+pages\explore-campaigns.html

@@ -1,0 +1,10 @@
+Created At: 2026-11-28T17:53:39+05:00
+Completed At: 2026-11-28T17:53:42+05:00
+Command exited with code 0.
+
+Command output:
+info
+pack
+pack\pack-738fe20aa632dce9e5d4fc61c5f694469807baff.idx
+pack\pack-738fe20aa632dce9e5d4fc61c5f694469807baff.pack
+pack\pack-738fe20aa632dce9e5d4fc61c5f694469807baff.rev

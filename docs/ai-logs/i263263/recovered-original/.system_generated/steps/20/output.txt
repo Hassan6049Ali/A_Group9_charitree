@@ -1,0 +1,31 @@
+Created At: 2026-11-28T17:53:07+05:00
+Completed At: 2026-11-28T17:53:15+05:00
+Command exited with code 0.
+
+Command output:
+0000000000000000000000000000000000000000 39bc88023a275a4b1bbc42eb039a0fb76783c252 i263263-code <i263263@isb.nu.edu.pk> 1795861500 +0500	clone: from https://github.com/Hassan6049Ali/A_Group9_charitree.git
+39bc88023a275a4b1bbc42eb039a0fb76783c252 a2b1b7189cd6a4a8af6a41e615302cb37e035e92 i263263-code <i263263@isb.nu.edu.pk> 1795862654 +0500	checkout: moving from main to i263028
+a2b1b7189cd6a4a8af6a41e615302cb37e035e92 a2b1b7189cd6a4a8af6a41e615302cb37e035e92 i263263-code <i263263@isb.nu.edu.pk> 1795862931 +0500	checkout: moving from i263028 to i263263
+0000000000000000000000000000000000000000 a2b1b7189cd6a4a8af6a41e615302cb37e035e92 i263263-code <i263263@isb.nu.edu.pk> 1795862654 +0500	branch: Created from refs/remotes/origin/i263028
+0000000000000000000000000000000000000000 a2b1b7189cd6a4a8af6a41e615302cb37e035e92 i263263-code <i263263@isb.nu.edu.pk> 1795862930 +0500	branch: Created from i263028
+0000000000000000000000000000000000000000 39bc88023a275a4b1bbc42eb039a0fb76783c252 i263263-code <i263263@isb.nu.edu.pk> 1795861500 +0500	clone: from https://github.com/Hassan6049Ali/A_Group9_charitree.git
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[submodule]
+	active = .
+[remote "origin"]
+	url = https://github.com/Hassan6049Ali/A_Group9_charitree.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+[lfs]
+	repositoryformatversion = 0
+[branch "i263028"]
+	remote = origin
+	merge = refs/heads/i263028

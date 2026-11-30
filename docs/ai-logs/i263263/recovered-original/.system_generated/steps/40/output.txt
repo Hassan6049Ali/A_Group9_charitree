@@ -1,0 +1,20 @@
+Created At: 2026-11-28T18:54:47+05:00
+Completed At: 2026-11-28T18:54:52+05:00
+Command exited with code 0.
+
+Command output:
+node : The term 'node' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:208
++ ...  [Console]::OutputEncoding = $OutputEncoding } catch {}; node -v 2>$n ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (node:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+True
+True
+True
+True
+True
+True
+True

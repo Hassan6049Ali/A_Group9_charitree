@@ -1,0 +1,14 @@
+Created At: 2026-11-28T17:53:33+05:00
+Completed At: 2026-11-28T17:53:37+05:00
+Command exited with code 1.
+
+Command output:
+Program 'python.exe' failed to run: The file cannot be accessed by the systemAt line:1 char:208
++ ... ; [Console]::OutputEncoding = $OutputEncoding } catch {}; python -c "
++                                                               ~~~~~~~~~~~.
+At line:1 char:208
++ ... ; [Console]::OutputEncoding = $OutputEncoding } catch {}; python -c "
++                                                               ~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

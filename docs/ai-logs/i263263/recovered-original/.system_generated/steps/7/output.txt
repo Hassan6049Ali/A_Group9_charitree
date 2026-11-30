@@ -1,0 +1,29 @@
+Created At: 2026-11-28T17:52:34+05:00
+Completed At: 2026-11-28T17:52:40+05:00
+Command exited with code 1.
+
+Command output:
+git : The term 'git' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:208
++ ... ; [Console]::OutputEncoding = $OutputEncoding } catch {}; git status; ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (git:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+git : The term 'git' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:220
++ ... :OutputEncoding = $OutputEncoding } catch {}; git status; git branch  ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (git:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+git : The term 'git' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:235
++ ...  = $OutputEncoding } catch {}; git status; git branch -a; git log -n  ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (git:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

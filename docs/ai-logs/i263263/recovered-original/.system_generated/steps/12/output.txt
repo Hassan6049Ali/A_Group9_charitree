@@ -1,0 +1,32 @@
+Created At: 2026-11-28T17:52:50+05:00
+Completed At: 2026-11-28T17:52:54+05:00
+Command exited with code 0.
+
+Command output:
+
+
+    Directory: C:\Users\Owais Ahmed\Documents\GitHub\A_Group9_charitree
+
+
+Mode                 LastWriteTime         Length Name                                                         
+----                 -------------         ------ ----                                                         
+d--h--        11/28/2026   3:48 PM                .git                                                         
+d-----        11/28/2026   3:44 PM                Charitree_Jawad_Website                                      
+d-----        11/28/2026   3:44 PM                css                                                          
+d-----        11/28/2026   3:44 PM                images                                                       
+d-----        11/28/2026   3:44 PM                js                                                           
+d-----        11/28/2026   3:44 PM                pages                                                        
+-a----        11/28/2026   3:44 PM          10620 index.html                                                   
+-a----        11/28/2026   3:44 PM           1307 PROJECT_NOTES.md                                             
+-a----        11/28/2026   3:44 PM           7407 README.md                                                    
+-a----        11/28/2026   5:20 PM           2117 TEST_CHECKLIST.md                                            
+
+
+    Directory: C:\Users\Owais Ahmed\Documents\GitHub\A_Group9_charitree\Charitree_Jawad_Website
+
+
+Mode                 LastWriteTime         Length Name                                                         
+----                 -------------         ------ ----                                                         
+d-----        11/28/2026   3:44 PM                Charitree_Jawad_Website                                      
+
+
