@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track the progress of your Charitree support request.">
+  <title>Track Support Request | Charitree</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="../index.html" aria-label="Charitree Home">
+        <img class="brand__logo" src="../images/charitree-logo.png" alt="Charitree logo" />
+        <span>Charitree</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn">Campaigns <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="../index.html#campaigns">Explore Campaigns</a></li>
+              <li><a href="../index.html#events">Fundraising Events</a></li>
+              <li><a href="../index.html#start-fundraiser">Start a Fundraiser</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn is-current">Get Help <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="request-help.html">Request Help</a></li>
+              <li><a href="eligibility-guide.html">Eligibility Guide</a></li>
+              <li><a href="track-request.html" aria-current="page">Track Support Request</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn">My Account <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="../index.html#donations">My Donations</a></li>
+              <li><a href="../index.html#receipts">Receipts</a></li>
+              <li><a href="../index.html#impact">Impact Stories</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn">About <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="../index.html#about">About Us</a></li>
+              <li><a href="../index.html#transparency">Transparency Reports</a></li>
+              <li><a href="../index.html#contact">Contact &amp; FAQs</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="../index.html#login">Login</a></li>
+          <li><a class="nav-link nav-donate" href="../index.html#donate">Donate Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1 class="page-title">Track Support Request</h1>
+
+    <div class="track-layout">
+      <!-- Search -->
+      <section class="box" aria-label="Track a request">
+        <form id="track-form" class="box__body" novalidate>
+          <div class="field">
+            <label for="tracking-id">Tracking ID</label>
+            <input type="text" id="tracking-id" placeholder="CHR-2026-884" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="cnic">CNIC</label>
+            <input type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
+          </div>
+          <button type="submit" class="btn btn-block">Track Request</button>
+        </form>
+        <div id="track-result" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- Progress -->
+      <section aria-label="Request progress">
+        <ol id="steps" class="steps">
+          <li class="step"><span class="step__dot">1</span><span>Request Submitted</span></li>
+          <li class="step"><span class="step__dot">2</span><span>Under Review</span></li>
+          <li class="step"><span class="step__dot">3</span><span>Approved</span></li>
+          <li class="step"><span class="step__dot">4</span><span>Funds Disbursed</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Charitree – Growing Hope Together</p>
+    </div>
+  </footer>
+
+  <script src="../js/support-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("track-form");
+      const idInput = document.getElementById("tracking-id");
+      const cnicInput = document.getElementById("cnic");
+      const result = document.getElementById("track-result");
+      const steps = document.querySelectorAll("#steps .step");
+      const requestsKey = CHARITREE_DATA.storageKeys.supportRequests;
+      const updatesKey = "charitree_request_updates"; // saved status changes, by Tracking ID
+
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      // Stepper on the right
+      const showSteps = (current) => {
+        steps.forEach((s, i) => {
+          s.classList.toggle("is-done", i + 1 < current || current === 4);
+          s.classList.toggle("is-current", i + 1 === current && current < 4);
+        });
+      };
+
+      // Format CNIC as XXXXX-XXXXXXX-X while typing
+      cnicInput.addEventListener("input", () => {
+        const d = cnicInput.value.replace(/\D/g, "").slice(0, 13);
+        cnicInput.value = [d.slice(0, 5), d.slice(5, 12), d.slice(12)].filter(Boolean).join("-");
+      });
+
+      const findRequest = (id) => {
+        const all = CHARITREE_DATA.initialRequests.concat(readStorage(requestsKey, []));
+        const base = all.find((r) => r.trackingId === id);
+        if (!base) return null;
+        return Object.assign({}, base, readStorage(updatesKey, {})[id] || {});
+      };
+
+      // State 2: validation error
+      const showError = (message) => {
+        showSteps(0);
+        result.hidden = false;
+        result.replaceChildren(el("div", "note note--error", message));
+      };
+
+      // State 4: funds disbursed
+      const showDisbursed = (r) => {
+        showSteps(4);
+        const note = el("div", "note note--success");
+        note.append(el("strong", "", "Status Updated:"), el("span", "", "100% Disbursed"));
+        const receipt = el("dl", "receipt");
+        [["Amount", formatPkr(r.amountNeeded)], ["Date", r.disbursedDate || r.updatedDate]].forEach(([k, v]) => {
+          receipt.append(el("dt", "", k + ":"), el("dd", "", v));
+        });
+        result.hidden = false;
+        result.replaceChildren(note, receipt);
+      };
+
+      // State 3: active request found
+      const showActive = (r) => {
+        showSteps(r.statusStep);
+        const live = el("span", "badge-live", "Verified & Live");
+        const label = el("p", "progress-text", `Progress: ${r.progressPercent}%`);
+        const bar = el("div", "progress");
+        const fill = el("div", "progress__bar");
+        fill.style.width = r.progressPercent + "%";
+        bar.append(fill);
+
+        const file = el("input");
+        file.type = "file";
+        file.hidden = true;
+        file.accept = ".pdf,.jpg,.jpeg,.png";
+        const upload = el("button", "btn btn-teal btn-sm", "Upload Document");
+        upload.type = "button";
+        upload.addEventListener("click", () => file.click());
+        file.addEventListener("change", () => {
+          if (!file.files.length) return;
+          // Demo: submitting proof marks the request as disbursed
+          const updates = readStorage(updatesKey, {});
+          updates[r.trackingId] = {
+            statusStep: 4,
+            progressPercent: 100,
+            statusLabel: "Funds Disbursed",
+            disbursedDate: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+            proofDocument: file.files[0].name
+          };
+          writeStorage(updatesKey, updates);
+          showDisbursed(findRequest(r.trackingId));
+        });
+
+        const wrap = el("div", "active-box");
+        wrap.append(live, label, bar, upload, file);
+        result.hidden = false;
+        result.replaceChildren(wrap);
+      };
+
+      const track = () => {
+        const id = idInput.value.trim().toUpperCase();
+        if (!/^CHR-2026-\d{3}$/.test(id)) return showError("Error: Invalid Tracking ID format (Use CHR-2026-884)");
+        if (!/^\d{5}-\d{7}-\d$/.test(cnicInput.value)) return showError("Error: Invalid CNIC format (Use XXXXX-XXXXXXX-X)");
+        const r = findRequest(id);
+        if (!r || r.cnic !== cnicInput.value) return showError("Error: No request found for this Tracking ID and CNIC");
+        r.statusStep === 4 ? showDisbursed(r) : showActive(r);
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        track();
+      });
+
+      // Pre-fill the ID when arriving from Request Help (?id=CHR-2026-XXX)
+      const preset = new URLSearchParams(location.search).get("id");
+      if (preset) idInput.value = preset;
+    })();
+  </script>
+</body>
+</html>

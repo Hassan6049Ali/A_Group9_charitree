@@ -48,19 +48,6 @@ function initMobileMenu() {
   });
 
   // Close drawer when clicking outside the header
-  document.addEventListener("click", (event) => {
-    if (
-      toggleBtn.getAttribute("aria-expanded") === "true" &&
-      !event.target.closest(".site-header")
-    ) {
-      setMenuOpen(false);
-    }
-  });
-
-  // Reset mobile state if resized to desktop
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768 && navMenu.classList.contains("is-open")) {
-      setMenuOpen(false);
     }
   });
 }
@@ -69,6 +56,19 @@ function initMobileMenu() {
  * Transparency Category Filters / Tabs
  * Filters both allocation breakdown cards and disbursement ledger rows.
  */
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function formatPkr(amount) {
+  return 'Rs. ' + Number(amount).toLocaleString('en-PK');
+}
+
 function initTransparencyFilters() {
   const tabButtons = document.querySelectorAll(".filter-tab[data-filter]");
   const allocationCards = document.querySelectorAll(".allocation-card[data-category]");
