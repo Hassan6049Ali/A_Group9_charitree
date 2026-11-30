@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Margalla Charity Walk artwork">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4f3ec"/>
+      <stop offset="100%" stop-color="#f7fbf9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#sky)"/>
+  <circle cx="485" cy="72" r="34" fill="#f3c89b" opacity="0.85"/>
+  <path d="M0 240 L110 140 L215 210 L335 118 L460 205 L600 132 L600 320 L0 320 Z" fill="#0b6b4f" opacity="0.22"/>
+  <path d="M0 260 L150 175 L270 232 L410 152 L540 230 L600 198 L600 320 L0 320 Z" fill="#06553f" opacity="0.85"/>
+  <path d="M180 320 Q290 250 380 245 Q470 240 600 285 L600 320 Z" fill="#782f15" opacity="0.18"/>
+  <path d="M210 320 Q305 268 425 268" fill="none" stroke="#f5ebe4" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="240" cy="212" r="8"/>
+    <rect x="235" y="222" width="10" height="22" rx="4"/>
+    <circle cx="272" cy="206" r="9"/>
+    <rect x="266" y="217" width="12" height="26" rx="4"/>
+  </g>
+</svg>

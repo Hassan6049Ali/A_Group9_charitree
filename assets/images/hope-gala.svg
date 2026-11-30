@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Hope Gala Dinner artwork">
+  <rect width="600" height="320" fill="#f9f3ef"/>
+  <rect x="0" y="0" width="600" height="220" fill="#06553f" opacity="0.08"/>
+  <g stroke="#782f15" stroke-width="2" opacity="0.35">
+    <line x1="120" y1="0" x2="120" y2="95"/>
+    <line x1="240" y1="0" x2="240" y2="70"/>
+    <line x1="360" y1="0" x2="360" y2="105"/>
+    <line x1="480" y1="0" x2="480" y2="80"/>
+  </g>
+  <g fill="#f0b67f">
+    <circle cx="120" cy="108" r="18"/>
+    <circle cx="240" cy="84" r="15"/>
+    <circle cx="360" cy="118" r="20"/>
+    <circle cx="480" cy="94" r="16"/>
+  </g>
+  <g fill="#06553f">
+    <rect x="150" y="210" width="300" height="16" rx="8"/>
+    <rect x="215" y="226" width="170" height="58" rx="6" opacity="0.85"/>
+    <circle cx="220" cy="192" r="12" fill="#782f15"/>
+    <circle cx="300" cy="186" r="14" fill="#0b6b4f"/>
+    <circle cx="380" cy="192" r="12" fill="#782f15"/>
+  </g>
+  <path d="M292 150 L308 150 L300 132 Z" fill="#f0b67f"/>
+</svg>

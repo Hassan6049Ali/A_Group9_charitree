@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Run for Education artwork">
+  <rect width="600" height="320" fill="#f0f7f4"/>
+  <rect x="115" y="180" width="370" height="72" rx="10" fill="#06553f"/>
+  <rect x="145" y="196" width="310" height="12" rx="6" fill="#75d5b3"/>
+  <rect x="145" y="220" width="220" height="12" rx="6" fill="#ffffff" opacity="0.65"/>
+  <polygon points="300,62 390,104 300,146 210,104" fill="#782f15"/>
+  <rect x="255" y="118" width="90" height="34" rx="6" fill="#5e230f"/>
+  <line x1="382" y1="108" x2="382" y2="155" stroke="#f0b67f" stroke-width="5" stroke-linecap="round"/>
+</svg>

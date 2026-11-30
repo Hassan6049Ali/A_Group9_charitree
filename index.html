@@ -6,46 +6,231 @@
   <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Welcome to Charitree. Explore campaigns, get help, discover impact and learn about the project.">
   <title>Charitree | Growing Hope Together</title>
-  <link rel="icon" href="images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="stylesheet" href="css/styles.css">
   <style>
-    .site-directory{padding:64px 0;background:#F7F8F3}
-    .site-directory__intro{max-width:720px;margin:0 auto 30px;text-align:center}
-    .site-directory__intro p{color:#52666a}
-    .site-directory__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-    .site-directory__card{display:block;height:100%;padding:24px;border:1px solid #dce8e3;border-radius:16px;background:#fff;color:#1A535C;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
-    .site-directory__card:hover,.site-directory__card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(26,83,92,.12);outline:2px solid #4ECDC4;outline-offset:2px}
-    .site-directory__card h3{margin:0 0 8px;color:#1A535C}
-    .site-directory__card p{margin:0;color:#52666a;line-height:1.55}
-    .site-directory__card span{display:inline-block;margin-top:16px;color:#d94e55;font-weight:700}
-    .directory-group{margin-top:34px}
-    .directory-group h3{margin-bottom:14px;color:#1A535C}
-    @media(prefers-reduced-motion:reduce){.site-directory__card{transition:none}.site-directory__card:hover{transform:none}}
+    .primary-nav { gap: 22px; }
+    .nav-item { position: relative; }
+    .nav-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 0;
+      border: 0;
+      background: transparent;
+      color: #567174;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color .2s ease;
+    }
+    .nav-dropdown-btn:hover,
+    .nav-dropdown-btn[aria-expanded="true"],
+    .nav-item.is-active .nav-dropdown-btn { color: var(--teal); }
+    .nav-dropdown-btn svg { transition: transform .2s ease; }
+    .nav-item.is-open .nav-dropdown-btn svg { transform: rotate(180deg); }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 235px;
+      padding: 8px;
+      border: 1px solid #DCEAE2;
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 18px 40px rgba(26, 83, 92, .14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+      z-index: 150;
+    }
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown,
+    .nav-item.is-open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown a {
+      display: flex;
+      flex-direction: column;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background .15s ease;
+    }
+    .nav-dropdown a small {
+      color: #6E8582;
+      font-size: 10.5px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .nav-dropdown a:hover,
+    .nav-dropdown a[aria-current="page"] {
+      background: #EDF7F3;
+    }
+
+    @media (max-width: 860px) {
+      .header-inner { height: 72px; }
+      .menu-toggle {
+        width: 42px; height: 42px; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; gap: 5px;
+        border: 1px solid #DCEAE2; border-radius: 9px; background: white; cursor: pointer;
+      }
+      .menu-toggle span {
+        width: 17px; height: 2px; display: block; border-radius: 5px;
+        background: var(--teal); transition: transform .2s ease, opacity .2s ease;
+      }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+      .primary-nav {
+        position: fixed; top: 104px; right: 0; left: 0;
+        display: flex; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 10px 22px 24px; border-bottom: 1px solid #E3ECE5;
+        background: var(--paper); box-shadow: 0 15px 24px rgba(26, 83, 92, .1);
+        opacity: 0; visibility: hidden; transform: translateY(-10px); transition: .2s ease;
+        max-height: calc(100vh - 104px); overflow-y: auto;
+      }
+      .primary-nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .nav-link, .nav-dropdown-btn {
+        width: 100%; justify-content: space-between;
+        padding: 13px 4px; border-bottom: 1px solid #EDF2ED; font-size: 13px;
+      }
+      .nav-dropdown {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        box-shadow: none; border: 0; border-left: 2px solid var(--sage);
+        border-radius: 0; padding: 4px 0 8px 12px; margin-bottom: 6px;
+        display: none;
+      }
+      .nav-item.is-open .nav-dropdown { display: block; }
+      .nav-cta { margin-top: 14px; }
+    }
+
+    .site-directory { padding: 72px 0; background: #F7F8F3; }
+    .site-directory__intro { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+    .site-directory__intro h2 {
+      margin: 12px 0 8px; color: var(--teal); font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; letter-spacing: -.06em;
+    }
+    .site-directory__intro p { color: #52666a; font-size: 14px; }
+    .site-directory__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .site-directory__card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      height: 100%; padding: 24px; border: 1px solid #dce8e3;
+      border-radius: 17px 17px 17px 6px; background: var(--paper); color: #1A535C;
+      text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .site-directory__card:hover, .site-directory__card:focus-visible {
+      transform: translateY(-4px); border-color: var(--sage);
+      box-shadow: 0 14px 32px rgba(26, 83, 92, .11);
+    }
+    .site-directory__card h3 { margin: 0 0 8px; color: #1A535C; font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+    .site-directory__card p { margin: 0; color: #52666a; font-size: 13px; line-height: 1.6; }
+    .site-directory__card span { display: inline-block; margin-top: 16px; color: #d94e55; font-size: 12px; font-weight: 700; }
+    .directory-group { margin-top: 38px; }
+    .directory-group > h3 {
+      margin-bottom: 14px; color: #1A535C; font-family: var(--font-display);
+      font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px;
+    }
+    .directory-group > h3::before {
+      content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sage);
+    }
+    .footer-grid-unified {
+      display: grid; grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr));
+      gap: 24px; padding-bottom: 32px;
+    }
+    .footer-col h4 {
+      margin: 0 0 12px; color: #9BD9CB; font-size: 11px; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .footer-col a { color: #C5DAD5; font-size: 12px; transition: color .15s ease; }
+    .footer-col a:hover { color: #fff; }
+    @media (max-width: 900px) { .footer-grid-unified { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .footer-grid-unified { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .site-directory__card { transition: none; }
+      .site-directory__card:hover { transform: none; }
+    }
   </style>
-  <script defer src="js/data.js"></script>
-  <script defer src="js/app.js"></script>
-  <script defer src="js/nav-dropdown.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — all content is sample data; donations and support requests are simulated; no real payments are collected or requests sent to a real service.</div>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Charitree home">
-        <img src="images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <img src="images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
         <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a class="nav-link is-active" href="index.html" aria-current="page">Home</a>
-        <a class="nav-link" href="pages/explore-campaigns.html">Campaigns</a>
-        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn" aria-expanded="false" aria-haspopup="true">Get Help <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="pages/request-help.html">Request Help</a><a href="pages/eligibility-guide.html">Eligibility Guide</a><a href="pages/track-request.html">Track Support Request</a></div></div>
-        <a class="nav-link" href="pages/my-donations.html">My Account</a>
-        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="pages/about.html">About Us</a><a href="pages/transparency.html">Transparency</a><a href="pages/contact.html">Contact</a></div></div>
-        <a class="button button--small button--coral nav-cta" href="pages/campaign-details.html?id=education#donate">Donate Now <span aria-hidden="true">→</span></a>
+
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Campaigns
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="pages/explore-campaigns.html">Explore Campaigns<small>Browse, filter &amp; save causes</small></a>
+            <a href="pages/campaign-details.html?id=education">Featured Cause &amp; Donate<small>Try a simulated contribution</small></a>
+            <a href="pages/impact-stories.html">Impact Stories<small>Illustrative community outcomes</small></a>
+            <a href="pages/events.html">Fundraising Events<small>Join upcoming charity events</small></a>
+            <a href="pages/start-fundraiser.html">Start a Fundraiser<small>Create your own campaign page</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Get Help
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="pages/request-help.html">Request Help<small>Submit a support application</small></a>
+            <a href="pages/eligibility-guide.html">Eligibility Guide<small>Check criteria &amp; required docs</small></a>
+            <a href="pages/track-request.html">Track Request<small>Check live application status</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            My Account
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="pages/my-donations.html">My Donations<small>Manage history &amp; monthly pledges</small></a>
+            <a href="pages/donation-receipts.html">Donation Receipts<small>View, print &amp; download records</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            About
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="pages/about.html">About Us<small>Our mission, story &amp; team</small></a>
+            <a href="pages/transparency.html">Transparency Hub<small>Open ledger &amp; fund allocation</small></a>
+            <a href="pages/contact.html">Contact &amp; Volunteer<small>Reach our support desks</small></a>
+          </div>
+        </div>
+
+        <a class="button button--small button--coral nav-cta" href="pages/campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
+
   <main id="main">
     <section class="hero hero--home">
       <div class="container hero-grid">
@@ -55,9 +240,12 @@
           <p class="hero-lead">Welcome to Charitree. Explore campaigns, discover community services, learn about our work and see how thoughtful support can help people.</p>
           <div class="hero-actions">
             <a class="button button--primary" href="pages/explore-campaigns.html">Explore campaigns <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#website-sections">Explore all sections <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#website-sections">Explore all 11 pages <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-proof"><div class="avatar-stack" aria-hidden="true"><span>♥</span><span>✦</span><span>●</span></div><p><strong>One website. Many ways to help.</strong><br><span>Choose the section you want to explore.</span></p></div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><span>♥</span><span>✦</span><span>●</span></div>
+            <p><strong>One website. Many ways to help.</strong><br><span>Choose any section below or use the top menu to navigate.</span></p>
+          </div>
         </div>
         <div class="hero-art-wrap">
           <div class="hero-art-card">
@@ -77,62 +265,197 @@
         </div>
       </div>
     </section>
+
     <section class="trust-strip" aria-label="Charitree website sections">
-      <div class="container trust-strip__inner"><span><b>01</b> Explore campaigns</span><i></i><span><b>02</b> Get support</span><i></i><span><b>03</b> Discover impact</span></div>
+      <div class="container trust-strip__inner">
+        <span><b>01</b> Explore campaigns</span><i></i>
+        <span><b>02</b> Request &amp; track support</span><i></i>
+        <span><b>03</b> Manage donor receipts</span><i></i>
+        <span><b>04</b> Verify open transparency</span>
+      </div>
     </section>
+
     <section class="site-directory" id="website-sections">
       <div class="container">
         <div class="site-directory__intro">
           <span class="eyebrow">The Charitree website</span>
           <h2>Explore all sections<span class="accent-dot">.</span></h2>
-          <p>Choose a section below to visit the pages created for the Charitree group project. Use the Home link in each section to return here.</p>
+          <p>Every page in the Charitree platform is connected through the shared navigation bar and directory below.</p>
         </div>
+
         <div class="directory-group">
           <h3>Campaigns and giving</h3>
           <div class="site-directory__grid">
-            <a class="site-directory__card" href="pages/explore-campaigns.html"><h3>Explore Campaigns</h3><p>Browse, search, filter and save the sample campaigns.</p><span>Explore campaigns →</span></a>
-            <a class="site-directory__card" href="pages/campaign-details.html?id=education"><h3>Campaign Details & Donation</h3><p>Read about a sample cause and try the simulated donation form.</p><span>View featured cause →</span></a>
-            <a class="site-directory__card" href="pages/impact-stories.html"><h3>Impact Stories</h3><p>Read illustrative stories connected to the sample causes.</p><span>Discover impact →</span></a>
+            <a class="site-directory__card" href="pages/explore-campaigns.html">
+              <div><h3>Explore Campaigns</h3><p>Browse, search, filter and save the sample campaigns.</p></div>
+              <span>Explore campaigns →</span>
+            </a>
+            <a class="site-directory__card" href="pages/campaign-details.html?id=education">
+              <div><h3>Campaign Details &amp; Donation</h3><p>Read about a sample cause and try the simulated donation form.</p></div>
+              <span>View featured cause →</span>
+            </a>
+            <a class="site-directory__card" href="pages/impact-stories.html">
+              <div><h3>Impact Stories</h3><p>Read illustrative stories connected to the sample causes.</p></div>
+              <span>Discover impact →</span>
+            </a>
           </div>
         </div>
+
         <div class="directory-group">
           <h3>Getting help</h3>
           <div class="site-directory__grid">
-            <a class="site-directory__card" href="pages/request-help.html"><h3>Request Help</h3><p>Open the help request section.</p><span>Request help →</span></a>
-            <a class="site-directory__card" href="pages/eligibility-guide.html"><h3>Eligibility Guide</h3><p>Read the guidance provided for help requests.</p><span>View eligibility →</span></a>
-            <a class="site-directory__card" href="pages/track-request.html"><h3>Track Request</h3><p>Open the request tracking section.</p><span>Track a request →</span></a>
+            <a class="site-directory__card" href="pages/request-help.html">
+              <div><h3>Request Help</h3><p>Submit a support request for medical, education, food, housing, or water aid.</p></div>
+              <span>Request help →</span>
+            </a>
+            <a class="site-directory__card" href="pages/eligibility-guide.html">
+              <div><h3>Eligibility Guide</h3><p>Check eligibility criteria and prepare required documents.</p></div>
+              <span>View eligibility →</span>
+            </a>
+            <a class="site-directory__card" href="pages/track-request.html">
+              <div><h3>Track Request</h3><p>Check live progress and upload verification documents using your Tracking ID.</p></div>
+              <span>Track a request →</span>
+            </a>
           </div>
         </div>
+
         <div class="directory-group">
           <h3>Donor account</h3>
           <div class="site-directory__grid">
-            <a class="site-directory__card" href="pages/my-donations.html"><h3>My Donations</h3><p>View the donor account and sample donation records.</p><span>Open my donations →</span></a>
-            <a class="site-directory__card" href="pages/donation-receipts.html"><h3>Donation Receipts</h3><p>View and print simulated donation receipts.</p><span>View receipts →</span></a>
+            <a class="site-directory__card" href="pages/my-donations.html">
+              <div><h3>My Donations</h3><p>View your donor dashboard, sample donation records, and monthly pledges.</p></div>
+              <span>Open my donations →</span>
+            </a>
+            <a class="site-directory__card" href="pages/donation-receipts.html">
+              <div><h3>Donation Receipts</h3><p>Search, preview, print, and download simulated donation receipts.</p></div>
+              <span>View receipts →</span>
+            </a>
           </div>
         </div>
+
         <div class="directory-group">
           <h3>About Charitree</h3>
           <div class="site-directory__grid">
-            <a class="site-directory__card" href="pages/about.html"><h3>About Us</h3><p>Learn about the Charitree project.</p><span>About Charitree →</span></a>
-            <a class="site-directory__card" href="pages/contact.html"><h3>Contact</h3><p>Open the contact information page.</p><span>Contact us →</span></a>
-            <a class="site-directory__card" href="pages/transparency.html"><h3>Transparency</h3><p>Read the project's transparency information.</p><span>View transparency →</span></a>
+            <a class="site-directory__card" href="pages/about.html">
+              <div><h3>About Us</h3><p>Learn about Charitree's mission, operating principles, and team.</p></div>
+              <span>About Charitree →</span>
+            </a>
+            <a class="site-directory__card" href="pages/transparency.html">
+              <div><h3>Transparency</h3><p>Inspect live fund allocations and the audited disbursement ledger.</p></div>
+              <span>View transparency →</span>
+            </a>
+            <a class="site-directory__card" href="pages/contact.html">
+              <div><h3>Contact</h3><p>Reach donor support, volunteer coordinators, or community partnerships.</p></div>
+              <span>Contact us →</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="brand brand--footer" href="index.html"><img src="images/charitree-logo.jpg" alt="" class="brand__logo"><span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span></a>
-      <p class="footer-motto">Helping good intentions find their next step.</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a><a href="pages/explore-campaigns.html">Explore campaigns</a><a href="pages/request-help.html">Request help</a><a href="pages/eligibility-guide.html">Eligibility guide</a><a href="pages/track-request.html">Track support request</a><a href="pages/my-donations.html">My donations</a><a href="pages/donation-receipts.html">Donation receipts</a><a href="pages/impact-stories.html">Impact stories</a><a href="pages/about.html">About us</a><a href="pages/transparency.html">Transparency</a><a href="pages/contact.html">Contact</a>
+    <div class="container footer-grid-unified">
+      <div>
+        <a class="brand brand--footer" href="index.html">
+          <img src="images/charitree-logo.jpg" alt="" class="brand__logo">
+          <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+        </a>
+        <p class="footer-motto" style="margin-top: 12px;">Helping good intentions find their next step.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Campaigns</h4>
+        <ul>
+          <li><a href="pages/explore-campaigns.html">Explore Campaigns</a></li>
+          <li><a href="pages/campaign-details.html?id=education">Featured Cause</a></li>
+          <li><a href="pages/impact-stories.html">Impact Stories</a></li>
+          <li><a href="pages/events.html">Fundraising Events</a></li>
+          <li><a href="pages/start-fundraiser.html">Start a Fundraiser</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="pages/request-help.html">Request Help</a></li>
+          <li><a href="pages/eligibility-guide.html">Eligibility Guide</a></li>
+          <li><a href="pages/track-request.html">Track Request</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Donor Account</h4>
+        <ul>
+          <li><a href="pages/my-donations.html">My Donations</a></li>
+          <li><a href="pages/donation-receipts.html">Donation Receipts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Charitree</h4>
+        <ul>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="pages/transparency.html">Transparency</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span data-year></span> Charitree. Student project prototype.</span>
-      <span>Demo only · No real donations or payments are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
+      <span>© <span id="current-year"></span> Charitree. Student project prototype.</span>
+      <span>Sample content only · No real donations are processed.</span>
     </div>
   </footer>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".primary-nav");
+    if (menuButton && nav) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("is-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+    }
+
+    document.querySelectorAll(".nav-dropdown-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const item = btn.closest(".nav-item");
+        const willOpen = !item.classList.contains("is-open");
+        document.querySelectorAll(".nav-item.is-open").forEach((openItem) => {
+          openItem.classList.remove("is-open");
+          openItem.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+        });
+        item.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".nav-item")) {
+        document.querySelectorAll(".nav-item.is-open").forEach((openItem) => {
+          openItem.classList.remove("is-open");
+          openItem.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+        });
+      }
+      if (nav && nav.classList.contains("is-open") && !nav.contains(event.target) && !menuButton.contains(event.target)) {
+        nav.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".nav-item.is-open").forEach((openItem) => {
+          openItem.classList.remove("is-open");
+          openItem.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+        });
+        if (nav && nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.focus();
+        }
+      }
+    });
+  </script>
 </body>
 </html>

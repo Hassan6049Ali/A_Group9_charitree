@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Clean Water Initiative artwork">
+  <rect width="600" height="320" fill="#ebf6f4"/>
+  <path d="M300 58 C345 122 375 162 375 200 A75 75 0 1 1 225 200 C225 162 255 122 300 58 Z" fill="#06553f"/>
+  <path d="M272 195 A35 35 0 0 0 315 232" fill="none" stroke="#75d5b3" stroke-width="8" stroke-linecap="round"/>
+  <path d="M0 278 Q150 250 300 278 T600 278 L600 320 L0 320 Z" fill="#0b6b4f" opacity="0.22"/>
+</svg>
