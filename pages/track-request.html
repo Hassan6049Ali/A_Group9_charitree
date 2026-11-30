@@ -1,22 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Track the progress of your Charitree support request.">
   <title>Track Support Request | Charitree</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/nav-unified.css">
+  <link rel="stylesheet" href="../css/support.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
+<body data-page="support-track">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Charitree home">
-        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <img src="../images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
         <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
@@ -74,36 +78,55 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
-    <h1 class="page-title">Track Support Request</h1>
-
-    <div class="track-layout">
-      <!-- Search -->
-      <section class="box" aria-label="Track a request">
-        <form id="track-form" class="box__body" novalidate>
-          <div class="field">
-            <label for="tracking-id">Tracking ID</label>
-            <input type="text" id="tracking-id" placeholder="CHR-2026-884" autocomplete="off" />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> Get help</span>
+          <h1>Track support request<span class="accent-dot">.</span></h1>
+          <p>Follow your request from submission to funds disbursed.</p>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="request-help.html">Get help</a><span aria-hidden="true">/</span>
+            <span>Track support request</span>
           </div>
-          <div class="field">
-            <label for="cnic">CNIC</label>
-            <input type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
-          </div>
-          <button type="submit" class="btn btn-block">Track Request</button>
-        </form>
-        <div id="track-result" role="status" aria-live="polite" hidden></div>
-      </section>
+        </div>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
+        </div>
+      </div>
+    </section>
 
-      <!-- Progress -->
-      <section aria-label="Request progress">
-        <ol id="steps" class="steps">
-          <li class="step"><span class="step__dot">1</span><span>Request Submitted</span></li>
-          <li class="step"><span class="step__dot">2</span><span>Under Review</span></li>
-          <li class="step"><span class="step__dot">3</span><span>Approved</span></li>
-          <li class="step"><span class="step__dot">4</span><span>Funds Disbursed</span></li>
-        </ol>
-      </section>
-    </div>
+    <section class="support-section">
+      <div class="container track-layout">
+        <section class="support-card" aria-label="Track a request">
+          <h2 class="support-card__title">Enter your details</h2>
+          <p class="support-card__sub">Use the Tracking ID you received when you submitted your request.</p>
+          <form id="track-form" novalidate>
+            <div class="field-group">
+              <label for="tracking-id">Tracking ID</label>
+              <input class="text-input" type="text" id="tracking-id" placeholder="CHR-2026-884" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="cnic">CNIC</label>
+              <input class="text-input" type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
+            </div>
+            <button type="submit" class="button button--coral button--full">Track request</button>
+          </form>
+          <div id="track-result" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="support-card" aria-label="Request progress">
+          <h2 class="support-card__title">Request progress</h2>
+          <ol id="steps" class="steps">
+            <li class="step"><span class="step__dot">1</span><span>Request Submitted</span></li>
+            <li class="step"><span class="step__dot">2</span><span>Under Review</span></li>
+            <li class="step"><span class="step__dot">3</span><span>Approved</span></li>
+            <li class="step"><span class="step__dot">4</span><span>Funds Disbursed</span></li>
+          </ol>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -229,7 +252,7 @@
         file.type = "file";
         file.hidden = true;
         file.accept = ".pdf,.jpg,.jpeg,.png";
-        const upload = el("button", "btn btn-teal btn-sm", "Upload Document");
+        const upload = el("button", "button button--primary button--small", "Upload Document");
         upload.type = "button";
         upload.addEventListener("click", () => file.click());
         file.addEventListener("change", () => {
@@ -272,7 +295,7 @@
       if (preset) idInput.value = preset;
     })();
   </script>
-<script>
+  <script>
     (function () {
       document.querySelectorAll("[data-year]").forEach(function (el) {
         el.textContent = new Date().getFullYear();

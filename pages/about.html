@@ -1,22 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Learn about Charitree's mission, community-led programs, governance principles, and the team growing transparent humanitarian impact.">
   <title>About Us | Charitree Charity Platform</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/nav-unified.css">
+  <link rel="stylesheet" href="../css/about-pages.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
+<body data-page="about-about">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Charitree home">
-        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <img src="../images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
         <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
@@ -74,21 +78,27 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main">
     <section class="page-hero">
-      <div class="container">
-        <span class="badge badge-sage">Our Mission &amp; Story</span>
-        <h1>Rooted in Community, Verified in the Open</h1>
-        <p class="page-hero__lead">
-          Charitree connects everyday donors with vetted grassroots initiatives across education, clean water, primary healthcare, and urban reforestation—with every rupee and dollar accounted for publicly.
-        </p>
-        <div class="page-hero__actions">
-          <a class="btn btn-cta" href="transparency.html">Explore Fund Breakdown</a>
-          <a class="btn btn-outline-light" href="contact.html">Partner With Us</a>
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> Our Mission &amp; Story</span>
+          <h1>Rooted in Community, Verified in the Open<span class="accent-dot">.</span></h1>
+          <p>Charitree connects everyday donors with vetted grassroots initiatives across education, clean water, primary healthcare, and urban reforestation—with every rupee and dollar accounted for publicly.</p>
+          <div class="hero-actions" style="margin-top:22px"><a class="button button--small button--coral" href="transparency.html">Explore Fund Breakdown</a><a class="button button--small button--outline" href="contact.html">Partner With Us</a></div>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="about.html">About</a><span aria-hidden="true">/</span>
+            <span>About Us</span>
+          </div>
+        </div>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
         </div>
       </div>
     </section>
 
+    <div class="about-pages">
     <section class="section" aria-labelledby="impact-heading">
       <div class="container">
         <div class="section-header">
@@ -208,6 +218,8 @@
         </div>
       </div>
     </section>
+  
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -260,7 +272,8 @@
   </footer>
 
   <script src="../js/main.js"></script>
-<script>
+  <script src="../js/about-pages.js"></script>
+  <script>
     (function () {
       document.querySelectorAll("[data-year]").forEach(function (el) {
         el.textContent = new Date().getFullYear();

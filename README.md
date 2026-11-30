@@ -1,24 +1,35 @@
-# Charitree — Jawad's Three Website Pages
+# Charitree — Growing Hope Together
 
-**Tagline:** Growing hope together  
-**Theme:** Charity & Donation Drive  
-**Member:** Muhammad Jawad Ahmad  
-**Roll No.:** 26I-3028  
-**Pages:** Home, Explore Campaigns, Campaign Details & Donation
+## Theme
+Theme #45: Charity and donation drive (Community & Lifestyle)
 
-Charitree is a student-project prototype that helps visitors explore sample community causes and experience a guided donation journey. It uses the supplied Charitree logo and the project palette: Teal `#1A535C`, Soft Sage `#4ECDC4`, Warm Coral `#FF6B6B`, and an Off-White background `#F7F8F3`.
+**Description:** Charitree is a student-built charity and donation website. Visitors explore community causes and make simulated donations, donors review their giving and its impact, and people in need check eligibility, request help and track their support request.
 
-> **Prototype disclaimer:** Campaign names, campaign totals, goals, supporters and progress values are illustrative sample data. The donation form is simulated. It does not collect payment-card or bank information, connect to a payment provider, or transfer money. Do not present the sample campaigns as live fundraising campaigns.
+> **Prototype disclaimer:** Campaigns, totals, receipts and tracked requests use sample data. Donations are simulated; no payment-card or bank information is collected and no money is transferred.
+
+## Links
+- **GitHub Repository:** https://github.com/Hassan6049Ali/A_Group9_charitree
+- **Live Website:** *Pending deployment from the `main` branch*
+- **Google Form (User Feedback):** *To be added by the group*
 
 ## Pages
 
-| Page | File | Purpose |
+| Page | File | Member |
 |---|---|---|
-| Home | `index.html` | Charitree introduction, featured causes and how-it-works overview |
-| Explore Campaigns | `pages/explore-campaigns.html` | Search, category filters, sorting, saving campaigns and recently viewed campaigns |
-| Campaign Details & Donation | `pages/campaign-details.html?id=education` | Dynamic campaign detail, progress, FAQ and validated demo donation journey |
+| Home | `index.html` | Muhammad Jawad Ahmad (26I-3028) |
+| Explore Campaigns | `pages/explore-campaigns.html` | Muhammad Jawad Ahmad (26I-3028) |
+| Campaign Details & Donation | `pages/campaign-details.html?id=education` (also `clean-water`, `food-support`) | Muhammad Jawad Ahmad (26I-3028) |
+| My Donations | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Donation Receipts | `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Impact Stories | `pages/impact-stories.html` | Owais Ahmed (i263263) |
+| Eligibility Guide | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Request Help | `pages/request-help.html` | Aiman Zahid (26i-3221) |
+| Track Support Request | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| About Us | `pages/about.html` | Hassan Ali (26I-6049) |
+| Transparency Reports | `pages/transparency.html` | Hassan Ali (26I-6049) |
+| Contact | `pages/contact.html` | Hassan Ali (26I-6049) |
 
-The campaign details page reads the `id` query parameter. Supported sample IDs are `education`, `clean-water`, and `food-support`.
+Every page is reachable from the Home page through the navigation bar. For the Track Support Request demo, try Tracking ID `CHR-2026-884` with CNIC `61101-4829103-5` (75% progress) or `CHR-2026-512` with CNIC `37405-9182736-2` (funds disbursed).
 
 ## Feature table
 
@@ -35,6 +46,14 @@ The campaign details page reads the `id` query parameter. Supported sample IDs a
 | Donation impact preview updates when the amount changes | Logic & Calculation | Campaign Details & Donation | Muhammad Jawad Ahmad (26I-3028) |
 | Funding progress percentage calculated from sample raised and goal values | Logic & Calculation | Home, Explore Campaigns, Campaign Details & Donation | Muhammad Jawad Ahmad (26I-3028) |
 | Responsive desktop/tablet/mobile layouts, skip link, semantic landmarks, labels, keyboard focus and reduced-motion support | Responsive & Accessible | All three pages | Muhammad Jawad Ahmad (26I-3028) |
+| My Donations list built from seed data plus donations made on the site (localStorage), with summary totals such as active monthly pledges | Data & Display | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Search, four sort options (newest, highest, lowest, by campaign) and filters (All, Active, Monthly, One-time) with a clear-filters button and an empty-state message | Interaction | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Pause or resume a monthly pledge, saved in localStorage with a confirmation toast | State & Memory | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Receipt history generated from donation data, with search, sort options and category/frequency filters | Data & Display | `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Receipt preview opened from a `?receipt=` link, and receipt download as a text file | Interaction | `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Impact stories rendered from JavaScript data, with live search, category filter chips, reset and empty state | Data & Display | `pages/impact-stories.html` | Owais Ahmed (i263263) |
+| Donation impact snippet calculated from the donated amount and campaign | Logic & Calculation | `pages/my-donations.html`, `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Responsive donor pages with account tab navigation | Responsive & Accessible | `pages/my-donations.html`, `pages/donation-receipts.html`, `pages/impact-stories.html` | Owais Ahmed (i263263) |
 | Support program data and checklist items rendered from JavaScript data (`js/support-data.js`) | Data & Display | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
 | Tracked request details (name, category, amount, progress) rendered from request data | Data & Display | `pages/track-request.html` | Aiman Zahid (26i-3221) |
 | "Check My Eligibility" form with inline validation for income, household size and category | Forms & Input | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
@@ -47,65 +66,43 @@ The campaign details page reads the `id` query parameter. Supported sample IDs a
 | Four-step progress stepper, progress bar and Upload Document button | Interaction | `pages/track-request.html` | Aiman Zahid (26i-3221) |
 | Per-capita income calculator that returns an aid tier and recommended cap | Logic & Calculation | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
 | Responsive navigation: mobile hamburger menu, dropdowns, skip link and visible focus states | Responsive & Accessible | all three pages | Aiman Zahid (26i-3221) |
+| Fund category filter tabs that filter the allocation cards and the disbursement ledger rows | Interaction | `pages/transparency.html` | Hassan Ali (26I-6049) |
+| Allocation progress bars and fiscal overview figures for each cause | Data & Display | `pages/transparency.html` | Hassan Ali (26I-6049) |
+| Contact form with real-time and submit-time validation, topic selection, required consent and live message character counter | Forms & Input | `pages/contact.html` | Hassan Ali (26I-6049) |
+| Mission, impact figures, timeline and team sections with links to Transparency and Contact | Data & Display | `pages/about.html` | Hassan Ali (26I-6049) |
+| Responsive layouts, accessible labels and error messages on About, Transparency and Contact | Responsive & Accessible | `pages/about.html`, `pages/transparency.html`, `pages/contact.html` | Hassan Ali (26I-6049) |
 
 ## Contribution table
 
 | Name | Roll Number | Pages Built | Features Built |
 |---|---|---|---|
 | Muhammad Jawad Ahmad | 26I-3028 | Home; Explore Campaigns; Campaign Details & Donation | Data-driven campaign display; search/filter/sort; saved and recently viewed campaigns; validated donation simulator; impact calculation; responsive and accessible navigation |
-| Owais Ahmed | i263263 | My Donations; Donation Receipts; Impact Stories | Donation dashboard; receipt search and preview; impact story search and category filters; responsive donor pages |
+| Owais Ahmed | i263263 | `pages/my-donations.html`, `pages/donation-receipts.html`, `pages/impact-stories.html` | Donation dashboard with search, sort, filters and pausable monthly pledges; receipt history, preview and download; impact stories with search and category filters; impact calculation; responsive donor pages |
 | Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html` | Eligibility calculator and checklist, Request Help form with CNIC validation and Tracking ID, request tracking with progress stepper and document upload, responsive navigation |
+| Hassan Ali | 26I-6049 | `pages/about.html`, `pages/transparency.html`, `pages/contact.html` | Mission and impact page; transparency fund filters with allocation progress and ledger; contact form with live validation; responsive pages |
 
 ## Folder structure
 
 ```text
-Charitree_Jawad_Website/
-├── index.html
-├── pages/
-│   ├── explore-campaigns.html
-│   └── campaign-details.html
-├── css/
-│   └── styles.css
-├── js/
-│   ├── data.js
-│   └── app.js
-├── images/
-│   └── charitree-logo.jpg
-└── README.md
+index.html                 Home page
+pages/                     all other pages
+css/                       styles.css (shared site styles), support.css (Aiman), about-pages.css (Hassan), donor-portal.css, donation-receipts.css, impact-stories.css
+js/                        app.js, data.js (campaigns); donor-portal.js, donation-receipts.js, impact-stories.js;
+                           main.js, support-data.js, eligibility.js (Aiman); about-pages.js (Hassan)
+images/                    logo
+docs/                      implementation plan, prototype and feedback photos, ai-logs/<roll-number>/
+README.md
 ```
 
 ## Run the website
 
-The project uses HTML5, CSS3 and vanilla JavaScript. It does not require a build step or package installation.
-
-**Option A — VS Code Live Server**
-
-1. Extract the ZIP file.
-2. Open the extracted `Charitree_Jawad_Website` folder in VS Code.
-3. Install/enable the Live Server extension if your VS Code does not already have it.
-4. Right-click `index.html` and choose **Open with Live Server**.
-5. Test the navigation and donation simulation.
-
-**Option B — Python local server**
-
-Open a terminal in the extracted folder and run:
+The project uses HTML5, CSS3 and vanilla JavaScript with no build step. Serve the repository root with a local server, for example:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
-
-Do not open nested pages directly using `file://` if your browser restricts local storage or URL behaviour. Use Live Server or the local server instead.
-
-## Before merging into the group repository
-
-1. Keep the group's existing shared file/folder structure where possible. Copy `index.html`, `pages/`, `css/`, `js/`, and `images/` into the group's repository root, merging folders carefully rather than deleting other members' work.
-2. Check that the shared navigation and footer labels match the rest of the group's website.
-3. Replace the sample campaign content and illustrative progress figures only after the group has agreed on final project content.
-4. Compare the implementation with the hand-drawn horizontal and vertical prototypes and incorporate the actual user feedback/change table. This ZIP was built from the assigned page names and project brief; no personal prototype chart or completed feedback data was supplied with this request.
-5. Test on desktop and mobile, including empty search results, all category filters, saved campaigns, custom donation amounts below/above the allowed range, invalid name/email, and a successful simulated donation.
-6. Make your own meaningful commits and pull request in your own branch. Do not fabricate commits, user testing responses or AI session logs.
+Then open `http://localhost:8000`. Use a local server instead of opening files with `file://`, so `localStorage` and links behave correctly.
 
 ## Image disclosure
 
@@ -117,13 +114,6 @@ The Charitree logo in `images/charitree-logo.jpg` was supplied by the project ow
 - CSS3 Flexbox and Grid, responsive breakpoints and reduced-motion styling
 - Vanilla JavaScript for data rendering, filtering, localStorage state, validation and donation simulation
 - No React, Vue, Angular, jQuery or other JavaScript framework
-
-## Links to fill in after deployment
-
-- GitHub repository: https://github.com/Hassan6049Ali/A_Group9_charitree
-- Live website: `ADD_GITHUB_PAGES_URL`
-- Google Form: `ADD_CHARITREE_FEEDBACK_FORM_URL`
-
 
 ## Feedback-driven improvements
 Based on two prototype feedback responses, the campaign donation panel was moved from the right sidebar to a centered position below the campaign information. The donation limits (minimum Rs. 100 and maximum Rs. 1,000,000) were given stronger visual emphasis beside the amount field. The donation panel and preset amount layout were adjusted for responsive screens. Re-test these changes locally before reporting final QA results.
