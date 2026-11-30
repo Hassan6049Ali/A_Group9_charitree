@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Charitree default fundraiser cover">
+  <rect width="600" height="320" fill="#f3f8f6"/>
+  <rect x="284" y="175" width="32" height="90" rx="8" fill="#782f15"/>
+  <circle cx="300" cy="130" r="64" fill="#06553f"/>
+  <circle cx="250" cy="155" r="42" fill="#0b6b4f"/>
+  <circle cx="350" cy="155" r="42" fill="#0b6b4f"/>
+  <circle cx="300" cy="100" r="34" fill="#75d5b3" opacity="0.5"/>
+  <path d="M120 265 Q300 245 480 265" fill="none" stroke="#06553f" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+</svg>

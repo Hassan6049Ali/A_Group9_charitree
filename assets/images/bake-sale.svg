@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Bake Sale Drive artwork">
+  <rect width="600" height="320" fill="#fdf7f2"/>
+  <path d="M90 120 L510 120 L485 168 L115 168 Z" fill="#782f15"/>
+  <g fill="#f7e5dc">
+    <rect x="135" y="120" width="42" height="48"/>
+    <rect x="220" y="120" width="42" height="48"/>
+    <rect x="305" y="120" width="42" height="48"/>
+    <rect x="390" y="120" width="42" height="48"/>
+  </g>
+  <rect x="130" y="168" width="340" height="105" fill="#ffffff" stroke="#d9d0cb" stroke-width="3"/>
+  <rect x="150" y="216" width="300" height="18" rx="5" fill="#06553f"/>
+  <circle cx="215" cy="198" r="16" fill="#e6a77c"/>
+  <circle cx="300" cy="196" r="18" fill="#d98b5f"/>
+  <circle cx="385" cy="198" r="16" fill="#e6a77c"/>
+  <circle cx="300" cy="176" r="5" fill="#782f15"/>
+</svg>

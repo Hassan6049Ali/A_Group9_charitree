@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
+  <meta name="description" content="View fundraiser details, progress, updates, donors and pledge support on Charitree.">
+  <title>Fundraiser Details | Charitree</title>
+  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/nav-unified.css">
+  <link rel="stylesheet" href="../css/my-pages.css">
+</head>
+<body data-page="fundraiser-details">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <div class="nav-item is-active">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Campaigns
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="explore-campaigns.html">Explore Campaigns<small>Browse, filter &amp; save causes</small></a>
+            <a href="campaign-details.html?id=education">Featured Cause &amp; Donate<small>Try a simulated contribution</small></a>
+            <a href="impact-stories.html">Impact Stories<small>Illustrative community outcomes</small></a>
+            <a href="events.html">Fundraising Events<small>Join upcoming charity events</small></a>
+            <a href="start-fundraiser.html">Start a Fundraiser<small>Create your own campaign page</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Get Help
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="request-help.html">Request Help<small>Submit a support application</small></a>
+            <a href="eligibility-guide.html">Eligibility Guide<small>Check criteria &amp; required docs</small></a>
+            <a href="track-request.html">Track Request<small>Check live application status</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            My Account
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="my-donations.html">My Donations<small>Manage history &amp; monthly pledges</small></a>
+            <a href="donation-receipts.html">Donation Receipts<small>View, print &amp; download records</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            About
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="about.html">About Us<small>Our mission, story &amp; team</small></a>
+            <a href="transparency.html">Transparency Hub<small>Open ledger &amp; fund allocation</small></a>
+            <a href="contact.html">Contact &amp; Volunteer<small>Reach our support desks</small></a>
+          </div>
+        </div>
+        <a class="nav-cta" href="campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container detail-breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+      <a href="events.html">Fundraising events</a><span aria-hidden="true">/</span>
+      <span>Fundraiser details</span>
+    </div>
+
+    <section class="section section--details-page">
+      <div class="container">
+        <div class="details-layout">
+          <section aria-label="Campaign information">
+            <img id="details-hero-img" class="details-hero-img" src="../assets/images/education-run.svg" alt="Campaign cover">
+            <h1 id="details-title" class="details-title">Run for Education</h1>
+            <p id="details-organiser" class="details-organiser">Organised by Ayesha Khan</p>
+
+            <div class="details-progress-wrap">
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="details-progress-track">
+                <div id="details-progress-fill" class="progress-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <p id="details-stats" class="details-stats">Rs 120,000 of Rs 200,000 · 86 donors · 12 days left</p>
+
+            <div class="tab-pills" role="tablist" aria-label="Fundraiser sections">
+              <button class="filter-pill is-active" type="button" data-tab="story" role="tab" aria-selected="true">Story</button>
+              <button class="filter-pill" type="button" data-tab="updates" role="tab" aria-selected="false">Updates</button>
+              <button class="filter-pill" type="button" data-tab="donors" role="tab" aria-selected="false">Donors</button>
+            </div>
+
+            <div id="tab-panel" class="tab-panel" role="tabpanel">
+              <p style="margin-top:0;">Why this run matters to our community.</p>
+              <p>Funds cover school fees, textbooks, and uniforms for 40 children.</p>
+              <p style="margin-bottom:0;font-size:0.88rem;color:var(--text-muted);">
+                Starter Page 3 scaffold — full campaign interactions will be expanded by the Page 3 owner.
+              </p>
+            </div>
+          </section>
+
+          <aside id="donate-card" class="donation-card details-donation-card" aria-label="Make a donation">
+            <div class="donation-card__top">
+              <span class="pill pill--coral">Demo donation</span>
+              <span class="secure-label"><span aria-hidden="true">◇</span> Safe prototype</span>
+            </div>
+            <h2>Make a donation</h2>
+            <div class="preset-grid">
+              <button class="preset-btn" type="button" data-amount="500">Rs 500</button>
+              <button class="preset-btn" type="button" data-amount="1000">Rs 1,000</button>
+              <button class="preset-btn" type="button" data-amount="2500">Rs 2,500</button>
+              <button class="preset-btn" type="button" data-amount="5000">Rs 5,000</button>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="sr-only" for="custom-donation-input">Custom amount (Rs)</label>
+              <input
+                id="custom-donation-input"
+                class="form-control"
+                type="number"
+                min="1"
+                placeholder="Custom amount (Rs)"
+              >
+            </div>
+
+            <button id="donate-submit-btn" class="btn btn-primary" type="button" style="width:100%;">Donate Now</button>
+
+            <div class="secondary-action-grid">
+              <button id="save-campaign-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
+              <button id="share-campaign-btn" class="btn btn-secondary btn-sm" type="button">Share</button>
+            </div>
+
+            <div id="donation-error" class="field-error-bar" role="alert" style="margin-top:12px;">Error: minimum Rs 100</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid-unified">
+      <div>
+        <a class="brand brand--footer" href="../index.html">
+          <img src="../images/charitree-logo.jpg" alt="" class="brand__logo">
+          <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+        </a>
+        <p class="footer-motto">Helping good intentions find their next step.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Campaigns</h4>
+        <ul>
+          <li><a href="explore-campaigns.html">Explore Campaigns</a></li>
+          <li><a href="campaign-details.html?id=education">Featured Cause</a></li>
+          <li><a href="impact-stories.html">Impact Stories</a></li>
+          <li><a href="events.html">Fundraising Events</a></li>
+          <li><a href="start-fundraiser.html">Start a Fundraiser</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="request-help.html">Request Help</a></li>
+          <li><a href="eligibility-guide.html">Eligibility Guide</a></li>
+          <li><a href="track-request.html">Track Request</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Donor Account</h4>
+        <ul>
+          <li><a href="my-donations.html">My Donations</a></li>
+          <li><a href="donation-receipts.html">Donation Receipts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Charitree</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="transparency.html">Transparency</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Charitree. Student project prototype.</span>
+      <span>Sample content only · No real donations are processed.</span>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../js/nav.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const FEATURED = {
+        id: "run-for-education",
+        title: "Run for Education",
+        organiser: "Ayesha Khan",
+        raised: 120000,
+        goal: 200000,
+        donors: 86,
+        daysLeft: 12,
+        image: "../assets/images/education-run.svg",
+        story: "Why this run matters to our community. Funds cover school fees for 40 children.",
+      };
+
+      const BUILTIN_MAP = {
+        "margalla-charity-walk": {
+          title: "Margalla Charity Walk",
+          organiser: "Ayesha Khan",
+          raised: 120000,
+          goal: 200000,
+          donors: 86,
+          daysLeft: 6,
+          image: "../assets/images/margalla-walk.svg",
+          story: "A 5km community trail walk at Trail 3 Margalla Hills supporting school supplies and scholarships.",
+        },
+        "hope-gala-dinner": {
+          title: "Hope Gala Dinner",
+          organiser: "Bilal Ahmed",
+          raised: 80000,
+          goal: 300000,
+          donors: 42,
+          daysLeft: 12,
+          image: "../assets/images/hope-gala.svg",
+          story: "An evening community dinner and charity auction raising funds for pediatric clinic equipment.",
+        },
+        "bake-sale-drive": {
+          title: "Bake Sale Drive",
+          organiser: "Sana Tariq",
+          raised: 45000,
+          goal: 60000,
+          donors: 64,
+          daysLeft: 14,
+          image: "../assets/images/bake-sale.svg",
+          story: "Weekend artisan bake sale hosted by university volunteers to fund warm winter meal kits.",
+        },
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      let campaign = { ...FEATURED };
+
+      if (id && BUILTIN_MAP[id]) {
+        campaign = { id, ...BUILTIN_MAP[id] };
+      } else if (id) {
+        try {
+          const published = JSON.parse(localStorage.getItem("charitree_published_fundraisers") || "[]");
+          const match = published.find((item) => item.id === id);
+          if (match) {
+            const msLeft = new Date(match.endDate).getTime() - Date.now();
+            campaign = {
+              id: match.id,
+              title: match.title,
+              organiser: match.organiser || "Community Organizer",
+              raised: Number(match.raised || 0),
+              goal: Number(match.goal || 5000),
+              donors: Number(match.donors || 0),
+              daysLeft: Math.max(1, Math.ceil(msLeft / 86400000)),
+              image: match.coverImage || "../assets/images/default-cover.svg",
+              story: match.story,
+            };
+          }
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+
+      const heroImg = document.getElementById("details-hero-img");
+      const titleEl = document.getElementById("details-title");
+      const organiserEl = document.getElementById("details-organiser");
+      const fillEl = document.getElementById("details-progress-fill");
+      const statsEl = document.getElementById("details-stats");
+      const tabPanel = document.getElementById("tab-panel");
+      const customInput = document.getElementById("custom-donation-input");
+      const donateBtn = document.getElementById("donate-submit-btn");
+      const errorBar = document.getElementById("donation-error");
+      const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+
+      function renderCampaign() {
+        const pct = campaign.goal > 0 ? Math.min(100, Math.round((campaign.raised / campaign.goal) * 100)) : 0;
+        heroImg.src = campaign.image;
+        titleEl.textContent = campaign.title;
+        organiserEl.textContent = `Organised by ${campaign.organiser}`;
+        fillEl.style.width = `${pct}%`;
+        statsEl.textContent = `Rs ${campaign.raised.toLocaleString("en-US")} of Rs ${campaign.goal.toLocaleString("en-US")} · ${campaign.donors} donors · ${campaign.daysLeft} days left`;
+      }
+
+      function renderTab(tabName) {
+        if (tabName === "updates") {
+          tabPanel.innerHTML = "<p style='margin:0;'><strong>Latest Update:</strong> Venue &amp; volunteer briefing confirmed for this weekend. Thank you to all early donors!</p>";
+        } else if (tabName === "donors") {
+          tabPanel.innerHTML = "<p style='margin:0;'><strong>Recent Donors:</strong> Sara M. (Rs 5,000) · Hamza K. (Rs 2,500) · Anonymous (Rs 1,000)</p>";
+        } else {
+          tabPanel.innerHTML = `<p style="margin-top:0;">${campaign.story}</p><p style="margin-bottom:0;font-size:0.88rem;color:var(--text-muted);">Starter Page 3 scaffold — full campaign interactions will be expanded by the Page 3 owner.</p>`;
+        }
+      }
+
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-tab]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          renderTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          presetBtns.forEach((b) => b.classList.toggle("is-selected", b === btn));
+          customInput.value = btn.getAttribute("data-amount");
+          errorBar.classList.remove("is-visible");
+        });
+      });
+
+      donateBtn.addEventListener("click", () => {
+        const amount = Number(customInput.value);
+        if (!Number.isFinite(amount) || amount < 100) {
+          errorBar.classList.add("is-visible");
+          return;
+        }
+        errorBar.classList.remove("is-visible");
+        campaign.raised += amount;
+        campaign.donors += 1;
+        renderCampaign();
+        if (window.CharitreeUI) {
+          window.CharitreeUI.showToast(`Thank you for pledging Rs ${amount.toLocaleString("en-US")}!`);
+        }
+      });
+
+      document.getElementById("save-campaign-btn").addEventListener("click", () => {
+        if (window.CharitreeUI) window.CharitreeUI.showToast("Campaign saved to your list");
+      });
+
+      document.getElementById("share-campaign-btn").addEventListener("click", () => {
+        if (window.CharitreeUI) window.CharitreeUI.showToast("Campaign link copied for sharing");
+      });
+
+      renderCampaign();
+      renderTab("story");
+    })();
+  </script>
+</body>
+</html>
