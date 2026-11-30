@@ -458,3 +458,16 @@ button { color: inherit; }
 @media (max-width: 600px) {
   .section--detail .amount-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Get Help dropdown in the main navigation */
+.nav-dropdown { position: relative; }
+.nav-dropdown__btn { background: none; border: 0; cursor: pointer; font-family: inherit; }
+.nav-dropdown__menu { position: absolute; top: 100%; left: -12px; z-index: 30; min-width: 215px; display: none; padding: 8px; border: 1px solid #E3ECE5; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); }
+.nav-dropdown:hover .nav-dropdown__menu, .nav-dropdown.is-open .nav-dropdown__menu { display: block; }
+.nav-dropdown__menu a { display: block; padding: 9px 12px; border-radius: 9px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.nav-dropdown__menu a:hover { background: var(--sage-soft); color: var(--teal); }
+@media (max-width: 760px) {
+  .nav-dropdown__menu { position: static; padding: 0 0 0 14px; border: 0; box-shadow: none; background: transparent; }
+  .nav-dropdown:hover .nav-dropdown__menu { display: none; }
+  .nav-dropdown.is-open .nav-dropdown__menu { display: block; }
+}
