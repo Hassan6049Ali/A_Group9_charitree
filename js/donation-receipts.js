@@ -126,7 +126,7 @@
 
   function getAllReceipts() {
     const pledgeStates = readJson(localStorage, KEYS.pledgeStates, {});
-    const sessionList = readJson(sessionStorage, KEYS.sessionDonations, []);
+    const sessionList = readJson(localStorage, KEYS.sessionDonations, []);
     const customList = readJson(localStorage, KEYS.customDonations, []);
 
     const list = [];

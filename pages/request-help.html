@@ -138,6 +138,16 @@
         return !msg;
       };
 
+      // Amount must be positive and within the program's maximum aid cap
+      const amountError = (amount) => {
+        if (!(amount > 0)) return "Enter an amount greater than 0.";
+        const program = CHARITREE_DATA.programs.find((p) => p.category === f.category.value);
+        if (program && amount > program.maxCapPkr) {
+          return `The maximum for ${program.category} support is ${formatPkr(program.maxCapPkr)}.`;
+        }
+        return "";
+      };
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const amount = Number(f.amount.value);
@@ -145,7 +155,7 @@
           setError(f.name, "full-name-error", f.name.value.trim().length < 3 ? "Enter your full name." : ""),
           setError(f.cnic, "cnic-error", /^\d{5}-\d{7}-\d$/.test(f.cnic.value) ? "" : "Use the format XXXXX-XXXXXXX-X."),
           setError(f.category, "category-error", f.category.value ? "" : "Please choose a category."),
-          setError(f.amount, "amount-error", amount > 0 ? "" : "Enter an amount greater than 0.")
+          setError(f.amount, "amount-error", amountError(amount))
         ];
         if (checks.includes(false)) return;
 

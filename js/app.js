@@ -365,9 +365,9 @@
       // Only a sample receipt number and amount are retained; personal details are not stored.
       const receipt = `CHR-DEMO-${Date.now().toString().slice(-7)}`;
       try {
-        const demoHistory = JSON.parse(sessionStorage.getItem("charitree_demo_donations") || "[]");
+        const demoHistory = JSON.parse(localStorage.getItem("charitree_demo_donations") || "[]");
         demoHistory.push({ receipt, campaignId: campaign.id, amount, frequency, createdAt: new Date().toISOString() });
-        sessionStorage.setItem("charitree_demo_donations", JSON.stringify(demoHistory.slice(-5)));
+        localStorage.setItem("charitree_demo_donations", JSON.stringify(demoHistory.slice(-50)));
       } catch (error) {
         // The confirmation still works if browser storage is unavailable.
       }
@@ -375,6 +375,7 @@
       success.hidden = false;
       document.getElementById("success-summary").textContent = `${formatMoney(amount)} ${frequency.toLowerCase()} demo contribution for ${campaign.title}. Thank you, ${name}! Display preference: ${anonymous ? "anonymous" : "name visible in this demo"}. No money has been transferred.`;
       document.getElementById("receipt-id").textContent = `Sample reference: ${receipt}`;
+      document.getElementById("view-receipt-link").href = `donation-receipts.html?receipt=${encodeURIComponent(receipt)}`;
       success.focus?.();
       showToast("Your demo donation journey is complete.");
     });

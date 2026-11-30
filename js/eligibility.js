@@ -202,6 +202,12 @@ function initEligibilityCalculator() {
     incomeInput.value = savedDraft.income ?? "";
     membersInput.value = savedDraft.members ?? "";
     categorySelect.value = savedDraft.category ?? "";
+    // Highlight the tab that matches the saved category
+    document.querySelectorAll("#eligibility-tabs .tab-btn[data-category]").forEach((btn) => {
+      const selected = btn.dataset.category === categorySelect.value;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-selected", String(selected));
+    });
     docsCheckbox.checked = Boolean(savedDraft.docsReady);
     renderResult(savedDraft);
   }
