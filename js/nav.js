@@ -1,80 +1,76 @@
 /**
  * Charitree Navigation & Shared UI Interactions
- * Handles desktop dropdown menus, mobile drawer toggle, accordions, and toast notifications.
+ * Matches main branch's header (.menu-toggle / #primary-nav), footer year,
+ * and toast notifications (window.CharitreeUI.showToast).
  */
 (function () {
   "use strict";
 
-  const dropdownItems = Array.from(document.querySelectorAll("[data-dropdown]"));
-  const mobileToggleBtn = document.getElementById("mobile-menu-toggle");
-  const mobileDrawer = document.getElementById("mobile-drawer");
-  const accordionButtons = Array.from(document.querySelectorAll("[data-accordion-toggle]"));
-  const toastTriggers = Array.from(document.querySelectorAll("[data-toast-message]"));
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("primary-nav");
 
-  function closeAllDropdowns(exceptItem) {
-    dropdownItems.forEach((item) => {
-      if (item !== exceptItem) {
-        item.classList.remove("is-open");
-        const btn = item.querySelector(".nav-dropdown-toggle");
-        if (btn) btn.setAttribute("aria-expanded", "false");
+  function setMenuOpen(isOpen) {
+    if (!menuButton || !nav) return;
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    nav.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("menu-open", isOpen);
+  }
+
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const currentlyOpen = menuButton.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!currentlyOpen);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        nav.classList.contains("is-open") &&
+        !nav.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900 && nav.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        setMenuOpen(false);
+        menuButton.focus();
       }
     });
   }
 
-  dropdownItems.forEach((item) => {
-    const toggle = item.querySelector(".nav-dropdown-toggle");
-    if (!toggle) return;
-
-    toggle.addEventListener("click", (event) => {
-      event.stopPropagation();
-      const willOpen = !item.classList.contains("is-open");
-      closeAllDropdowns(item);
-      item.classList.toggle("is-open", willOpen);
-      toggle.setAttribute("aria-expanded", String(willOpen));
-    });
+  const yearText = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year], #current-year").forEach((node) => {
+    node.textContent = yearText;
   });
 
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest("[data-dropdown]")) {
-      closeAllDropdowns(null);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeAllDropdowns(null);
-      if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
-        setMobileDrawer(false);
-      }
-    }
-  });
-
-  function setMobileDrawer(isOpen) {
-    if (!mobileDrawer || !mobileToggleBtn) return;
-    mobileDrawer.classList.toggle("is-open", isOpen);
-    mobileToggleBtn.setAttribute("aria-expanded", String(isOpen));
-    mobileToggleBtn.textContent = isOpen ? "✕" : "☰";
-    mobileToggleBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  }
-
-  if (mobileToggleBtn && mobileDrawer) {
-    mobileToggleBtn.addEventListener("click", () => {
-      const nextState = !mobileDrawer.classList.contains("is-open");
-      setMobileDrawer(nextState);
-    });
-  }
-
-  accordionButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const parent = btn.closest(".mobile-accordion");
-      if (!parent) return;
-      const isOpen = parent.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", String(isOpen));
-    });
-  });
-
-  let toastTimer = null;
+  let fallbackTimer = null;
   function showToast(message) {
+    const region = document.getElementById("toast-region");
+    if (region) {
+      const toast = document.createElement("div");
+      toast.className = "toast-message";
+      toast.textContent = message;
+      region.appendChild(toast);
+      window.setTimeout(() => toast.remove(), 3400);
+      return;
+    }
+
     let toast = document.getElementById("charitree-toast");
     if (!toast) {
       toast = document.createElement("div");
@@ -86,20 +82,19 @@
     }
     toast.textContent = message;
     toast.classList.add("is-visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
+    window.clearTimeout(fallbackTimer);
+    fallbackTimer = window.setTimeout(() => {
       toast.classList.remove("is-visible");
     }, 3200);
   }
 
-  toastTriggers.forEach((trigger) => {
+  document.querySelectorAll("[data-toast-message]").forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       const msg = trigger.getAttribute("data-toast-message");
       if (trigger.getAttribute("href") === "#") {
         event.preventDefault();
       }
       if (msg) showToast(msg);
-      closeAllDropdowns(null);
     });
   });
 

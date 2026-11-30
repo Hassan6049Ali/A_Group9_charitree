@@ -1,180 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fundraiser Details — Charitree</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
+  <meta name="description" content="View fundraiser details, progress, updates, donors and pledge support on Charitree.">
+  <title>Fundraiser Details | Charitree</title>
+  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/my-pages.css">
 </head>
-<body>
-  <div class="page-shell">
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand-link" href="events.html">Charitree</a>
+<body data-page="fundraiser-details">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
 
-        <nav class="desktop-nav" aria-label="Primary navigation">
-          <div class="nav-item">
-            <a class="nav-link" href="../index.html">Home</a>
-          </div>
-          <div class="nav-item" data-dropdown>
-            <button class="nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true">
-              Campaigns <span class="nav-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="nav-dropdown-menu" role="menu">
-              <a class="nav-dropdown-link" href="events.html" role="menuitem">Explore Campaigns</a>
-              <a class="nav-dropdown-link is-active" href="fundraiser-details.html" role="menuitem">Campaign Details</a>
-              <a class="nav-dropdown-link" href="events.html" role="menuitem">Fundraising Events</a>
-              <a class="nav-dropdown-link" href="start-fundraiser.html" role="menuitem">Start a Fundraiser</a>
-              <a class="nav-dropdown-link is-active" href="fundraiser-details.html" role="menuitem">Fundraiser Details</a>
-            </div>
-          </div>
-          <div class="nav-item" data-dropdown>
-            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
-              Get Help <span class="nav-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="nav-dropdown-menu" role="menu">
-              <a class="nav-dropdown-link" href="#" data-toast-message="Organizer Guide: Create a fundraiser in 3 simple steps." role="menuitem">Organizer Guide</a>
-              <a class="nav-dropdown-link" href="#" data-toast-message="FAQs &amp; Support Center coming soon." role="menuitem">FAQs &amp; Support</a>
-            </div>
-          </div>
-          <div class="nav-item" data-dropdown>
-            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
-              My Account <span class="nav-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="nav-dropdown-menu" role="menu">
-              <a class="nav-dropdown-link" href="start-fundraiser.html" role="menuitem">Saved Draft</a>
-              <a class="nav-dropdown-link" href="events.html" role="menuitem">My Events</a>
-            </div>
-          </div>
-          <div class="nav-item" data-dropdown>
-            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
-              About <span class="nav-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="nav-dropdown-menu" role="menu">
-              <a class="nav-dropdown-link" href="#" data-toast-message="Charitree connects local communities with transparent fundraising." role="menuitem">About Us</a>
-              <a class="nav-dropdown-link" href="#" data-toast-message="2026 Transparency Report coming soon." role="menuitem">Transparency Reports</a>
-            </div>
-          </div>
-          <div class="nav-item">
-            <a class="nav-link" href="#" data-toast-message="Login page will be connected by the auth module.">Login</a>
-          </div>
-        </nav>
-
-        <a class="header-cta" href="fundraiser-details.html">Donate Now</a>
-
-        <button
-          id="mobile-menu-toggle"
-          class="mobile-menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="Open menu"
-        >☰</button>
-      </div>
-
-      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-        <ul class="mobile-nav-list">
-          <li><a class="mobile-nav-link" href="../index.html">Home</a></li>
-          <li class="mobile-accordion is-open">
-            <button class="mobile-accordion-btn" type="button" data-accordion-toggle aria-expanded="true">
-              Campaigns <span class="nav-caret" aria-hidden="true">▾</span>
-            </button>
-            <ul class="mobile-subnav">
-              <li><a href="events.html">Explore Campaigns</a></li>
-              <li><a class="is-active" href="fundraiser-details.html">Campaign Details</a></li>
-              <li><a href="events.html">Fundraising Events</a></li>
-              <li><a href="start-fundraiser.html">Start a Fundraiser</a></li>
-              <li><a class="is-active" href="fundraiser-details.html">Fundraiser Details</a></li>
-            </ul>
-          </li>
-          <li><a class="mobile-nav-link" href="#" data-toast-message="Login page will be connected by the auth module.">Login</a></li>
-        </ul>
-        <a class="mobile-drawer-cta" href="fundraiser-details.html">Donate Now</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
+        <a class="nav-link" href="events.html">Events</a>
+        <a class="nav-link" href="start-fundraiser.html">Start a Fundraiser</a>
+        <a class="nav-link" href="request-help.html">Get Help</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="button button--small button--coral nav-cta" href="#donate-card">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main class="main-content">
-      <div style="margin-bottom: 14px;">
-        <a href="events.html" class="btn btn-ghost" style="padding-left:0;">← Back to Fundraising Events</a>
+  <main id="main">
+    <div class="container detail-breadcrumb">
+      <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+      <a href="events.html">Fundraising events</a><span aria-hidden="true">/</span>
+      <span>Fundraiser details</span>
+    </div>
+
+    <section class="section section--details-page">
+      <div class="container">
+        <div class="details-layout">
+          <section aria-label="Campaign information">
+            <img id="details-hero-img" class="details-hero-img" src="../assets/images/education-run.svg" alt="Campaign cover">
+            <h1 id="details-title" class="details-title">Run for Education</h1>
+            <p id="details-organiser" class="details-organiser">Organised by Ayesha Khan</p>
+
+            <div class="details-progress-wrap">
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="details-progress-track">
+                <div id="details-progress-fill" class="progress-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <p id="details-stats" class="details-stats">Rs 120,000 of Rs 200,000 · 86 donors · 12 days left</p>
+
+            <div class="tab-pills" role="tablist" aria-label="Fundraiser sections">
+              <button class="filter-pill is-active" type="button" data-tab="story" role="tab" aria-selected="true">Story</button>
+              <button class="filter-pill" type="button" data-tab="updates" role="tab" aria-selected="false">Updates</button>
+              <button class="filter-pill" type="button" data-tab="donors" role="tab" aria-selected="false">Donors</button>
+            </div>
+
+            <div id="tab-panel" class="tab-panel" role="tabpanel">
+              <p style="margin-top:0;">Why this run matters to our community.</p>
+              <p>Funds cover school fees, textbooks, and uniforms for 40 children.</p>
+              <p style="margin-bottom:0;font-size:0.88rem;color:var(--text-muted);">
+                Starter Page 3 scaffold — full campaign interactions will be expanded by the Page 3 owner.
+              </p>
+            </div>
+          </section>
+
+          <aside id="donate-card" class="donation-card details-donation-card" aria-label="Make a donation">
+            <div class="donation-card__top">
+              <span class="pill pill--coral">Demo donation</span>
+              <span class="secure-label"><span aria-hidden="true">◇</span> Safe prototype</span>
+            </div>
+            <h2>Make a donation</h2>
+            <div class="preset-grid">
+              <button class="preset-btn" type="button" data-amount="500">Rs 500</button>
+              <button class="preset-btn" type="button" data-amount="1000">Rs 1,000</button>
+              <button class="preset-btn" type="button" data-amount="2500">Rs 2,500</button>
+              <button class="preset-btn" type="button" data-amount="5000">Rs 5,000</button>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="sr-only" for="custom-donation-input">Custom amount (Rs)</label>
+              <input
+                id="custom-donation-input"
+                class="form-control"
+                type="number"
+                min="1"
+                placeholder="Custom amount (Rs)"
+              >
+            </div>
+
+            <button id="donate-submit-btn" class="btn btn-primary" type="button" style="width:100%;">Donate Now</button>
+
+            <div class="secondary-action-grid">
+              <button id="save-campaign-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
+              <button id="share-campaign-btn" class="btn btn-secondary btn-sm" type="button">Share</button>
+            </div>
+
+            <div id="donation-error" class="field-error-bar" role="alert" style="margin-top:12px;">Error: minimum Rs 100</div>
+          </aside>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="details-layout">
-        <section aria-label="Campaign information">
-          <img id="details-hero-img" class="details-hero-img" src="../assets/images/education-run.svg" alt="Campaign cover">
-          <h1 id="details-title" class="details-title">Run for Education</h1>
-          <p id="details-organiser" class="details-organiser">Organised by Ayesha Khan</p>
-
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="details-progress-track">
-            <div id="details-progress-fill" class="progress-fill" style="width: 60%;"></div>
-          </div>
-
-          <p id="details-stats" class="details-stats">Rs 120,000 of Rs 200,000 · 86 donors · 12 days left</p>
-
-          <div class="tab-pills" role="tablist" aria-label="Fundraiser sections">
-            <button class="filter-pill is-active" type="button" data-tab="story" role="tab" aria-selected="true">Story</button>
-            <button class="filter-pill" type="button" data-tab="updates" role="tab" aria-selected="false">Updates</button>
-            <button class="filter-pill" type="button" data-tab="donors" role="tab" aria-selected="false">Donors</button>
-          </div>
-
-          <div id="tab-panel" class="tab-panel" role="tabpanel">
-            <p style="margin-top:0;">Why this run matters to our community.</p>
-            <p>Funds cover school fees, textbooks, and uniforms for 40 children.</p>
-            <p style="margin-bottom:0;font-size:0.88rem;color:var(--text-muted);">
-              Starter Page 3 scaffold — full campaign interactions will be expanded by the Page 3 owner.
-            </p>
-          </div>
-        </section>
-
-        <aside class="donation-card" aria-label="Make a donation">
-          <h2>Make a donation</h2>
-          <div class="preset-grid">
-            <button class="preset-btn" type="button" data-amount="500">Rs 500</button>
-            <button class="preset-btn" type="button" data-amount="1000">Rs 1,000</button>
-            <button class="preset-btn" type="button" data-amount="2500">Rs 2,500</button>
-            <button class="preset-btn" type="button" data-amount="5000">Rs 5,000</button>
-          </div>
-
-          <div class="form-group" style="margin-bottom: 12px;">
-            <label class="sr-only" for="custom-donation-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Custom amount (Rs)</label>
-            <input
-              id="custom-donation-input"
-              class="form-control"
-              type="number"
-              min="1"
-              placeholder="Custom amount (Rs)"
-            >
-          </div>
-
-          <button id="donate-submit-btn" class="btn btn-primary" type="button" style="width:100%;">Donate Now</button>
-
-          <div class="secondary-action-grid">
-            <button id="save-campaign-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
-            <button id="share-campaign-btn" class="btn btn-secondary btn-sm" type="button">Share</button>
-          </div>
-
-          <div id="donation-error" class="field-error-bar" role="alert" style="margin-top:12px;">Error: minimum Rs 100</div>
-        </aside>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="../index.html">
+        <img src="../images/charitree-logo.jpg" alt="" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+      </a>
+      <p class="footer-motto">Helping good intentions find their next step.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="explore-campaigns.html">Campaigns</a>
+        <a href="events.html">Events</a>
+        <a href="start-fundraiser.html">Start a Fundraiser</a>
+        <a href="request-help.html">Get Help</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
       </div>
-    </main>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Charitree. Student project prototype.</span>
+      <span>Sample content only · No real donations are processed.</span>
+    </div>
+    <p class="container footer-disclaimer">Disclaimer: All images on this website are AI-generated.</p>
+  </footer>
 
-    <footer class="site-footer">
-      <div class="footer-links footer-desktop">
-        <a href="#" data-toast-message="Charitree is a student-led community fundraising platform.">About Us</a>
-        <span aria-hidden="true">|</span>
-        <a href="#" data-toast-message="100% of verified campaign disbursements are logged in our annual report.">Transparency Reports</a>
-        <span aria-hidden="true">|</span>
-        <a href="#" data-toast-message="Contact &amp; FAQs: support@charitree.org">Contact &amp; FAQs</a>
-      </div>
-      <div class="footer-links footer-mobile">
-        <a href="#" data-toast-message="Charitree is a student-led community fundraising platform.">About</a>
-        <span aria-hidden="true">|</span>
-        <a href="#" data-toast-message="100% of verified campaign disbursements are logged in our annual report.">Reports</a>
-        <span aria-hidden="true">|</span>
-        <a href="#" data-toast-message="Contact &amp; FAQs: support@charitree.org">Contact</a>
-      </div>
-    </footer>
-  </div>
-
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   <script src="../js/nav.js"></script>
   <script>
     (function () {
