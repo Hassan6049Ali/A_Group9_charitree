@@ -41,6 +41,7 @@ The campaign details page reads the `id` query parameter. Supported sample IDs a
 | Name | Roll Number | Pages Built | Features Built |
 |---|---|---|---|
 | Muhammad Jawad Ahmad | 26I-3028 | Home; Explore Campaigns; Campaign Details & Donation | Data-driven campaign display; search/filter/sort; saved and recently viewed campaigns; validated donation simulator; impact calculation; responsive and accessible navigation |
+| Owais Ahmed | i263263 | My Donations; Donation Receipts; Impact Stories | Donation dashboard; receipt search and preview; impact story search and category filters; responsive donor pages |
 
 ## Folder structure
 
