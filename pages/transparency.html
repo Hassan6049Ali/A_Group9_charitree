@@ -6,52 +6,70 @@
   <meta name="description" content="Explore Charitree's live financial transparency breakdown, program allocation percentages, and audited disbursement ledger.">
   <title>Financial Transparency | Charitree Charity Platform</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../css/nav-unified.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="urgent-bar" role="region" aria-label="Urgent campaign alert">
-    <div class="container urgent-bar__inner">
-      <span class="urgent-bar__tag">Urgent Drive</span>
-      <span>Monsoon Clean Water Relief: 82% funded toward 12 community filtration units.</span>
-      <a href="#allocations">Inspect Water Fund</a>
-    </div>
-  </div>
-
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
   <header class="site-header">
-    <div class="container nav-container">
-      <a class="brand" href="../index.html" aria-label="Charitree Home">
-        <svg class="brand__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="17" fill="#133E45" stroke="#4ECDC4" stroke-width="2" />
-          <path d="M18 28V15" stroke="#F7FFF7" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M18 19C13.5 19 10.5 16 10.5 11.8C14.7 11.8 18 14.7 18 19Z" fill="#4ECDC4" />
-          <path d="M18 16C22.5 16 25.5 13 25.5 8.8C21.3 8.8 18 11.7 18 16Z" fill="#FF6B6B" />
-        </svg>
-        <span>Charitree</span>
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
-
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="nav-toggle__bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
       </button>
-
-      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="about.html">About</a></li>
-          <li><a class="nav-link is-active" href="transparency.html" aria-current="page">Transparency</a></li>
-          <li><a class="nav-link" href="contact.html">Contact</a></li>
-          <li><a class="btn btn-cta nav-cta" href="contact.html#contact-form-section">Support a Cause</a></li>
-        </ul>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Campaigns
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="explore-campaigns.html">Explore Campaigns<small>Browse, filter &amp; save causes</small></a>
+            <a href="campaign-details.html?id=education">Featured Cause &amp; Donate<small>Try a simulated contribution</small></a>
+            <a href="impact-stories.html">Impact Stories<small>Illustrative community outcomes</small></a>
+            <a href="events.html">Fundraising Events<small>Join upcoming charity events</small></a>
+            <a href="start-fundraiser.html">Start a Fundraiser<small>Create your own campaign page</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Get Help
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="request-help.html">Request Help<small>Submit a support application</small></a>
+            <a href="eligibility-guide.html">Eligibility Guide<small>Check criteria &amp; required docs</small></a>
+            <a href="track-request.html">Track Request<small>Check live application status</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            My Account
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="my-donations.html">My Donations<small>Manage history &amp; monthly pledges</small></a>
+            <a href="donation-receipts.html">Donation Receipts<small>View, print &amp; download records</small></a>
+          </div>
+        </div>
+        <div class="nav-item is-active">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            About
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="about.html">About Us<small>Our mission, story &amp; team</small></a>
+            <a href="transparency.html" aria-current="page">Transparency Hub<small>Open ledger &amp; fund allocation</small></a>
+            <a href="contact.html">Contact &amp; Volunteer<small>Reach our support desks</small></a>
+          </div>
+        </div>
+        <a class="nav-cta" href="campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -318,47 +336,108 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3 class="footer-heading">Charitree</h3>
-          <p>
-            A transparent community charity platform connecting supporters with verified education, clean water, healthcare, and reforestation drives.
-          </p>
-        </div>
-        <div>
-          <h3 class="footer-heading">Explore</h3>
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="about.html">About Charitree</a></li>
-            <li><a href="transparency.html">Financial Transparency</a></li>
-            <li><a href="contact.html">Contact &amp; Volunteer</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Focus Areas</h3>
-          <ul class="footer-links">
-            <li><a href="transparency.html#allocations">Youth Education</a></li>
-            <li><a href="transparency.html#allocations">Clean Water Access</a></li>
-            <li><a href="transparency.html#allocations">Mobile Healthcare</a></li>
-            <li><a href="transparency.html#allocations">Native Reforestation</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Contact</h3>
-          <p>Islamabad Community Hub, Sector F-8/3</p>
-          <p>Email: <a href="mailto:hello@charitree.org">hello@charitree.org</a></p>
-          <p>Donor Desk: Mon–Fri, 9:00 AM – 6:00 PM</p>
-        </div>
+    <div class="container footer-grid-unified">
+      <div>
+        <a class="brand brand--footer" href="../index.html">
+          <img src="../images/charitree-logo.jpg" alt="" class="brand__logo">
+          <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+        </a>
+        <p class="footer-motto">Helping good intentions find their next step.</p>
       </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Charitree Foundation. Registered Nonprofit Initiative.</span>
-        <a href="#main-content">Back to top &uarr;</a>
+      <div class="footer-col">
+        <h4>Campaigns</h4>
+        <ul>
+          <li><a href="explore-campaigns.html">Explore Campaigns</a></li>
+          <li><a href="campaign-details.html?id=education">Featured Cause</a></li>
+          <li><a href="impact-stories.html">Impact Stories</a></li>
+          <li><a href="events.html">Fundraising Events</a></li>
+          <li><a href="start-fundraiser.html">Start a Fundraiser</a></li>
+        </ul>
       </div>
+      <div class="footer-col">
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="request-help.html">Request Help</a></li>
+          <li><a href="eligibility-guide.html">Eligibility Guide</a></li>
+          <li><a href="track-request.html">Track Request</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Donor Account</h4>
+        <ul>
+          <li><a href="my-donations.html">My Donations</a></li>
+          <li><a href="donation-receipts.html">Donation Receipts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Charitree</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="transparency.html">Transparency</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Charitree. Student project prototype.</span>
+      <span>Sample content only · No real donations are processed.</span>
     </div>
   </footer>
 
   <script src="../js/main.js"></script>
+<script>
+    (function () {
+      document.querySelectorAll("[data-year]").forEach(function (el) {
+        el.textContent = new Date().getFullYear();
+      });
+      var menuBtn = document.querySelector(".menu-toggle");
+      var nav = document.querySelector(".primary-nav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = nav.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+          menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        });
+      }
+      document.querySelectorAll(".nav-dropdown-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var item = btn.closest(".nav-item");
+          var willOpen = !item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.is-open").forEach(function (openItem) {
+            openItem.classList.remove("is-open");
+            openItem.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+          });
+          item.classList.toggle("is-open", willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".nav-item")) {
+          document.querySelectorAll(".nav-item.is-open").forEach(function (openItem) {
+            openItem.classList.remove("is-open");
+            openItem.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+          });
+        }
+        if (nav && nav.classList.contains("is-open") && !nav.contains(event.target) && !menuBtn.contains(event.target)) {
+          nav.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          document.querySelectorAll(".nav-item.is-open").forEach(function (openItem) {
+            openItem.classList.remove("is-open");
+            openItem.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+          });
+          if (nav && nav.classList.contains("is-open")) {
+            nav.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.focus();
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

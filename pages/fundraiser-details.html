@@ -8,6 +8,7 @@
   <title>Fundraiser Details | Charitree</title>
   <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/nav-unified.css">
   <link rel="stylesheet" href="../css/my-pages.css">
 </head>
 <body data-page="fundraiser-details">
@@ -23,12 +24,52 @@
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a class="nav-link" href="../index.html">Home</a>
-        <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
-        <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="start-fundraiser.html">Start a Fundraiser</a>
-        <a class="nav-link" href="request-help.html">Get Help</a>
-        <a class="nav-link" href="about.html">About</a>
-        <a class="button button--small button--coral nav-cta" href="#donate-card">Donate Now <span aria-hidden="true">→</span></a>
+        <div class="nav-item is-active">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Campaigns
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="explore-campaigns.html">Explore Campaigns<small>Browse, filter &amp; save causes</small></a>
+            <a href="campaign-details.html?id=education">Featured Cause &amp; Donate<small>Try a simulated contribution</small></a>
+            <a href="impact-stories.html">Impact Stories<small>Illustrative community outcomes</small></a>
+            <a href="events.html">Fundraising Events<small>Join upcoming charity events</small></a>
+            <a href="start-fundraiser.html">Start a Fundraiser<small>Create your own campaign page</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            Get Help
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="request-help.html">Request Help<small>Submit a support application</small></a>
+            <a href="eligibility-guide.html">Eligibility Guide<small>Check criteria &amp; required docs</small></a>
+            <a href="track-request.html">Track Request<small>Check live application status</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            My Account
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="my-donations.html">My Donations<small>Manage history &amp; monthly pledges</small></a>
+            <a href="donation-receipts.html">Donation Receipts<small>View, print &amp; download records</small></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-dropdown-btn" type="button" aria-expanded="false">
+            About
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="about.html">About Us<small>Our mission, story &amp; team</small></a>
+            <a href="transparency.html">Transparency Hub<small>Open ledger &amp; fund allocation</small></a>
+            <a href="contact.html">Contact &amp; Volunteer<small>Reach our support desks</small></a>
+          </div>
+        </div>
+        <a class="nav-cta" href="campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -110,27 +151,52 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="brand brand--footer" href="../index.html">
-        <img src="../images/charitree-logo.jpg" alt="" class="brand__logo">
-        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
-      </a>
-      <p class="footer-motto">Helping good intentions find their next step.</p>
-      <div class="footer-links">
-        <a href="../index.html">Home</a>
-        <a href="explore-campaigns.html">Campaigns</a>
-        <a href="events.html">Events</a>
-        <a href="start-fundraiser.html">Start a Fundraiser</a>
-        <a href="request-help.html">Get Help</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+    <div class="container footer-grid-unified">
+      <div>
+        <a class="brand brand--footer" href="../index.html">
+          <img src="../images/charitree-logo.jpg" alt="" class="brand__logo">
+          <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
+        </a>
+        <p class="footer-motto">Helping good intentions find their next step.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Campaigns</h4>
+        <ul>
+          <li><a href="explore-campaigns.html">Explore Campaigns</a></li>
+          <li><a href="campaign-details.html?id=education">Featured Cause</a></li>
+          <li><a href="impact-stories.html">Impact Stories</a></li>
+          <li><a href="events.html">Fundraising Events</a></li>
+          <li><a href="start-fundraiser.html">Start a Fundraiser</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="request-help.html">Request Help</a></li>
+          <li><a href="eligibility-guide.html">Eligibility Guide</a></li>
+          <li><a href="track-request.html">Track Request</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Donor Account</h4>
+        <ul>
+          <li><a href="my-donations.html">My Donations</a></li>
+          <li><a href="donation-receipts.html">Donation Receipts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Charitree</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="transparency.html">Transparency</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span data-year></span> Charitree. Student project prototype.</span>
+      <span>© <span data-year>2026</span> Charitree. Student project prototype.</span>
       <span>Sample content only · No real donations are processed.</span>
     </div>
-    <p class="container footer-disclaimer">Disclaimer: All images on this website are AI-generated.</p>
   </footer>
 
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>

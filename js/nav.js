@@ -101,4 +101,28 @@
   window.CharitreeUI = {
     showToast,
   };
+
+  // Dropdown menus in the shared navigation
+  const closeDropdowns = () => {
+    document.querySelectorAll(".nav-item.is-open").forEach((item) => {
+      item.classList.remove("is-open");
+      item.querySelector(".nav-dropdown-btn").setAttribute("aria-expanded", "false");
+    });
+  };
+  document.querySelectorAll(".nav-dropdown-btn").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const item = btn.closest(".nav-item");
+      const willOpen = !item.classList.contains("is-open");
+      closeDropdowns();
+      item.classList.toggle("is-open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".nav-item")) closeDropdowns();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDropdowns();
+  });
 })();
