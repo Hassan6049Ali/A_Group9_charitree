@@ -3,9 +3,9 @@
 ## Theme
 Theme #45: Charity and donation drive (Community & Lifestyle)
 
-**Description:** Charitree is a student-built charity and donation website. Visitors explore community causes and make simulated donations, donors review their giving and its impact, and people in need check eligibility, request help and track their support request.
+**Description:** Charitree is a charity and donation website built by five students. Visitors can browse causes and make simulated donations, donors can look back at what they gave and what it achieved, and people who need help can check if they qualify, ask for support and follow their request.
 
-> **Prototype disclaimer:** Campaigns, totals, receipts and tracked requests use sample data. Donations are simulated; no payment-card or bank information is collected and no money is transferred.
+> **Prototype note:** Campaigns, totals, receipts and tracked requests all use sample data. Donations are simulated. The site never asks for card or bank details and no money moves.
 
 ## Links
 - **GitHub Repository:** https://github.com/Hassan6049Ali/A_Group9_charitree
@@ -105,24 +105,24 @@ README.md
 
 ## Run the website
 
-The project uses HTML5, CSS3 and vanilla JavaScript with no build step. Serve the repository root with a local server, for example:
+The site is plain HTML, CSS and JavaScript, so there is nothing to build. Start a local server from the repository root, for example:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Use a local server instead of opening files with `file://`, so `localStorage` and links behave correctly.
+Then open `http://localhost:8000`. Don't open the files directly with `file://`, because `localStorage` and links won't behave properly.
 
 ## Image disclosure
 
-The Charitree logo in `images/charitree-logo.jpg` was supplied by the project owner. Its creation tool/source was not provided, so confirm its origin with your group and add the required tool disclosure to the website/report if it was AI-generated. Campaign artwork on the pages is drawn with inline SVG in the site's JavaScript; it is illustrative artwork, not photography.
+The logo in `images/charitree-logo.jpg` came from the project owner, and we don't have a record of the tool used to make it. The campaign artwork is drawn as inline SVG in the site's JavaScript. It is illustration, not photography. The report lists every image with its source.
 
 ## Technology
 
-- HTML5 semantic page structure
-- CSS3 Flexbox and Grid, responsive breakpoints and reduced-motion styling
-- Vanilla JavaScript for data rendering, filtering, localStorage state, validation and donation simulation
-- No React, Vue, Angular, jQuery or other JavaScript framework
+- Semantic HTML5
+- CSS3 with Flexbox, Grid, responsive breakpoints and reduced-motion support
+- Vanilla JavaScript for rendering data, filtering, saving state in localStorage, validation and the donation simulator
+- No framework or library such as React, Vue, Angular or jQuery
 
 ## Feedback-driven improvements
-Based on two prototype feedback responses, the campaign donation panel was moved from the right sidebar to a centered position below the campaign information. The donation limits (minimum Rs. 100 and maximum Rs. 1,000,000) were given stronger visual emphasis beside the amount field. The donation panel and preset amount layout were adjusted for responsive screens. Re-test these changes locally before reporting final QA results.
+After two prototype feedback responses, the donation panel on the campaign page moved from the right sidebar to the centre, below the campaign details. The donation limits (Rs. 100 minimum, Rs. 1,000,000 maximum) now stand out next to the amount field, and the panel and preset amounts were adjusted for small screens.
