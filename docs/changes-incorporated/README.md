@@ -1,51 +1,61 @@
-# Changes Incorporated — Aiman Zahid (26i-3221)
+# Changes Incorporated — Request Help page
 
-**Pages covered:** Eligibility Guide, Request Help, Track Support Request
+**Member:** Aiman Zahid (26i-3221)
+**Page:** `pages/request-help.html` (the "Get Help" page where a person asks Charitree for support)
 
-This folder records what was changed on the final website and why. It separates two things so the
-record stays honest:
+This file records what changed between the paper prototype and the final page, and why. It keeps two
+kinds of change apart so nobody mistakes one for the other:
 
-1. **Changes made because of user feedback** (Part A)
-2. **Changes made during implementation for other reasons** (Part B)
+- **Part A:** changes made because of user feedback
+- **Part B:** changes made while building the page for other reasons
+
+---
+
+## What the page is for
+
+A person who needs support fills in **Full Name**, **CNIC**, **Category** (Medical, Education,
+Food Aid, Housing or Clean Water) and **Amount Needed**, then presses **Submit Support Request**.
+They receive a Tracking ID (for example `CHR-2026-104`) that they use on the Track Support Request page.
+
+The paper prototype showed this as a desktop screen and a mobile screen with the same four fields and
+one button. The final page keeps exactly that structure.
 
 ---
 
 ## Part A — Changes made because of user feedback
 
-Two feedback sessions were held on the hand-drawn horizontal and vertical prototypes (see
-[`../feedback-learnt/README.md`](../feedback-learnt/README.md)). The prototype was approved as
-drawn and no change was requested.
+Two feedback sessions were held on the prototype (see
+[`../feedback-learnt/README.md`](../feedback-learnt/README.md)). The prototype was approved as drawn
+and no change was requested.
 
 | Feedback received | Page | Member | Decision | Reason | Change made on website |
 |---|---|---|---|---|---|
-| Prototype approved as drawn; no changes requested | Eligibility Guide | Aiman Zahid (26i-3221) | Keep | The design was approved, so there was nothing to fix | None |
-| Prototype approved as drawn; no changes requested | Request Help | Aiman Zahid (26i-3221) | Keep | Same as above | None |
-| Prototype approved as drawn; no changes requested | Track Support Request | Aiman Zahid (26i-3221) | Keep | Same as above | None |
+| Prototype approved as drawn; no changes requested | Request Help | Aiman Zahid (26i-3221) | Keep | The design was approved, so there was nothing to fix | None |
 
-Because no feedback asked for a change, the website follows the prototype for these three pages.
+Because no feedback asked for a change, the four fields, their order and the single submit button
+follow the prototype exactly.
 
 ---
 
-## Part B — Changes made during implementation (not caused by feedback)
+## Part B — Changes made while building (not caused by feedback)
 
-These were decisions taken while building the pages. They are listed here so nobody mistakes them
-for feedback-driven changes.
-
-| # | What changed | Where | Why |
+| # | What was added or changed | Why | Where in the code |
 |---|---|---|---|
-| 1 | The three pages use the same header, navigation bar, footer and styles as every other page of the website | All three pages (`css/support.css` adds only page-specific styles on top of `css/styles.css`) | The group agreed the website must look like one product, not several separate sites |
-| 2 | The three pages sit under one **Get Help** dropdown (Request Help, Eligibility Guide, Track Support Request) | Navigation bar on every page | Keeps the navigation short and the same on all 12 pages |
-| 3 | Request amount is checked against each category's maximum aid cap | Request Help | A form that only works for valid-looking input is not complete; it must also reject impossible values |
-| 4 | CNIC is formatted automatically as `XXXXX-XXXXXXX-X` while typing | Request Help, Track Support Request | Prevents format mistakes and matches the CNIC check on submit |
-| 5 | Eligibility result, checklist progress, submitted requests and document uploads are saved in the browser (`localStorage`) | All three pages | Data must survive a page reload and carry across pages |
-| 6 | Eligibility tab highlight now matches the saved category after a reload | Eligibility Guide | A bug found while testing persistence: the result was restored but the wrong tab stayed highlighted |
-| 7 | Tracking uses Tracking ID **and** CNIC, with a coral error note for bad input | Track Support Request | Follows the vertical prototype (Initial Search, Validation Error, Active Request, Funds Disbursed) |
-| 8 | The "Upload Document" step marks a request as disbursed | Track Support Request | Demonstrates the final state of the vertical prototype. It is a simulation: no file is sent anywhere |
+| 1 | The page uses the same banner, header, navigation bar and footer as every other page, under the **Get Help** menu | The group agreed the website must feel like one product | `pages/request-help.html` (header and footer), `css/styles.css` |
+| 2 | **CNIC formats itself** as `XXXXX-XXXXXXX-X` while typing and is checked again on submit | Stops format mistakes before they reach the Track page, which matches requests by CNIC | `input` listener in the script of `request-help.html` |
+| 3 | **Every field is validated** with a message under the field: name of at least 3 letters, a full CNIC, a chosen category, an amount above 0 | A form should say what is wrong instead of failing silently | `setError` and the submit handler |
+| 4 | **The amount is limited to the category's maximum aid** (for example Housing: Rs. 85,000) | Without it anyone could request an impossible sum such as Rs. 999,999 | `amountError` function, caps come from `js/support-data.js` |
+| 5 | **A Tracking ID is created and the request is saved** in the browser (`localStorage`, key `charitree_support_requests`) | The Track Support Request page can then find it, even after a reload | submit handler |
+| 6 | **The category can be pre-selected** from the Eligibility Guide (`request-help.html?category=Housing`) | Connects the two pages: after checking eligibility the person does not choose the category again | `URLSearchParams` at the top of the script |
+| 7 | After submitting, a green box shows the Tracking ID and a **Track Request** button that opens the track page with the ID filled in | Completes the flow Request Help, then Track | `request-result` box |
+| 8 | On a phone the form stays one column with full-width fields and button | The prototype includes a mobile view of this page | `css/support.css`, `css/styles.css` |
 
 ---
 
 ## How to check these changes
 
-- Prototype photo: `docs/prototype-photos/`
-- Pages: `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html`
-- Page logic: `js/eligibility.js`, the script inside each of the other two pages, and `js/support-data.js`
+1. Open `pages/request-help.html`. Press **Submit** with nothing filled in: four error messages appear.
+2. Type a CNIC as 13 digits: dashes are added. Choose Housing and enter 999999: a "maximum" message appears.
+3. Enter a valid request (for example Rs. 30,000). A Tracking ID appears. Press **Track Request**.
+4. Open `pages/eligibility-guide.html`, calculate a result and press the "Apply" button: this page opens
+   with the category already chosen.
