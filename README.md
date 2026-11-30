@@ -35,6 +35,18 @@ The campaign details page reads the `id` query parameter. Supported sample IDs a
 | Donation impact preview updates when the amount changes | Logic & Calculation | Campaign Details & Donation | Muhammad Jawad Ahmad (26I-3028) |
 | Funding progress percentage calculated from sample raised and goal values | Logic & Calculation | Home, Explore Campaigns, Campaign Details & Donation | Muhammad Jawad Ahmad (26I-3028) |
 | Responsive desktop/tablet/mobile layouts, skip link, semantic landmarks, labels, keyboard focus and reduced-motion support | Responsive & Accessible | All three pages | Muhammad Jawad Ahmad (26I-3028) |
+| Support program data and checklist items rendered from JavaScript data (`js/support-data.js`) | Data & Display | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Tracked request details (name, category, amount, progress) rendered from request data | Data & Display | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| "Check My Eligibility" form with inline validation for income, household size and category | Forms & Input | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Request Help form with live CNIC formatting (XXXXX-XXXXXXX-X) and field validation | Forms & Input | `pages/request-help.html` | Aiman Zahid (26i-3221) |
+| Tracking ID and CNIC lookup with format and not-found error messages | Forms & Input | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| Saved eligibility result and checklist progress (`localStorage`) | State & Memory | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Submitted requests saved with a generated Tracking ID (`localStorage`) | State & Memory | `pages/request-help.html` | Aiman Zahid (26i-3221) |
+| Uploaded proof document updates and saves the request status (`localStorage`) | State & Memory | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| Category tabs and collapsible checklist | Interaction | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Four-step progress stepper, progress bar and Upload Document button | Interaction | `pages/track-request.html` | Aiman Zahid (26i-3221) |
+| Per-capita income calculator that returns an aid tier and recommended cap | Logic & Calculation | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
+| Responsive navigation: mobile hamburger menu, dropdowns, skip link and visible focus states | Responsive & Accessible | all three pages | Aiman Zahid (26i-3221) |
 
 ## Contribution table
 
@@ -42,6 +54,7 @@ The campaign details page reads the `id` query parameter. Supported sample IDs a
 |---|---|---|---|
 | Muhammad Jawad Ahmad | 26I-3028 | Home; Explore Campaigns; Campaign Details & Donation | Data-driven campaign display; search/filter/sort; saved and recently viewed campaigns; validated donation simulator; impact calculation; responsive and accessible navigation |
 | Owais Ahmed | i263263 | My Donations; Donation Receipts; Impact Stories | Donation dashboard; receipt search and preview; impact story search and category filters; responsive donor pages |
+| Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html` | Eligibility calculator and checklist, Request Help form with CNIC validation and Tracking ID, request tracking with progress stepper and document upload, responsive navigation |
 
 ## Folder structure
 
