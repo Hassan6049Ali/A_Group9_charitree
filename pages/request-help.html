@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request support from Charitree.">
+  <title>Request Help | Charitree</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="../index.html" aria-label="Charitree Home">
+        <img class="brand__logo" src="../images/charitree-logo.png" alt="Charitree logo" />
+        <span>Charitree</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn">Campaigns <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="../index.html#campaigns">Explore Campaigns</a></li>
+              <li><a href="../index.html#events">Fundraising Events</a></li>
+              <li><a href="../index.html#start-fundraiser">Start a Fundraiser</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn is-current">Get Help <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="request-help.html" aria-current="page">Request Help</a></li>
+              <li><a href="eligibility-guide.html">Eligibility Guide</a></li>
+              <li><a href="track-request.html">Track Support Request</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn">My Account <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="../index.html#donations">My Donations</a></li>
+              <li><a href="../index.html#receipts">Receipts</a></li>
+              <li><a href="../index.html#impact">Impact Stories</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button type="button" class="nav-link sub-btn">About <span aria-hidden="true">▾</span></button>
+            <ul class="sub-menu">
+              <li><a href="../index.html#about">About Us</a></li>
+              <li><a href="../index.html#transparency">Transparency Reports</a></li>
+              <li><a href="../index.html#contact">Contact &amp; FAQs</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="../index.html#login">Login</a></li>
+          <li><a class="nav-link nav-donate" href="../index.html#donate">Donate Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1 class="page-title">Request Help</h1>
+
+    <section class="box" aria-label="Request help form">
+      <form id="request-form" class="box__body" novalidate>
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" autocomplete="name" />
+          <p class="field-error" id="full-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="cnic">CNIC</label>
+          <input type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
+          <p class="field-error" id="cnic-error"></p>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">Select category</option>
+            <option>Medical</option>
+            <option>Education</option>
+            <option>Food Aid</option>
+            <option>Housing</option>
+            <option>Clean Water</option>
+          </select>
+          <p class="field-error" id="category-error"></p>
+        </div>
+        <div class="field">
+          <label for="amount">Amount Needed (Rs.)</label>
+          <input type="number" id="amount" min="1" />
+          <p class="field-error" id="amount-error"></p>
+        </div>
+        <button type="submit" class="btn btn-block">Submit Support Request</button>
+      </form>
+      <div id="request-result" class="status-banner is-success" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Charitree – Growing Hope Together</p>
+    </div>
+  </footer>
+
+  <script src="../js/support-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("request-form");
+      const result = document.getElementById("request-result");
+      const f = {
+        name: document.getElementById("full-name"),
+        cnic: document.getElementById("cnic"),
+        category: document.getElementById("category"),
+        amount: document.getElementById("amount")
+      };
+      const key = CHARITREE_DATA.storageKeys.supportRequests;
+
+      // Pre-select category when arriving from the Eligibility Guide (?category=Medical)
+      const preset = new URLSearchParams(location.search).get("category");
+      if (preset) f.category.value = preset;
+
+      // Format CNIC as XXXXX-XXXXXXX-X while typing
+      f.cnic.addEventListener("input", () => {
+        const d = f.cnic.value.replace(/\D/g, "").slice(0, 13);
+        f.cnic.value = [d.slice(0, 5), d.slice(5, 12), d.slice(12)].filter(Boolean).join("-");
+      });
+
+      const setError = (input, id, msg) => {
+        input.classList.toggle("is-invalid", Boolean(msg));
+        document.getElementById(id).textContent = msg;
+        return !msg;
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const amount = Number(f.amount.value);
+        const checks = [
+          setError(f.name, "full-name-error", f.name.value.trim().length < 3 ? "Enter your full name." : ""),
+          setError(f.cnic, "cnic-error", /^\d{5}-\d{7}-\d$/.test(f.cnic.value) ? "" : "Use the format XXXXX-XXXXXXX-X."),
+          setError(f.category, "category-error", f.category.value ? "" : "Please choose a category."),
+          setError(f.amount, "amount-error", amount > 0 ? "" : "Enter an amount greater than 0.")
+        ];
+        if (checks.includes(false)) return;
+
+        const requests = readStorage(key, []);
+        const trackingId = "CHR-2026-" + String(100 + requests.length * 7 + Math.floor(Math.random() * 6)).padStart(3, "0");
+        requests.push({
+          trackingId,
+          fullName: f.name.value.trim(),
+          cnic: f.cnic.value,
+          category: f.category.value,
+          amountNeeded: amount,
+          statusStep: 1,
+          progressPercent: 25,
+          statusLabel: "Request Submitted"
+        });
+        writeStorage(key, requests);
+
+        form.reset();
+        result.hidden = false;
+        result.innerHTML = `<strong>Request submitted!</strong>
+          <p>Your Tracking ID is <strong>${trackingId}</strong>. Save it to track your request.</p>
+          <a class="btn btn-sm" href="track-request.html?id=${trackingId}">Track Request</a>`;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+/* Supplemental styles for Charitree member & impact pages (26I-3263).
+   Reuses design tokens and base components from css/styles.css without modifying teammates' files. */
+
+/* 7-item shared navigation bar layout & responsive tuning */
+.primary-nav {
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.nav-link,
+.nav-cta {
+  white-space: nowrap;
+}
+
+@media (max-width: 1020px) {
+  .header-inner {
+    gap: 14px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .primary-nav {
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .nav-cta {
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 860px) {
+  .header-inner {
+    height: 72px;
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #DCEAE2;
+    border-radius: 9px;
+    background: white;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 17px;
+    height: 2px;
+    display: block;
+    border-radius: 5px;
+    background: var(--teal);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .primary-nav {
+    position: fixed;
+    top: 104px;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 22px 22px;
+    border-bottom: 1px solid #E3ECE5;
+    background: var(--paper);
+    box-shadow: 0 15px 24px rgba(26, 83, 92, .1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: .2s ease;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+
+  .primary-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    padding: 13px 4px;
+    border-bottom: 1px solid #EDF2ED;
+    font-size: 13px;
+  }
+
+  .nav-link.is-active::after {
+    bottom: 9px;
+  }
+
+  .nav-cta {
+    margin-top: 14px;
+  }
+}
+
+/* Sub-navigation connecting My Donations, Donation Receipts, and Impact Stories */
+.portal-subnav-wrap {
+  background: var(--paper);
+  border-bottom: 1px solid #E7EFE9;
+}
+
+.portal-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.portal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.portal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid #DFECE4;
+  border-radius: 50px;
+  background: #FAFCF9;
+  color: #5D7673;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all .2s ease;
+}
+
+.portal-tab:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.portal-tab.is-active {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: white;
+}
+
+.portal-saved-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 50px;
+  background: var(--coral-soft);
+  color: #C74F4F;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.portal-saved-link:hover {
+  background: #FFE3DF;
+}
+
+/* Main portal sections */
+.section--portal {
+  padding: 46px 0 74px;
+  background: var(--paper);
+}
+
+.section--portal-alt {
+  padding: 58px 0 76px;
+  background: #F6FAF5;
+  border-top: 1px solid #EAF0E9;
+}
+
+/* KPI summary grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.kpi-card {
+  position: relative;
+  padding: 20px 20px 18px;
+  border: 1px solid #E5EFE7;
+  border-radius: 16px 16px 16px 6px;
+  background: #FAFCF9;
+  box-shadow: 0 8px 24px rgba(26, 83, 92, .04);
+}
+
+.kpi-card--highlight {
+  background: linear-gradient(135deg, #EDF8F3, #FAFCF9);
+  border-color: #D1EAE0;
+}
+
+.kpi-card__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #798E89;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.kpi-card__icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--sage-soft);
+  color: var(--teal);
+  font-size: 14px;
+}
+
+.kpi-card__icon--coral {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.kpi-card__value {
+  display: block;
+  margin-top: 10px;
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.kpi-card__note {
+  display: block;
+  margin-top: 5px;
+  color: #8A9A95;
+  font-size: 11px;
+}
+
+/* Two-column workspace layout on desktop for Donations + Quick Pledge */
+.portal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr);
+  align-items: start;
+  gap: 30px;
+}
+
+.portal-panel {
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panel-header h2 {
+  margin: 6px 0 2px;
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.panel-header p {
+  margin: 0;
+  color: #7D908B;
+  font-size: 12px;
+}
+
+/* Toolbar & filter refinements */
+.portal-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.portal-toolbar .search-wrap {
+  max-width: none;
+}
+
+/* Donation list cards */
+.donation-list {
+  display: grid;
+  gap: 14px;
+}
+
+.donation-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #E5EFE8;
+  border-radius: 17px 17px 17px 6px;
+  background: var(--paper);
+  box-shadow: 0 8px 26px rgba(26, 83, 92, .04);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.donation-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(26, 83, 92, .08);
+}
+
+.donation-item__art {
+  width: 76px;
+  height: 76px;
+  border-radius: 13px 13px 13px 5px;
+  overflow: hidden;
+  border: 1px solid #E5EFE8;
+}
+
+.donation-item__art .campaign-art__svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.donation-item__main {
+  min-width: 0;
+}
+
+.donation-item__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.status-pill--completed {
+  background: #E1F5EB;
+  color: #217C67;
+}
+
+.status-pill--active {
+  background: #DFF5EF;
+  color: #1A535C;
+}
+
+.status-pill--paused {
+  background: #FFF3DE;
+  color: #9A6715;
+}
+
+.status-pill--freq {
+  background: #F1F6F3;
+  color: #627B76;
+}
+
+.donation-item__title {
+  margin: 0 0 4px;
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.donation-item__title a:hover {
+  color: #2F867D;
+}
+
+.donation-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: #7D908B;
+  font-size: 11px;
+}
+
+.donation-item__impact {
+  margin: 7px 0 0;
+  color: #5D746E;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.donation-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.donation-item__amount {
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+.donation-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-chip {
+  min-height: 33px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  border: 1px solid #D4E5DC;
+  border-radius: 8px 12px 8px 8px;
+  background: white;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.btn-chip:hover {
+  border-color: var(--teal);
+  background: #EDF7F2;
+}
+
+.btn-chip--coral {
+  border-color: #F4C4BE;
+  background: var(--coral-soft);
+  color: #B44444;
+}
+
+.btn-chip--coral:hover {
+  background: #FFE3DF;
+  border-color: var(--coral);
+}
+
+/* Quick Demo Pledge / Donation card (reuses .donation-card look) */
+.portal-aside .donation-card {
+  position: sticky;
+  top: 105px;
+}
+
+.portal-aside .amount-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.portal-aside .field-hint {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid #F2D4C8;
+  border-radius: 8px;
+  background: #FFF5F0;
+  color: #9A5140;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.select-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid #DCEAE2;
+  border-radius: 8px;
+  background: white;
+  color: var(--teal);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+.select-input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, .13);
+}
+
+.textarea-input {
+  width: 100%;
+  min-height: 72px;
+  padding: 9px 11px;
+  border: 1px solid #DCEAE2;
+  border-radius: 8px;
+  background: white;
+  color: var(--teal);
+  font-size: 12px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+.textarea-input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, .13);
+}
+
+.char-count {
+  display: block;
+  margin-top: 4px;
+  color: #8B9B96;
+  font-size: 10px;
+  text-align: right;
+}
+
+.success-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.saved-causes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.saved-empty-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px dashed #CBE0D5;
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.saved-empty-banner p {
+  margin: 0;
+  color: #6E827D;
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-aside .donation-card {
+    position: static;
+  }
+
+  .saved-causes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .portal-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .donation-item {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .donation-item__art {
+    width: 100%;
+    height: 120px;
+  }
+
+  .donation-item__side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid #EEF3EE;
+    text-align: left;
+  }
+
+  .donation-item__actions {
+    justify-content: flex-end;
+  }
+
+  .saved-causes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-item__side {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .donation-item__actions {
+    justify-content: flex-start;
+  }
+}
