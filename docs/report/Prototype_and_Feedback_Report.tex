@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage{longtable,array,booktabs,enumitem,xcolor,titlesec,parskip,graphicx,float,caption,fancyhdr,listings,needspace,tabularx,colortbl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\urlstyle{tt}
+
+\definecolor{teal}{HTML}{1A535C}
+\definecolor{softgrey}{HTML}{F1F5F5}
+\definecolor{gridline}{HTML}{1A535C}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\setlength{\arrayrulewidth}{0.6pt}
+\arrayrulecolor{gridline}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlist{itemsep=3pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries\color{teal}}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\captionsetup{font=small,labelformat=empty,justification=centering,singlelinecheck=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Prototype and Feedback Report}
+\fancyhead[R]{\small Group 9, Charitree}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{teal},backgroundcolor=\color{softgrey},xleftmargin=4pt,xrightmargin=4pt,aboveskip=4pt,belowskip=4pt}
+
+\newcommand{\quoted}[1]{``#1''}
+\newcommand{\file}[1]{\texttt{#1}}
+% one photo with caption, kept together
+\newcommand{\photo}[3]{\begin{figure}[H]\centering\includegraphics[width=#2]{#1}\caption{#3}\end{figure}}
+% a member block: heading plus content, never split across pages
+\newenvironment{memberblock}[1]{\Needspace{8.8cm}\subsection*{#1}}{}
+\newenvironment{photoblock}[1]{\Needspace{6.6cm}\subsection*{#1}}{}
+
+\begin{document}
+
+%================== COVER ==================
+\thispagestyle{empty}
+\vspace*{-0.2cm}
+\begin{center}
+\includegraphics[width=3.3cm]{img/nu_logo.png}\\[10pt]
+{\large National University of Computer and Emerging Sciences}\\[3pt]
+{\normalsize Introduction to Information and Communication Technologies, Fall 2026}\\[1pt]
+{\normalsize Project and Assignment 3}\\[22pt]
+{\color{teal}\rule{0.8\textwidth}{1.2pt}}\\[12pt]
+{\fontsize{27}{32}\selectfont\bfseries Prototype and Feedback Report}\\[8pt]
+{\LARGE Group 9}\\[12pt]
+{\color{teal}\rule{0.8\textwidth}{1.2pt}}
+\end{center}
+
+\vspace{18pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|>{\bfseries\raggedleft\arraybackslash}p{4.6cm}|L{9.4cm}|}
+\hline
+Course / Section & SE-A\\ \hline
+Group Number & 9\\ \hline
+Website Theme & Charity and donation drive (Theme 45)\\ \hline
+Site Title & Charitree: Growing Hope Together\\ \hline
+\end{tabular}
+
+\vspace{16pt}
+{\bfseries\large Group Members}\\[6pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|L{9.4cm}|>{\raggedleft\arraybackslash}p{4.6cm}|}
+\hline
+\rowcolor{teal}\hdr{Name} & \hdr{Roll number}\\ \hline
+Aiman Zahid & 26I-3221\\ \hline
+Muhammad Jawad Ahmad & 26I-3028\\ \hline
+Owais Ahmed & 26I-3263\\ \hline
+Hassan Ali & 26I-6049\\ \hline
+Nafay Ibrahim Paracha & 26I-3044\\ \hline
+\end{tabular}
+
+\vspace{16pt}
+{\bfseries\large Links}\\[6pt]
+\renewcommand{\arraystretch}{1.45}
+\urlstyle{rm}
+\begin{tabular}{|>{\bfseries\raggedleft\arraybackslash}p{4.6cm}|L{9.4cm}|}
+\hline
+Live Website & \small\href{https://hassan6049ali.github.io/A_Group9_charitree/}{hassan6049ali.github.io/A\_Group9\_charitree}\\ \hline
+GitHub Repository & \small\href{https://github.com/Hassan6049Ali/A_Group9_charitree}{github.com/Hassan6049Ali/A\_Group9\_charitree}\\ \hline
+Google Form & \scriptsize\href{https://docs.google.com/forms/d/e/1FAIpQLSdtLRJvwnjDFes3aB-ZA3lgzhfFkPfiY23yhsYW40Qv0O2WOg/viewform}{https://docs.google.com/forms/d/e/1FAIpQLSdtLRJvwnjDFes3aB-ZA3lgzhfFkPfiY23yhsYW40Qv0O2WOg/viewform}\\ \hline
+Google Form Responses & \scriptsize\href{https://docs.google.com/spreadsheets/d/1UWUUFeP-vwvz2tdSMFl_dI2sNf4Du_UaKZWao0MLkNI/edit?gid=820132709\#gid=820132709}{https://docs.google.com/spreadsheets/d/1UWUUFeP-vwvz2tdSMFl\_dI2sNf4Du\_UaKZWao0MLkNI/edit?gid=820132709\#gid=820132709}\\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+\renewcommand{\contentsname}{Table of Contents}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+%================== 1. SITE MAP ==================
+\section{Site Map and Page Allocation}
+
+\Needspace{4cm}
+\subsection*{Website hierarchy}
+The menu is the same on every page and has four groups, so the site map follows it.
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}
+Home (index.html)
+|
+|-- Campaigns
+|     |-- Explore Campaigns
+|     |-- Campaign Details
+|     |-- Impact Stories
+|     |-- Fundraising Events
+|     |-- Start a Fundraiser
+|     +-- Fundraiser Details
+|
+|-- Get Help
+|     |-- Request Help
+|     |-- Eligibility Guide
+|     +-- Track Support Request
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}
+|
+|-- My Account
+|     |-- My Donations
+|     +-- Donation Receipts
+|
++-- About
+      |-- About Us
+      |-- Transparency Reports
+      +-- Contact
+ 
+ 
+ 
+ 
+ 
+\end{lstlisting}
+\end{minipage}
+
+\Needspace{4cm}
+\subsection*{Page allocation}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|L{3.1cm}|L{4.0cm}|L{3.2cm}|L{5.0cm}|}
+\hline
+\rowcolor{teal}\hdr{Page name} & \hdr{File} & \hdr{Assigned member} & \hdr{What the page is for}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{teal}\hdr{Page name} & \hdr{File} & \hdr{Assigned member} & \hdr{What the page is for}\\
+\hline
+\endhead
+Home & \file{index.html} & Muhammad Jawad Ahmad (26I-3028) & Introduces Charitree and links to every page of the site\\
+\hline
+Explore Campaigns & \file{pages/\allowbreak{}explore-\allowbreak{}campaigns.html} & Muhammad Jawad Ahmad (26I-3028) & Search, filter, sort and save campaigns\\
+\hline
+Campaign Details & \file{pages/\allowbreak{}campaign-\allowbreak{}details.html} & Muhammad Jawad Ahmad (26I-3028) & One campaign with a simulated donation form\\
+\hline
+My Donations & \file{pages/\allowbreak{}my-\allowbreak{}donations.html} & Owais Ahmed (26I-3263) & Donation history with search, sort, filters and pausable monthly pledges\\
+\hline
+Donation Receipts & \file{pages/\allowbreak{}donation-\allowbreak{}receipts.html} & Owais Ahmed (26I-3263) & Receipt list, preview and download\\
+\hline
+Impact Stories & \file{pages/\allowbreak{}impact-\allowbreak{}stories.html} & Owais Ahmed (26I-3263) & Sample stories with search and category filters\\
+\hline
+Eligibility Guide & \file{pages/\allowbreak{}eligibility-\allowbreak{}guide.html} & Aiman Zahid (26I-3221) & Category tabs, an eligibility calculator and a document checklist\\
+\hline
+Request Help & \file{pages/\allowbreak{}request-\allowbreak{}help.html} & Aiman Zahid (26I-3221) & Support request form that gives a Tracking ID\\
+\hline
+Track Support Request & \file{pages/\allowbreak{}track-\allowbreak{}request.html} & Aiman Zahid (26I-3221) & Looks up a request by Tracking ID and CNIC and shows its progress\\
+\hline
+About Us & \file{pages/\allowbreak{}about.html} & Hassan Ali (26I-6049) & Mission, impact figures and team\\
+\hline
+Transparency Reports & \file{pages/\allowbreak{}transparency.html} & Hassan Ali (26I-6049) & Fund allocation and a disbursement ledger with category filters\\
+\hline
+Contact & \file{pages/\allowbreak{}contact.html} & Hassan Ali (26I-6049) & Contact form with live validation\\
+\hline
+Fundraising Events & \file{pages/\allowbreak{}events.html} & Nafay Ibrahim Paracha (26I-3044) & Search and filter upcoming charity events\\
+\hline
+Start a Fundraiser & \file{pages/\allowbreak{}start-\allowbreak{}fundraiser.html} & Nafay Ibrahim Paracha (26I-3044) & Form for creating a fundraiser\\
+\hline
+Fundraiser Details & \file{pages/\allowbreak{}fundraiser-\allowbreak{}details.html} & Nafay Ibrahim Paracha (26I-3044) & Details of one fundraiser\\
+\hline
+\end{longtable}
+}
+
+%================== 2. PROTOTYPE PHOTOS ==================
+\clearpage
+\section{Prototype Photos}
+
+\noindent\begin{minipage}[t]{0.48\textwidth}\centering
+{\large\bfseries Aiman Zahid (26I-3221)\par}\vspace{4pt}
+\includegraphics[height=11.5cm]{../prototype-photos/26i-3221_prototype.jpg}\\[2pt]{\small Horizontal and vertical prototype}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+{\large\bfseries Muhammad Jawad Ahmad (26I-3028)\par}\vspace{4pt}
+\includegraphics[height=11.5cm]{../prototype-photos/Prototype-i263028.jpeg}\\[2pt]{\small Prototype chart}
+\end{minipage}
+
+\clearpage
+\noindent\begin{minipage}[t]{0.48\textwidth}\centering
+{\large\bfseries Owais Ahmed (26I-3263)\par}\vspace{4pt}
+\includegraphics[width=\textwidth]{../prototype-photos/Prototype.jpeg}\\[2pt]{\small Prototype chart}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+{\large\bfseries Nafay Ibrahim Paracha (26I-3044)\par}\vspace{4pt}
+\includegraphics[width=\textwidth]{../prototype-photos/26i-3044_prototype.jpg}\\[2pt]{\small Horizontal prototype, mobile view and vertical prototype}
+\end{minipage}
+
+\vspace{18pt}
+\noindent\begin{minipage}[t]{\textwidth}\centering
+{\large\bfseries Hassan Ali (26I-6049)\par}\vspace{4pt}
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=\textwidth]{../prototype-photos/horizontal-prototype.jpeg}\\[2pt]{\small Horizontal prototype}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=\textwidth]{../prototype-photos/vertical-prototype.jpeg}\\[2pt]{\small Vertical prototype}
+\end{minipage}
+\end{minipage}
+
+%================== 3. FEEDBACK METHOD ==================
+\clearpage
+\Needspace{8cm}
+\section{Feedback Method}
+
+We used paper prototype testing. A participant looked at the chart, pointed at what they would click, and the
+member showed the next screen by hand. Afterwards the participant filled in our Google Form, which has a
+consent question first, then a section for each member. The table lists the tasks as the participants recorded
+them in the form.
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|L{3.4cm}|L{4.4cm}|L{8.4cm}|}
+\hline
+\rowcolor{teal}\hdr{Member} & \hdr{Pages tested} & \hdr{Tasks given to participants}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{teal}\hdr{Member} & \hdr{Pages tested} & \hdr{Tasks given to participants}\\
+\hline
+\endhead
+Aiman Zahid (26I-3221) & Eligibility Guide, Request Help, Track Support Request & Task 1: track a support request. Task 2: check eligibility\\
+\hline
+
+Muhammad Jawad Ahmad (26I-3028) & Home, Explore Campaigns, Campaign Details & Task 1: check which sector a donation goes to. Task 2: make a donation of 100 rupees\\
+\hline
+
+Owais Ahmed (26I-3263) & My Donations, Donation Receipts, Impact Stories & Task 1: Donation Receipts and Impact Stories. Task 2: approving the prototype\\
+\hline
+
+Hassan Ali (26I-6049) & About Us, Transparency Reports, Contact & Task 1: enter the name and password. Task 2: photography and last minute review of the project\\
+\hline
+
+Nafay Ibrahim Paracha (26I-3044) & Fundraising Events, Start a Fundraiser, Fundraiser Details & Task 1: navigate through the pages on a phone\\
+\hline
+\end{longtable}
+}
+
+%================== 4. FEEDBACK SESSION PHOTOS ==================
+\Needspace{8cm}
+\section{Feedback Session Photos}
+
+Each photo shows the member, a participant and the prototype.
+
+\begin{photoblock}{Aiman Zahid (26I-3221)}
+\centering
+\includegraphics[height=5.9cm]{../feedback-photos/26i-3221_session1.jpg}\hspace{6pt}\includegraphics[height=5.9cm]{../feedback-photos/26i-3221_session2.jpg}\\[2pt]
+{\small Session 1 (left) and session 2 (right)}
+\end{photoblock}
+
+\begin{photoblock}{Muhammad Jawad Ahmad (26I-3028)}
+\centering
+\includegraphics[height=4.4cm]{../feedback-photos/User1-i263028.jpeg}\hspace{6pt}\includegraphics[height=4.4cm]{../feedback-photos/User2-i263028.jpeg}\\[2pt]
+{\small Session 1 (left) and session 2 (right)}
+\end{photoblock}
+
+\begin{photoblock}{Owais Ahmed (26I-3263)}
+\centering
+\includegraphics[height=5.9cm]{../feedback-photos/User1.jpeg}\hspace{6pt}\includegraphics[height=5.9cm]{../feedback-photos/User2.jpeg}\\[2pt]
+{\small Session 1 (left) and session 2 (right)}
+\end{photoblock}
+
+\begin{photoblock}{Hassan Ali (26I-6049)}
+\centering
+\includegraphics[height=5.9cm]{../feedback-photos/feedback-session-1.jpeg}\hspace{6pt}\includegraphics[height=5.9cm]{../feedback-photos/feedback-session-2.jpeg}\\[2pt]
+{\small Session 1 (left) and session 2 (right)}
+\end{photoblock}
+
+\begin{photoblock}{Nafay Ibrahim Paracha (26I-3044)}
+\centering
+\includegraphics[height=5.2cm]{../feedback-photos/26i-3044_session1.jpg}\hspace{6pt}\includegraphics[height=5.2cm]{../feedback-photos/26i-3044_session2.jpg}\\[2pt]
+{\small Session 1 (left) and session 2 (right)}
+\end{photoblock}
+
+%================== 5. RESULTS ==================
+\Needspace{8cm}
+\section{Google Form Summary Charts}
+
+The form received 10 responses. Every participant agreed to the consent question. Seven were FAST students
+from another class or section and three were from outside FAST.
+
+\photo{img/overview.png}{0.92\textwidth}{Participant overview}
+
+\begin{memberblock}{Aiman Zahid (26I-3221)}
+\centering\includegraphics[width=0.86\textwidth]{img/chart_aiman.png}\\[2pt]
+{\small Three responses. One has no readable written answers, so only the other two appear in the table.}\\[6pt]
+{\small
+\begin{tabular}{|L{4.8cm}|L{5.2cm}|L{5.4cm}|}
+\hline
+\rowcolor{teal}\hdr{Task} & \hdr{What confused you} & \hdr{What would you change}\\
+\hline
+Track Support Help & Nothing & Nothing\\
+\hline
+Check eligibility & Nothing & Nothing\\
+\hline
+\end{tabular}}
+\end{memberblock}
+
+\begin{memberblock}{Muhammad Jawad Ahmad (26I-3028)}
+\centering\includegraphics[width=0.86\textwidth]{img/chart_jawad.png}\\[2pt]
+{\small Two responses.}\\[6pt]
+{\small
+\begin{tabular}{|L{4.8cm}|L{5.2cm}|L{5.4cm}|}
+\hline
+\rowcolor{teal}\hdr{Task} & \hdr{What confused you} & \hdr{What would you change}\\
+\hline
+Check that a donation will go to which sector & Nothing & Better organisation can be made\\
+\hline
+Complete a donation of 100 rupees & I felt difficulty in finding minimum and maximum amount I can donate. & I would improve donation from being on right side to the centre\\
+\hline
+\end{tabular}}
+\end{memberblock}
+
+\begin{memberblock}{Owais Ahmed (26I-3263)}
+\centering\includegraphics[width=0.86\textwidth]{img/chart_owais.png}\\[2pt]
+{\small Two responses.}\\[6pt]
+{\small
+\begin{tabular}{|L{4.8cm}|L{5.2cm}|L{5.4cm}|}
+\hline
+\rowcolor{teal}\hdr{Task} & \hdr{What confused you} & \hdr{What would you change}\\
+\hline
+Donation Receipts, impact Stories & Nothing & Improve the quality of questions\\
+\hline
+Approving prototype & Nothing & Add pictures to prove points\\
+\hline
+\end{tabular}}
+\end{memberblock}
+
+\begin{memberblock}{Hassan Ali (26I-6049)}
+\centering\includegraphics[width=0.86\textwidth]{img/chart_hassan.png}\\[2pt]
+{\small Two responses.}\\[6pt]
+{\small
+\begin{tabular}{|L{4.8cm}|L{5.2cm}|L{5.4cm}|}
+\hline
+\rowcolor{teal}\hdr{Task} & \hdr{What confused you} & \hdr{What would you change}\\
+\hline
+To enter the name and password & The options were crammed into one space so navigation was not easy. & The buttons should be more easy to see\\
+\hline
+Photography and last minute review of the project & The buttons were a bit conjusted & The design could be a bit refined, kudos for the effort\\
+\hline
+\end{tabular}}
+\end{memberblock}
+
+\begin{memberblock}{Nafay Ibrahim Paracha (26I-3044)}
+\centering\includegraphics[width=0.86\textwidth]{img/chart_nafay.png}\\[2pt]
+{\small One response.}\\[6pt]
+{\small
+\begin{tabular}{|L{4.8cm}|L{5.2cm}|L{5.4cm}|}
+\hline
+\rowcolor{teal}\hdr{Task} & \hdr{What confused you} & \hdr{What would you change}\\
+\hline
+Navigate through the pages on the website on phone view & There was no menu button to move through the pages, so I couldn't move around the pages at all. & Add a menu button that gives access to all web pages at just one place on the mobile view of the app\\
+\hline
+\end{tabular}}
+\end{memberblock}
+
+%================== 6. ANALYSIS ==================
+\Needspace{8cm}
+\section{Analysis}
+
+Each of us tested our own pages on the paper prototype with people outside the group. Below is what they wrote
+in the form. A participant who answered ``Nothing'' did not name a problem, and we have not made one up.
+
+\Needspace{4cm}
+\subsection*{Aiman Zahid (26I-3221): Eligibility Guide, Request Help, Track Support Request}
+Two usable responses came in. One participant tracked a support request, completed the task and rated ease 4,
+clarity 5 and visual appeal 5. Another checked eligibility, completed the task and gave 5 for all three. Both
+answered ``Nothing'' when asked what confused them and what they would change. A third response had no
+readable answers, so we left it out of this analysis.
+
+Problem 1: The Track Support Request page scored 4 for ease while clarity and appearance scored 5. The
+participant did not say what kept it from a 5, so there is no specific fix to point to.
+
+Problem 2: Nobody was given a task on Request Help, so its form (name, CNIC, category and amount) was never
+tried on paper with a participant.
+
+\Needspace{4cm}
+\subsection*{Muhammad Jawad Ahmad (26I-3028): Home, Explore Campaigns, Campaign Details}
+Two responses came in. One participant checked which sector a donation goes to and finished with ratings of 4,
+4 and 4, adding \quoted{Better organisation can be made}. The other made a donation of 100 rupees and finished
+with 4, 4 and 3.
+
+Problem 1: \quoted{I felt difficulty in finding minimum and maximum amount I can donate.} The allowed range
+was on the page but hard to see next to the amount field.
+
+Problem 2: \quoted{I would improve donation from being on right side to the centre.} The donation panel sat in
+a narrow column on the right and was easy to miss.
+
+\Needspace{4cm}
+\subsection*{Owais Ahmed (26I-3263): My Donations, Donation Receipts, Impact Stories}
+Two responses came in. One participant only partly completed the task on Donation Receipts and Impact Stories
+(ease 3, clarity 4, visual 4). The other approved the prototype and rated it 4, 5 and 4.
+
+Problem 1: The task on the receipts and impact stories pages was only partly completed and scored 3 for ease,
+but the participant gave no reason.
+
+Problem 2: \quoted{Add pictures to prove points.} The impact stories needed something visual. The same
+participant also wrote \quoted{Improve the quality of questions}, without saying which questions.
+
+\Needspace{4cm}
+\subsection*{Hassan Ali (26I-6049): About Us, Transparency Reports, Contact}
+Two responses came in. Both finished the task and rated ease 5, clarity 4 and visual appeal 4.
+
+Problem 1: \quoted{The options were crammed into one space so navigation was not easy.} The navigation bar
+held too many items in a single row.
+
+Problem 2: \quoted{The buttons should be more easy to see}, and from the second participant, \quoted{The
+buttons were a bit conjusted} and \quoted{The design could be a bit refined}.
+
+\Needspace{4cm}
+\subsection*{Nafay Ibrahim Paracha (26I-3044): Fundraising Events, Start a Fundraiser, Fundraiser Details}
+One response came in. The participant was asked to move through the pages on a phone and could not finish
+(ease 1, clarity 4, visual appeal 5).
+
+Problem 1: \quoted{There was no menu button to move through the pages, so I couldn't move around the pages at
+all.}
+
+Problem 2: \quoted{Add a menu button that gives access to all web pages at just one place on the mobile view
+of the app.}
+
+\Needspace{4cm}
+\subsection*{What the problems have in common}
+Most complaints were about things that were already on the page but easy to miss: the donation limits and the
+side panel (Jawad), and the crowded menu and small buttons (Hassan). Two people wanted more to look at, with
+pictures in the impact stories (Owais) and better organisation (Jawad). Some feedback was too vague to act on,
+such as a ``Partly'' with no reason and ``improve the quality of questions''. Asking participants which step
+they meant would have helped.
+
+\Needspace{4cm}
+\subsection*{Problems that affect the whole website}
+The menu is on every page, so two complaints applied to the whole site: that the options were crammed
+together (Hassan) and that a phone user could not get from page to page (Nafay). Each of us had also built our
+own header, menu and footer. Fixing either complaint properly meant giving every page the same ones.
+
+%================== 7. CHANGE TABLE ==================
+\Needspace{8cm}
+\section{Change Table}
+
+Each piece of feedback is listed with what we decided and why. A row marked Change describes something that is
+on the final website. A row marked Keep means we changed nothing.
+
+{\small
+\begin{longtable}{|L{2.9cm}|L{2.1cm}|L{1.9cm}|L{1.3cm}|L{3.0cm}|L{3.1cm}|}
+\hline
+\rowcolor{teal}\hdr{Feedback received} & \hdr{Page} & \hdr{Member} & \hdr{Decision} & \hdr{Reason} & \hdr{Change made on website}\\
+\hline
+\endfirsthead
+\hline
+\rowcolor{teal}\hdr{Feedback received} & \hdr{Page} & \hdr{Member} & \hdr{Decision} & \hdr{Reason} & \hdr{Change made on website}\\
+\hline
+\endhead
+\quoted{I felt difficulty in finding minimum and maximum amount I can donate.} & Campaign Details (\file{pages/\allowbreak{}campaign-\allowbreak{}details.html}) & Muhammad Jawad Ahmad (26I-3028) & Change & The participant could not see the allowed range while donating & The limits (Rs. 100 to Rs. 1,000,000) now stand out beside the amount field\\
+\hline
+
+\quoted{I would improve donation from being on right side to the centre.} & Campaign Details & Muhammad Jawad Ahmad (26I-3028) & Change & A side panel was easy to miss & The donation panel moved below the campaign information, centred and wider. On wide screens the preset amounts sit in one row\\
+\hline
+
+\quoted{Better organisation can be made.} & Not named & Muhammad Jawad Ahmad (26I-3028) & Keep & No page or element was named, so there was nothing specific to fix & Nothing beyond the layout change above\\
+\hline
+
+\quoted{Nothing} (Track Support Help; ease 4, clarity 5, visual 5) & Track Support Request (\file{pages/\allowbreak{}track-\allowbreak{}request.html}) & Aiman Zahid (26I-3221) & Keep & The task was completed and no change was asked for & None\\
+\hline
+
+\quoted{Nothing} (Check eligibility; 5, 5, 5) & Eligibility Guide (\file{pages/\allowbreak{}eligibility-\allowbreak{}guide.html}) & Aiman Zahid (26I-3221) & Keep & The task was completed and no change was asked for & None\\
+\hline
+
+\quoted{Add pictures to prove points.} & Impact Stories (\file{pages/\allowbreak{}impact-\allowbreak{}stories.html}) & Owais Ahmed (26I-3263) & Keep & Each story already has an illustration. Real photos would suggest verified results, and every story is labelled as sample content & None\\
+\hline
+
+\quoted{Improve the quality of questions.} & Not a page (about the form) & Owais Ahmed (26I-3263) & Keep & We could not tell which questions were meant & None\\
+\hline
+
+\quoted{The options were crammed into one space so navigation was not easy.} & All pages (navigation bar) & Hassan Ali (26I-6049) & Change & The complaint applies to every page, not one member's & The menu is now four dropdowns (Campaigns, Get Help, My Account, About) with a short description under each link, the same on every page\\
+\hline
+
+\quoted{The buttons should be more easy to see} and \quoted{The buttons were a bit conjusted.} & All pages (header buttons) & Hassan Ali (26I-6049) & Change & Too many items were competing for attention & Donate Now is the only coral button in the header. The other links sit inside the dropdowns\\
+\hline
+
+\quoted{The design could be a bit refined} & About, Transparency, Contact & Hassan Ali (26I-6049) & Keep & It was a general remark and named no element & None\\
+\hline
+
+\quoted{There was no menu button to move through the pages} and \quoted{Add a menu button that gives access to all web pages at just one place on the mobile view.} & Events, Start a Fundraiser, Fundraiser Details (phone view) & Nafay Ibrahim Paracha (26I-3044) & Change & The participant could not leave the page on a phone, so the task failed & These pages now use the shared header. On a phone it shows a menu button that opens one menu listing every page under four groups\\
+\hline
+\end{longtable}
+}
+
+%================== 8. AI IMAGE DISCLOSURE ==================
+\Needspace{8cm}
+\section{AI Image Disclosure}
+
+These are the images in the website or the repository that we did not photograph or draw by hand. The list
+shows only what the repository records. Where it says ``tool to confirm'', the member still has to fill in the
+tool name before we submit.
+
+\begin{enumerate}
+  \item The Charitree logo. The team supplied it, and the repository does not say how it was made. Tool to confirm. Three files come from it:
+  \begin{itemize}
+    \item \file{images/\allowbreak{}charitree-\allowbreak{}logo.jpg}, the original;
+    \item \file{images/\allowbreak{}charitree-\allowbreak{}logo-\allowbreak{}transparent.png}, the same logo with the background removed, used in the header;
+    \item \file{images/\allowbreak{}favicon.png}, a square copy for the browser tab.
+  \end{itemize}
+  \item The campaign and impact story illustrations. They are SVG drawings written as code in two script files, \file{js/\allowbreak{}data.js} and \file{js/\allowbreak{}impact-\allowbreak{}stories.js}. They are not photographs. Tool used to write them: to confirm.
+  \item The event cover artwork on the events pages, eight SVG files. Tool to confirm.
+  \begin{itemize}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}bake-\allowbreak{}sale.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}clean-\allowbreak{}water.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}default-\allowbreak{}cover.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}education-\allowbreak{}run.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}hope-\allowbreak{}gala.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}margalla-\allowbreak{}walk.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}online-\allowbreak{}drive.svg}
+    \item \file{assets/\allowbreak{}images/\allowbreak{}winter-\allowbreak{}relief.svg}
+  \end{itemize}
+\end{enumerate}
+
+The website footer still says the logo's AI disclosure should be added if it applies. We need to replace that
+line with the real tool name once it is confirmed.
+
+%================== 9. CCP ==================
+\Needspace{8cm}
+\section{CCP Discussion}
+
+\Needspace{4cm}
+\subsection*{Problem Complexity Analysis}
+A charity site has to earn trust before anyone will use it. We label every campaign figure and story as sample
+data, and every donation is simulated, so no payment details are ever asked for. People who ask for help give a
+CNIC, which is personal data, so the forms check its format and the site saves only what the demonstration
+needs, and only in the visitor's browser. The features also depend on each other. A donation made on one page
+has to show up in the donor's list and receipts on other pages, and a request made on the help page has to be
+found by the tracking page. Five of us wrote fifteen pages in plain HTML, CSS and JavaScript, so we also had to
+agree on file names, shared styles and one menu.
+
+The feedback that was hardest to use was the vague kind: \quoted{Better organisation can be made} and
+\quoted{Improve the quality of questions}. Neither named a page or an element, so we could not turn them into
+a change. The easiest was feedback that named an exact problem, like the hidden donation limits.
+
+\Needspace{4cm}
+\subsection*{Multiple Solution Approaches Considered}
+The donation panel started in a right-hand column. A participant asked for it in the centre, so we moved it
+below the campaign information, where it has more room.
+
+Several pages began with a single row of plain links. After hearing that the options were crammed together we
+switched to grouped dropdown menus on desktop and a menu button on phones.
+
+For tracking a request, the horizontal prototype shows only a Tracking ID box and the vertical prototype shows a
+Tracking ID and a CNIC. We built the vertical version, so a request only appears when both match.
+
+For the proof document, a real system would have staff check it. We thought about adding a staff page, but we
+kept a simulated upload that marks the request as disbursed, because the site has no server.
+
+Feedback changed our design in three places: the position of the donation panel and the visibility of its
+limits, the grouping of the menu, and a menu button on phones that lists every page.
+
+\Needspace{4cm}
+\subsection*{Use of AI in Development}
+We used Antigravity CLI, as the course requires. The session logs we have exported are in
+\file{docs/\allowbreak{}ai-\allowbreak{}logs/\allowbreak{}<roll-\allowbreak{}number>/}. They show the models it
+used, GPT-OSS 120B and the Gemini models available inside Antigravity. It wrote first versions of pages in HTML,
+CSS and JavaScript, ran Git commands such as commit and push, and produced Markdown notes.
+
+It also got things wrong. Antigravity told us it had created a log file of the day's chat, but the file did not
+exist. We checked the folder, found the real exported logs in Antigravity's own folder and copied those. Its
+sandbox had no network access, so a \file{git push} failed there and we pushed from a normal terminal. Code from
+different members also used the same file names for different things (\file{style.css} and \file{main.js}), and
+each version carried its own copy of the header and menu. That caused the conflicts described below.
+
+\Needspace{4cm}
+\subsection*{Technical Challenges Encountered}
+Most of our problems were Git conflicts. One pull request added a second copy of a member's whole site inside a
+nested folder. We caught it in review, put \file{main} back to its earlier state and resubmitted the work
+without the duplicate.
+
+Later, several of us edited the header, menu and footer of every page at the same time, so merging
+\file{main} into a branch conflicted on every page. We agreed on one menu design, merged \file{main} into each
+branch, and in every conflict kept the header and footer from \file{main} and the member's own page content.
+
+One merge also left a syntax error in the shared \file{js/\allowbreak{}main.js}. It switched off the scripts on
+several pages without any visible message. We found it by loading every page and reading the browser console.
+We restored the shared helper functions in \file{main.js} and moved each member's page code into its own file,
+for example \file{about-\allowbreak{}pages.js} and \file{eligibility.js}. After that we ran an automated check
+of every link and every menu.
+
+Matching the paper prototypes in code was the other difficulty. On paper a sticky note can show a result and the
+tester plays the computer. In code each state needs real logic. Tracking a request, for example, needs a
+Tracking ID format check, a CNIC check, a not-found message, a progress bar and a disbursed receipt, and all of
+it has to survive a page reload. The hand-drawn layouts also said nothing about phone screens, so every page
+needed extra responsive rules and a menu button.
+
+\Needspace{4cm}
+\subsection*{Trade-Off Analysis}
+We acted on feedback that named a clear problem (the donation limits, the panel position, the crowded menu, the
+missing phone menu) and did not act on vague comments. We did not build a server, a login or a staff page.
+Everything is saved in the visitor's own browser, so a request made on one device cannot be seen from another.
+We accepted that because this is a front-end project and we wanted code each of us can explain and change live.
+
+Fifteen pages written by five people on a static site, with no template system, means the same header, menu and
+footer are repeated in every file. We kept the repetition instead of adding a build tool or framework, and kept
+the pages consistent with one shared stylesheet, one menu design and an automated check of links and menus.
+
+AI sped up the first version of each page, but we had to read, test and often correct what it produced. We
+kept the code simple so that each of us can explain our own pages without help.
+
+\end{document}

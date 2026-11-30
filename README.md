@@ -11,7 +11,8 @@ Theme #45: Charity and donation drive (Community & Lifestyle)
 - **GitHub Repository:** https://github.com/Hassan6049Ali/A_Group9_charitree
 - **Live Website:** https://hassan6049ali.github.io/A_Group9_charitree/
 - **Transparency page:** https://hassan6049ali.github.io/A_Group9_charitree/pages/transparency.html
-- **Google Form (User Feedback):** *To be added by the group*
+- **Google Form (User Feedback):** https://docs.google.com/forms/d/e/1FAIpQLSdtLRJvwnjDFes3aB-ZA3lgzhfFkPfiY23yhsYW40Qv0O2WOg/viewform
+- **Google Form Responses (Sheet):** https://docs.google.com/spreadsheets/d/1UWUUFeP-vwvz2tdSMFl_dI2sNf4Du_UaKZWao0MLkNI/edit?gid=820132709#gid=820132709
 
 ## Pages
 
@@ -29,6 +30,9 @@ Theme #45: Charity and donation drive (Community & Lifestyle)
 | About Us | `pages/about.html` | Hassan Ali (26I-6049) |
 | Transparency Reports | `pages/transparency.html` | Hassan Ali (26I-6049) |
 | Contact | `pages/contact.html` | Hassan Ali (26I-6049) |
+| Fundraising Events | `pages/events.html` | Nafay Ibrahim Paracha (26I-3044) |
+| Start a Fundraiser | `pages/start-fundraiser.html` | Nafay Ibrahim Paracha (26I-3044) |
+| Fundraiser Details | `pages/fundraiser-details.html` | Nafay Ibrahim Paracha (26I-3044) |
 
 Every page is reachable from the Home page through the navigation bar. For the Track Support Request demo, try Tracking ID `CHR-2026-884` with CNIC `61101-4829103-5` (75% progress) or `CHR-2026-512` with CNIC `37405-9182736-2` (funds disbursed).
 
@@ -72,6 +76,9 @@ Every page is reachable from the Home page through the navigation bar. For the T
 | Contact form with real-time and submit-time validation, topic selection, required consent and live message character counter | Forms & Input | `pages/contact.html` | Hassan Ali (26I-6049) |
 | Mission, impact figures, timeline and team sections with links to Transparency and Contact | Data & Display | `pages/about.html` | Hassan Ali (26I-6049) |
 | Responsive layouts, accessible labels and error messages on About, Transparency and Contact | Responsive & Accessible | `pages/about.html`, `pages/transparency.html`, `pages/contact.html` | Hassan Ali (26I-6049) |
+| Events list with search, category filters, sorting and pagination | Data & Display | `pages/events.html` | Nafay Ibrahim Paracha (26I-3044) |
+| Live countdown to the next event | Logic & Calculation | `pages/events.html` | Nafay Ibrahim Paracha (26I-3044) |
+| Start a Fundraiser form in steps, with validation, a story character counter, a cover preview, a days-remaining calculation and a review summary | Forms & Input | `pages/start-fundraiser.html` | Nafay Ibrahim Paracha (26I-3044) |
 
 ## Contribution table
 
@@ -81,6 +88,7 @@ Every page is reachable from the Home page through the navigation bar. For the T
 | Owais Ahmed | i263263 | `pages/my-donations.html`, `pages/donation-receipts.html`, `pages/impact-stories.html` | Donation dashboard with search, sort, filters and pausable monthly pledges; receipt history, preview and download; impact stories with search and category filters; impact calculation; responsive donor pages |
 | Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html` | Eligibility calculator and checklist, Request Help form with CNIC validation and Tracking ID, request tracking with progress stepper and document upload, responsive navigation |
 | Hassan Ali | 26I-6049 | `pages/about.html`, `pages/transparency.html`, `pages/contact.html` | Mission and impact page; transparency fund filters with allocation progress and ledger; contact form with live validation; responsive pages |
+| Nafay Ibrahim Paracha | 26I-3044 | `pages/events.html`, `pages/start-fundraiser.html`, `pages/fundraiser-details.html` | Events search, filters, sorting and live countdown; multi-step fundraiser form with validation and review summary; fundraiser details page |
 
 ## Folder structure
 
