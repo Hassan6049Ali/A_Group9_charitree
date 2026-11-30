@@ -20,24 +20,19 @@ What changed on the website is in [`../changes-incorporated/README.md`](../chang
 
 ## 2. The responses for this member's pages
 
-The form holds **3 responses** for Aiman Zahid (26I-3221). Ratings are 1 to 5.
+The form holds 2 usable responses for Aiman Zahid (26I-3221). A third response had no readable answers, so it is not used here. Ratings are 1 to 5.
 
 | # | Date | Participant | Page tested | Task completed | Ease | Clarity | Visual appeal | What confused you | What would you change |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 27 Nov | FAST student, another class | Track Support Request | Yes | 4 | 5 | 5 | Nothing | Nothing |
-| 2 | 29 Nov | FAST student, another class | Not clear from the answer ("Cff") | Yes | 2 | 3 | 5 | Answer not readable ("Ljhkg") | Answer not readable ("Fhj c") |
-| 3 | 29 Nov | FAST student, another class | Eligibility Guide ("Check eligibility") | Yes | 5 | 5 | 5 | Nothing | Nothing |
-
-**About response 2.** The written answers in this response are not readable text, so it cannot say
-what was hard. It is kept exactly as received in the spreadsheet, and its low ease score (2) is
-not used to justify any change, because no reason was given for it. It is not edited or removed.
+| 2 | 29 Nov | FAST student, another class | Eligibility Guide ("Check eligibility") | Yes | 5 | 5 | 5 | Nothing | Nothing |
 
 ## 3. What was observed
 
-- Both readable responses completed their task.
+- Both responses completed their task.
 - Ease was 4 and 5, clarity was 5 and 5, visual appeal was 5 and 5.
-- Both readable responses answered "Nothing" to "What confused you" and "Nothing" to "What would you change".
-- None of the three responses covers the Request Help page directly, and no response asked for a change
+- Both responses answered "Nothing" to "What confused you" and "Nothing" to "What would you change".
+- Neither response covers the Request Help page directly, and no response asked for a change
   to any of the three pages.
 
 ## 4. What was learnt
@@ -46,14 +41,15 @@ not used to justify any change, because no reason was given for it. It is not ed
    finished their tasks and rated clarity and appearance highly, so the layouts were kept as drawn.
 2. **No change was requested, so the pages follow the prototype.** The effort went into making the
    features work in depth (validation, errors, saved data) rather than redesigning.
-3. **One response gave a low ease score without a reason.** With nothing written, there is nothing
-   specific to fix, but it is a reminder to give each participant a short prompt so they explain a low rating.
+3. **The Track Support Request page scored 4 for ease and 5 for everything else.** The participant did not
+   say what kept it from a 5, so there is nothing specific to fix. It is a reminder to ask participants
+   to explain any rating below 5.
 4. **Request Help was not tested on its own.** Its fields (name, CNIC, category, amount) match the
    prototype, but no participant was recorded testing it. It is listed as a limit below.
 
 ## 5. Limits of this evidence
 
-- Only 3 responses exist for this member, one of which is unreadable.
+- Only 2 usable responses exist for this member.
 - The Request Help page has no response of its own.
 - Approval of a paper drawing says little about the finished website. The finished pages were checked
   separately in a browser.

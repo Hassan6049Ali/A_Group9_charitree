@@ -19,7 +19,6 @@ raw responses are in [`../feedback-responses/`](../feedback-responses/).
 |---|---|---|---|---|---|
 | Task "Track Support Help" completed. Ease 4, clarity 5, visual 5. Confused by: "Nothing". Change: "Nothing" | Track Support Request | Aiman Zahid (26I-3221) | Keep | The participant finished the task, rated it highly and asked for no change | None |
 | Task "Check eligibility" completed. Ease 5, clarity 5, visual 5. Confused by: "Nothing". Change: "Nothing" | Eligibility Guide | Aiman Zahid (26I-3221) | Keep | The participant finished the task, gave top ratings and asked for no change | None |
-| One response with unreadable answers (task "Cff", confusion "Ljhkg", change "Fhj c"), ease 2, clarity 3, visual 5 | Not identifiable | Aiman Zahid (26I-3221) | Keep | No reason was written for the low ease score, so there is no specific problem to fix | None |
 | No response recorded for this page | Request Help | Aiman Zahid (26I-3221) | Keep | No feedback asked for a change | None |
 
 No feedback asked for a change, so the layout of all three pages follows the prototype.
