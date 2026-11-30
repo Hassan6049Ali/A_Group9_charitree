@@ -1,94 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Request support from Charitree.">
   <title>Request Help | Charitree</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/support.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/nav-dropdown.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body data-page="support-request">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — support requests and tracking use sample data; nothing is sent to a real service.</div>
 
   <header class="site-header">
-    <div class="nav-container">
-      <a class="brand" href="../index.html" aria-label="Charitree Home">
-        <img class="brand__logo" src="../images/charitree-logo.png" alt="Charitree logo" />
-        <span>Charitree</span>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
-      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li class="has-sub">
-            <button type="button" class="nav-link sub-btn">Campaigns <span aria-hidden="true">▾</span></button>
-            <ul class="sub-menu">
-              <li><a href="explore-campaigns.html">Explore Campaigns</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button type="button" class="nav-link sub-btn is-current">Get Help <span aria-hidden="true">▾</span></button>
-            <ul class="sub-menu">
-              <li><a href="request-help.html" aria-current="page">Request Help</a></li>
-              <li><a href="eligibility-guide.html">Eligibility Guide</a></li>
-              <li><a href="track-request.html">Track Support Request</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button type="button" class="nav-link sub-btn">My Account <span aria-hidden="true">▾</span></button>
-            <ul class="sub-menu">
-              <li><a href="my-donations.html">My Donations</a></li>
-              <li><a href="donation-receipts.html">Receipts</a></li>
-              <li><a href="impact-stories.html">Impact Stories</a></li>
-            </ul>
-          </li>
-          <li><a class="nav-link nav-donate" href="campaign-details.html?id=education">Donate Now</a></li>
-        </ul>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn is-active" aria-expanded="false" aria-haspopup="true">Get Help <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="request-help.html" aria-current="page">Request Help</a><a href="eligibility-guide.html">Eligibility Guide</a><a href="track-request.html">Track Support Request</a></div></div>
+        <a class="nav-link" href="my-donations.html">My Account</a>
+        <a class="button button--small button--coral nav-cta" href="campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container">
-    <h1 class="page-title">Request Help</h1>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> Get help</span>
+          <h1>Request help<span class="accent-dot">.</span></h1>
+          <p>Tell us about your situation and submit a support request.</p>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="request-help.html">Get help</a><span aria-hidden="true">/</span>
+            <span>Request help</span>
+          </div>
+        </div>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
+        </div>
+      </div>
+    </section>
 
-    <section class="box" aria-label="Request help form">
-      <form id="request-form" class="box__body" novalidate>
-        <div class="field">
-          <label for="full-name">Full Name</label>
-          <input type="text" id="full-name" autocomplete="name" />
-          <p class="field-error" id="full-name-error"></p>
-        </div>
-        <div class="field">
-          <label for="cnic">CNIC</label>
-          <input type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
-          <p class="field-error" id="cnic-error"></p>
-        </div>
-        <div class="field">
-          <label for="category">Category</label>
-          <select id="category">
-            <option value="">Select category</option>
-            <option>Medical</option>
-            <option>Education</option>
-            <option>Food Aid</option>
-            <option>Housing</option>
-            <option>Clean Water</option>
-          </select>
-          <p class="field-error" id="category-error"></p>
-        </div>
-        <div class="field">
-          <label for="amount">Amount Needed (Rs.)</label>
-          <input type="number" id="amount" min="1" />
-          <p class="field-error" id="amount-error"></p>
-        </div>
-        <button type="submit" class="btn btn-block">Submit Support Request</button>
-      </form>
-      <div id="request-result" class="status-banner is-success" role="status" aria-live="polite" hidden></div>
+    <section class="support-section">
+      <div class="container support-narrow">
+        <section class="support-card" aria-label="Request help form">
+          <h2 class="support-card__title">Tell us what you need</h2>
+          <p class="support-card__sub">We will give you a Tracking ID so you can follow your request.</p>
+          <form id="request-form" novalidate>
+            <div class="field-group">
+              <label for="full-name">Full name</label>
+              <input class="text-input" type="text" id="full-name" autocomplete="name" />
+              <p class="field-error" id="full-name-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="cnic">CNIC</label>
+              <input class="text-input" type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
+              <p class="field-error" id="cnic-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="category">Category</label>
+              <select class="text-input" id="category">
+                <option value="">Select category</option>
+                <option>Medical</option>
+                <option>Education</option>
+                <option>Food Aid</option>
+                <option>Housing</option>
+                <option>Clean Water</option>
+              </select>
+              <p class="field-error" id="category-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="amount">Amount needed (Rs.)</label>
+              <input class="text-input" type="number" id="amount" min="1" />
+              <p class="field-error" id="amount-error"></p>
+            </div>
+            <button type="submit" class="button button--coral button--full">Submit support request</button>
+          </form>
+          <div id="request-result" class="status-banner is-success" role="status" aria-live="polite" hidden></div>
+        </section>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Charitree – Growing Hope Together</p>
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="../index.html"><img src="../images/charitree-logo.jpg" alt="" class="brand__logo"><span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span></a>
+      <p class="footer-motto">Helping good intentions find their next step.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a><a href="explore-campaigns.html">Explore campaigns</a><a href="my-donations.html">My donations</a><a href="donation-receipts.html">Donation receipts</a><a href="impact-stories.html">Impact stories</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Charitree. Student project prototype.</span>
+      <span>Demo only · No real donations are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
     </div>
   </footer>
 
@@ -151,7 +167,7 @@
         result.hidden = false;
         result.innerHTML = `<strong>Request submitted!</strong>
           <p>Your Tracking ID is <strong>${trackingId}</strong>. Save it to track your request.</p>
-          <a class="btn btn-sm" href="track-request.html?id=${trackingId}">Track Request</a>`;
+          <a class="button button--primary button--small" href="track-request.html?id=${trackingId}">Track Request</a>`;
       });
     })();
   </script>

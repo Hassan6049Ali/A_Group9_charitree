@@ -77,7 +77,7 @@ Every page is reachable from the Home page through the navigation bar. For the T
 ```text
 index.html                 Home page
 pages/                     all other pages
-css/                       styles.css (shared by Jawad and Owais), style.css (Aiman), donor-portal.css, donation-receipts.css, impact-stories.css
+css/                       styles.css (shared site styles), support.css (Aiman), donor-portal.css, donation-receipts.css, impact-stories.css
 js/                        app.js, data.js (campaigns); donor-portal.js, donation-receipts.js, impact-stories.js;
                            main.js, support-data.js, eligibility.js (Aiman)
 images/                    logo
