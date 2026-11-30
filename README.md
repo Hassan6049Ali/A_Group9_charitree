@@ -43,6 +43,14 @@ Every page is reachable from the Home page through the navigation bar. For the T
 | Donation impact preview updates when the amount changes | Logic & Calculation | Campaign Details & Donation | Muhammad Jawad Ahmad (26I-3028) |
 | Funding progress percentage calculated from sample raised and goal values | Logic & Calculation | Home, Explore Campaigns, Campaign Details & Donation | Muhammad Jawad Ahmad (26I-3028) |
 | Responsive desktop/tablet/mobile layouts, skip link, semantic landmarks, labels, keyboard focus and reduced-motion support | Responsive & Accessible | All three pages | Muhammad Jawad Ahmad (26I-3028) |
+| My Donations list built from seed data plus donations made on the site (localStorage), with summary totals such as active monthly pledges | Data & Display | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Search, four sort options (newest, highest, lowest, by campaign) and filters (All, Active, Monthly, One-time) with a clear-filters button and an empty-state message | Interaction | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Pause or resume a monthly pledge, saved in localStorage with a confirmation toast | State & Memory | `pages/my-donations.html` | Owais Ahmed (i263263) |
+| Receipt history generated from donation data, with search, sort options and category/frequency filters | Data & Display | `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Receipt preview opened from a `?receipt=` link, and receipt download as a text file | Interaction | `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Impact stories rendered from JavaScript data, with live search, category filter chips, reset and empty state | Data & Display | `pages/impact-stories.html` | Owais Ahmed (i263263) |
+| Donation impact snippet calculated from the donated amount and campaign | Logic & Calculation | `pages/my-donations.html`, `pages/donation-receipts.html` | Owais Ahmed (i263263) |
+| Responsive donor pages with account tab navigation | Responsive & Accessible | `pages/my-donations.html`, `pages/donation-receipts.html`, `pages/impact-stories.html` | Owais Ahmed (i263263) |
 | Support program data and checklist items rendered from JavaScript data (`js/support-data.js`) | Data & Display | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
 | Tracked request details (name, category, amount, progress) rendered from request data | Data & Display | `pages/track-request.html` | Aiman Zahid (26i-3221) |
 | "Check My Eligibility" form with inline validation for income, household size and category | Forms & Input | `pages/eligibility-guide.html` | Aiman Zahid (26i-3221) |
@@ -61,7 +69,7 @@ Every page is reachable from the Home page through the navigation bar. For the T
 | Name | Roll Number | Pages Built | Features Built |
 |---|---|---|---|
 | Muhammad Jawad Ahmad | 26I-3028 | Home; Explore Campaigns; Campaign Details & Donation | Data-driven campaign display; search/filter/sort; saved and recently viewed campaigns; validated donation simulator; impact calculation; responsive and accessible navigation |
-| Owais Ahmed | i263263 | My Donations; Donation Receipts; Impact Stories | Donation dashboard; receipt search and preview; impact story search and category filters; responsive donor pages |
+| Owais Ahmed | i263263 | `pages/my-donations.html`, `pages/donation-receipts.html`, `pages/impact-stories.html` | Donation dashboard with search, sort, filters and pausable monthly pledges; receipt history, preview and download; impact stories with search and category filters; impact calculation; responsive donor pages |
 | Aiman Zahid | 26i-3221 | `pages/eligibility-guide.html`, `pages/request-help.html`, `pages/track-request.html` | Eligibility calculator and checklist, Request Help form with CNIC validation and Tracking ID, request tracking with progress stepper and document upload, responsive navigation |
 
 ## Folder structure
