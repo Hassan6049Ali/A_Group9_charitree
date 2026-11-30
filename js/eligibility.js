@@ -190,7 +190,7 @@ function initEligibilityCalculator() {
         Recommended aid cap: <strong>${formatPkr(assessment.estimatedCap)}</strong>
       </p>
       <p style="margin: 0 0 0.75rem; color: var(--color-text-secondary);">${assessment.advice}</p>
-      <a class="btn btn-teal btn-sm" href="request-help.html?category=${encodeURIComponent(assessment.category)}">
+      <a class="button button--primary button--small" href="request-help.html?category=${encodeURIComponent(assessment.category)}">
         Apply for ${assessment.category} Support &rarr;
       </a>
     `;

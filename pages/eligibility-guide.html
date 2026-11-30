@@ -1,101 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Check eligibility for Charitree support programs.">
   <title>Eligibility Guide | Charitree</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/support.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/nav-dropdown.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body data-page="support-eligibility">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — support requests and tracking use sample data; nothing is sent to a real service.</div>
 
   <header class="site-header">
-    <div class="nav-container">
-      <a class="brand" href="../index.html" aria-label="Charitree Home">
-        <img class="brand__logo" src="../images/charitree-logo.png" alt="Charitree logo" />
-        <span>Charitree</span>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Charitree home">
+        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
-      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li class="has-sub">
-            <button type="button" class="nav-link sub-btn">Campaigns <span aria-hidden="true">▾</span></button>
-            <ul class="sub-menu">
-              <li><a href="explore-campaigns.html">Explore Campaigns</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button type="button" class="nav-link sub-btn is-current">Get Help <span aria-hidden="true">▾</span></button>
-            <ul class="sub-menu">
-              <li><a href="request-help.html">Request Help</a></li>
-              <li><a href="eligibility-guide.html" aria-current="page">Eligibility Guide</a></li>
-              <li><a href="track-request.html">Track Support Request</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button type="button" class="nav-link sub-btn">My Account <span aria-hidden="true">▾</span></button>
-            <ul class="sub-menu">
-              <li><a href="my-donations.html">My Donations</a></li>
-              <li><a href="donation-receipts.html">Receipts</a></li>
-              <li><a href="impact-stories.html">Impact Stories</a></li>
-            </ul>
-          </li>
-          <li><a class="nav-link nav-donate" href="campaign-details.html?id=education">Donate Now</a></li>
-        </ul>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="explore-campaigns.html">Campaigns</a>
+        <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown__btn is-active" aria-expanded="false" aria-haspopup="true">Get Help <span aria-hidden="true">▾</span></button><div class="nav-dropdown__menu"><a href="request-help.html">Request Help</a><a href="eligibility-guide.html" aria-current="page">Eligibility Guide</a><a href="track-request.html">Track Support Request</a></div></div>
+        <a class="nav-link" href="my-donations.html">My Account</a>
+        <a class="button button--small button--coral nav-cta" href="campaign-details.html?id=education">Donate Now <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container">
-
-    <div id="eligibility-tabs" class="tabs" role="tablist" aria-label="Categories">
-      <button class="tab-btn is-active" role="tab" aria-selected="true" data-category="Medical">Medical</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-category="Education">Education</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-category="Food Aid">Food Aid</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-category="Housing">Housing</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-category="Clean Water">Clean Water</button>
-    </div>
-
-    <section class="box" aria-labelledby="calc-title">
-      <h2 id="calc-title" class="box__title">Check My Eligibility</h2>
-      <form id="eligibility-form" class="box__body" novalidate>
-        <input type="hidden" id="calc-category" value="Medical" />
-        <div class="row">
-          <div>
-            <label for="calc-income">Monthly Income (Rs.)</label>
-            <input type="number" id="calc-income" min="0" />
-            <p class="field-error" id="calc-income-error"></p>
-          </div>
-          <div>
-            <label for="calc-members">Household Size</label>
-            <input type="number" id="calc-members" min="1" max="25" />
-            <p class="field-error" id="calc-members-error"></p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> Get help</span>
+          <h1>Eligibility guide<span class="accent-dot">.</span></h1>
+          <p>Check which Charitree support program you may qualify for.</p>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="request-help.html">Get help</a><span aria-hidden="true">/</span>
+            <span>Eligibility guide</span>
           </div>
         </div>
-        <p class="field-error" id="calc-category-error"></p>
-        <div class="check-row">
-          <input type="checkbox" id="calc-docs-ready" />
-          <label for="calc-docs-ready">My documents are ready</label>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
         </div>
-        <button type="submit" class="btn">Calculate Eligibility</button>
-      </form>
-      <div id="eligibility-result" class="box__body" role="status" aria-live="polite" hidden></div>
+      </div>
     </section>
 
-    <details class="box" open>
-      <summary class="box__title">Checklist Activity</summary>
-      <ul id="checklist-items" class="checklist box__body"></ul>
-    </details>
+    <section class="support-section">
+      <div class="container support-stack">
+        <div id="eligibility-tabs" class="tabs" role="tablist" aria-label="Support categories">
+          <button class="tab-btn is-active" role="tab" aria-selected="true" data-category="Medical">Medical</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-category="Education">Education</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-category="Food Aid">Food Aid</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-category="Housing">Housing</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-category="Clean Water">Clean Water</button>
+        </div>
 
-    <!-- Required by main.js to start; not shown -->
-    <div id="programs-grid" hidden></div>
+        <section class="support-card" aria-labelledby="calc-title">
+          <h2 id="calc-title" class="support-card__title">Check my eligibility</h2>
+          <p class="support-card__sub">Choose a category above, then enter your household details.</p>
+          <form id="eligibility-form" novalidate>
+            <input type="hidden" id="calc-category" value="Medical" />
+            <div class="form-row">
+              <div class="field-group">
+                <label for="calc-income">Monthly income (Rs.)</label>
+                <input class="text-input" type="number" id="calc-income" min="0" placeholder="e.g. 40000" />
+                <p class="field-error" id="calc-income-error"></p>
+              </div>
+              <div class="field-group">
+                <label for="calc-members">Household size</label>
+                <input class="text-input" type="number" id="calc-members" min="1" max="25" placeholder="e.g. 5" />
+                <p class="field-error" id="calc-members-error"></p>
+              </div>
+            </div>
+            <p class="field-error" id="calc-category-error"></p>
+            <label class="checkbox-row" for="calc-docs-ready"><input type="checkbox" id="calc-docs-ready" /> My documents are ready</label>
+            <button type="submit" class="button button--coral">Calculate eligibility</button>
+          </form>
+          <div id="eligibility-result" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <details class="support-card" open>
+          <summary class="support-card__title">Checklist activity</summary>
+          <div class="progress" aria-hidden="true"><div id="checklist-progress-bar" class="progress__bar"></div></div>
+          <p id="checklist-progress-label" class="progress-label"></p>
+          <ul id="checklist-items" class="checklist"></ul>
+        </details>
+
+        <!-- Required by eligibility.js to start; not shown -->
+        <div id="programs-grid" hidden></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Charitree – Growing Hope Together</p>
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="../index.html"><img src="../images/charitree-logo.jpg" alt="" class="brand__logo"><span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span></a>
+      <p class="footer-motto">Helping good intentions find their next step.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a><a href="explore-campaigns.html">Explore campaigns</a><a href="my-donations.html">My donations</a><a href="donation-receipts.html">Donation receipts</a><a href="impact-stories.html">Impact stories</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Charitree. Student project prototype.</span>
+      <span>Demo only · No real donations are processed. Logo supplied by project team; add its AI tool disclosure if applicable.</span>
     </div>
   </footer>
 
