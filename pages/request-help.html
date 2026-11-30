@@ -1,22 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A535C">
   <meta name="description" content="Request support from Charitree.">
   <title>Request Help | Charitree</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" href="../images/charitree-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/nav-unified.css">
+  <link rel="stylesheet" href="../css/support.css">
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/app.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
+<body data-page="support-request">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="announcement"><span class="announcement__dot"></span> A student-built prototype — campaign and impact information is sample content; donations are simulated.</div>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Charitree home">
-        <img src="../images/charitree-logo.jpg" alt="Charitree tree and heart logo" class="brand__logo">
+        <img src="../images/charitree-logo-transparent.png" alt="Charitree tree and heart logo" class="brand__logo">
         <span class="brand__text"><strong>Charitree</strong><small>Growing hope together</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
@@ -33,6 +37,8 @@
             <a href="explore-campaigns.html">Explore Campaigns<small>Browse, filter &amp; save causes</small></a>
             <a href="campaign-details.html?id=education">Featured Cause &amp; Donate<small>Try a simulated contribution</small></a>
             <a href="impact-stories.html">Impact Stories<small>Illustrative community outcomes</small></a>
+            <a href="events.html">Fundraising Events<small>Join upcoming charity events</small></a>
+            <a href="start-fundraiser.html">Start a Fundraiser<small>Create your own campaign page</small></a>
           </div>
         </div>
         <div class="nav-item is-active">
@@ -72,41 +78,63 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
-    <h1 class="page-title">Request Help</h1>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__line"></span> Get help</span>
+          <h1>Request help<span class="accent-dot">.</span></h1>
+          <p>Tell us about your situation and submit a support request.</p>
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="request-help.html">Get help</a><span aria-hidden="true">/</span>
+            <span>Request help</span>
+          </div>
+        </div>
+        <div class="page-hero-art" aria-hidden="true">
+          <span class="page-hero-art__circle"></span><span class="page-hero-art__heart">♥</span><span class="page-hero-art__leaf">✦</span>
+        </div>
+      </div>
+    </section>
 
-    <section class="box" aria-label="Request help form">
-      <form id="request-form" class="box__body" novalidate>
-        <div class="field">
-          <label for="full-name">Full Name</label>
-          <input type="text" id="full-name" autocomplete="name" />
-          <p class="field-error" id="full-name-error"></p>
-        </div>
-        <div class="field">
-          <label for="cnic">CNIC</label>
-          <input type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
-          <p class="field-error" id="cnic-error"></p>
-        </div>
-        <div class="field">
-          <label for="category">Category</label>
-          <select id="category">
-            <option value="">Select category</option>
-            <option>Medical</option>
-            <option>Education</option>
-            <option>Food Aid</option>
-            <option>Housing</option>
-            <option>Clean Water</option>
-          </select>
-          <p class="field-error" id="category-error"></p>
-        </div>
-        <div class="field">
-          <label for="amount">Amount Needed (Rs.)</label>
-          <input type="number" id="amount" min="1" />
-          <p class="field-error" id="amount-error"></p>
-        </div>
-        <button type="submit" class="btn btn-block">Submit Support Request</button>
-      </form>
-      <div id="request-result" class="status-banner is-success" role="status" aria-live="polite" hidden></div>
+    <section class="support-section">
+      <div class="container support-narrow">
+        <section class="support-card" aria-label="Request help form">
+          <h2 class="support-card__title">Tell us what you need</h2>
+          <p class="support-card__sub">We will give you a Tracking ID so you can follow your request.</p>
+          <form id="request-form" novalidate>
+            <div class="field-group">
+              <label for="full-name">Full name</label>
+              <input class="text-input" type="text" id="full-name" autocomplete="name" />
+              <p class="field-error" id="full-name-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="cnic">CNIC</label>
+              <input class="text-input" type="text" id="cnic" inputmode="numeric" maxlength="15" placeholder="XXXXX-XXXXXXX-X" />
+              <p class="field-error" id="cnic-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="category">Category</label>
+              <select class="text-input" id="category">
+                <option value="">Select category</option>
+                <option>Medical</option>
+                <option>Education</option>
+                <option>Food Aid</option>
+                <option>Housing</option>
+                <option>Clean Water</option>
+              </select>
+              <p class="field-error" id="category-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="amount">Amount needed (Rs.)</label>
+              <input class="text-input" type="number" id="amount" min="1" />
+              <p class="field-error" id="amount-error"></p>
+            </div>
+            <button type="submit" class="button button--coral button--full">Submit support request</button>
+          </form>
+          <div id="request-result" class="status-banner is-success" role="status" aria-live="polite" hidden></div>
+        </section>
+      </div>
     </section>
   </main>
 
@@ -125,6 +153,8 @@
           <li><a href="explore-campaigns.html">Explore Campaigns</a></li>
           <li><a href="campaign-details.html?id=education">Featured Cause</a></li>
           <li><a href="impact-stories.html">Impact Stories</a></li>
+          <li><a href="events.html">Fundraising Events</a></li>
+          <li><a href="start-fundraiser.html">Start a Fundraiser</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -187,6 +217,16 @@
         return !msg;
       };
 
+      // Amount must be positive and within the program's maximum aid cap
+      const amountError = (amount) => {
+        if (!(amount > 0)) return "Enter an amount greater than 0.";
+        const program = CHARITREE_DATA.programs.find((p) => p.category === f.category.value);
+        if (program && amount > program.maxCapPkr) {
+          return `The maximum for ${program.category} support is ${formatPkr(program.maxCapPkr)}.`;
+        }
+        return "";
+      };
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const amount = Number(f.amount.value);
@@ -194,7 +234,7 @@
           setError(f.name, "full-name-error", f.name.value.trim().length < 3 ? "Enter your full name." : ""),
           setError(f.cnic, "cnic-error", /^\d{5}-\d{7}-\d$/.test(f.cnic.value) ? "" : "Use the format XXXXX-XXXXXXX-X."),
           setError(f.category, "category-error", f.category.value ? "" : "Please choose a category."),
-          setError(f.amount, "amount-error", amount > 0 ? "" : "Enter an amount greater than 0.")
+          setError(f.amount, "amount-error", amountError(amount))
         ];
         if (checks.includes(false)) return;
 
@@ -216,11 +256,11 @@
         result.hidden = false;
         result.innerHTML = `<strong>Request submitted!</strong>
           <p>Your Tracking ID is <strong>${trackingId}</strong>. Save it to track your request.</p>
-          <a class="btn btn-sm" href="track-request.html?id=${trackingId}">Track Request</a>`;
+          <a class="button button--primary button--small" href="track-request.html?id=${trackingId}">Track Request</a>`;
       });
     })();
   </script>
-<script>
+  <script>
     (function () {
       document.querySelectorAll("[data-year]").forEach(function (el) {
         el.textContent = new Date().getFullYear();

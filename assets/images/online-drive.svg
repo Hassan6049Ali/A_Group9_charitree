@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Online Fundraising artwork">
+  <rect width="600" height="320" fill="#eef7f3"/>
+  <rect x="145" y="62" width="310" height="196" rx="14" fill="#ffffff" stroke="#06553f" stroke-width="4"/>
+  <rect x="145" y="62" width="310" height="34" rx="10" fill="#06553f"/>
+  <circle cx="172" cy="79" r="5" fill="#75d5b3"/>
+  <circle cx="190" cy="79" r="5" fill="#75d5b3"/>
+  <circle cx="208" cy="79" r="5" fill="#75d5b3"/>
+  <rect x="175" y="122" width="160" height="16" rx="8" fill="#d5ebe2"/>
+  <rect x="175" y="152" width="250" height="14" rx="7" fill="#06553f"/>
+  <rect x="175" y="182" width="110" height="36" rx="8" fill="#782f15"/>
+  <circle cx="408" cy="200" r="24" fill="#f3c89b" opacity="0.9"/>
+</svg>

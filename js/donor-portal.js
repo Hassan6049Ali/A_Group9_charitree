@@ -140,7 +140,7 @@
 
   function getAllDonations() {
     const pledgeStates = readJson(localStorage, KEYS.pledgeStates, {});
-    const sessionList = readJson(sessionStorage, KEYS.sessionDonations, []);
+    const sessionList = readJson(localStorage, KEYS.sessionDonations, []);
     const customList = readJson(localStorage, KEYS.customDonations, []);
 
     const normalized = [];
@@ -448,9 +448,9 @@
       customList.unshift(entry);
       writeJson(localStorage, KEYS.customDonations, customList.slice(0, 20));
 
-      const sessionList = readJson(sessionStorage, KEYS.sessionDonations, []);
+      const sessionList = readJson(localStorage, KEYS.sessionDonations, []);
       sessionList.push(entry);
-      writeJson(sessionStorage, KEYS.sessionDonations, sessionList.slice(-10));
+      writeJson(localStorage, KEYS.sessionDonations, sessionList.slice(-50));
 
       form.hidden = true;
       successBox.hidden = false;
